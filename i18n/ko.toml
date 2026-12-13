@@ -157,7 +157,7 @@ other = "검증 자료"
 [copyHash]
 other = "해시 복사"
 
-[copiedHash]
+[copiedUx]
 other = "복사했습니다"
 
 [manualCopy]

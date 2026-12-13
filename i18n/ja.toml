@@ -118,7 +118,7 @@ other = "検証資料"
 [copyHash]
 other = "ハッシュをコピー"
 
-[copiedHash]
+[copiedUx]
 other = "コピーしました"
 
 [manualCopy]

@@ -19,6 +19,13 @@ globalThis.fetch = async url => {
 async function clientFor(lang) {
   if (!clients.has(lang)) {
     const html = await readFile(join(site, lang, 'search/index.html'), 'utf8');
+    const kinds = html.match(/<select id="ux-kind">([\s\S]*?)<\/select>/)?.[1];
+    assert(kinds, lang + ' missing document type selector');
+    const options = [...kinds.matchAll(/<option value="([^"]*)">([^<]*)<\/option>/g)];
+    assert.equal(options[0]?.[1], '', lang + ' missing all types option');
+    assert(options.every(([, value, label], i) => label.trim() && (!i || value.trim())),
+      lang + ' empty document type');
+    assert.equal(new Set(options.map(option => option[1])).size, options.length);
     const src = html.match(/data-client="([^"]+)"/)?.[1];
     assert(src?.startsWith('/' + lang + '/_search/client.') && src.endsWith('.js'));
     const file = resolve(site, '.' + src);
@@ -53,4 +60,11 @@ const filtered = await ko.search('PQC', {
   groupByPage: true, filters: { topic_keys: 'pqc', content_kind: 'guide' }
 });
 assert(filtered.results.some(item => item.url === '/ko/column/pqc-letsencrypt-haproxy-two-stage/'));
+const ja = await clientFor('ja');
+const christmas = '/ja/merry_chrismas/';
+const all = await ja.search('メリークリスマス', { groupByPage: true });
+assert(all.results.some(item => item.url === christmas), 'Untyped JA page missing from all results');
+const columns = await ja.search('メリークリスマス', { groupByPage: true, filters: { content_kind: 'column' } });
+assert(!columns.results.some(item => item.url === christmas), 'Untyped JA page in a filtered result');
+console.log('Document type options and untyped JA page passed');
 console.log(cases.length + ' search cases and combined filters passed');

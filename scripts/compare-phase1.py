@@ -154,7 +154,7 @@ with output.open('w', newline='', encoding='utf-8-sig') as stream:
 check(not toc_missing, 'toc: ' + repr(toc_missing[:6]))
 check(not found, 'switch links: ' + repr(sorted(found)[:8]))
 check(rendered == posts, 'index page difference: ' + repr(sorted(rendered ^ posts)[:8]))
-check(totals['cards'] == 6, 'unexpected card count')
+check(totals['cards'] == 7, 'expected six ARTEX downloads and the Java4Shell ZIP')
 totals.update(before=len(old), after=len(new), removed=len(removed), issues=len(issues))
 output.with_suffix('.json').write_text(json.dumps({'totals': totals, 'issues': issues},
                                        ensure_ascii=False, indent=2), encoding='utf8')
