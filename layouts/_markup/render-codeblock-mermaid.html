@@ -1,1 +1,17 @@
-<pre class="mermaid">{{ .Inner }}</pre>
+<div class="ux-mermaid">
+  <div class="ux-mermaid-bar">
+    {{/* Keep UI labels out of article summaries and the search index. */}}
+    <span data-label="MERMAID"></span>
+    <div class="ux-mermaid-actions">
+      <button type="button" hidden class="ux-mermaid-copy"
+              data-label="{{ T "copyCodeUx" }}" data-success="{{ T "copiedUx" }}" data-failure="{{ T "mermaidManual" }}"></button>
+      <button type="button" hidden class="ux-mermaid-toggle"
+              data-code="{{ T "codeUx" }}" data-diagram="{{ T "mermaidDiagram" }}"
+              data-show-code="{{ T "mermaidShowCode" }}" data-show-diagram="{{ T "mermaidShowDiagram" }}"></button>
+    </div>
+  </div>
+  <div class="ux-mermaid-status" role="status"></div>
+  <div class="ux-mermaid-error" role="alert" hidden data-message="{{ T "mermaidError" }}"></div>
+  <pre class="mermaid"></pre>
+  <pre class="ux-mermaid-source" tabindex="0" role="region" aria-label="Mermaid {{ T "codeUx" }}"><code>{{ .Inner | htmlEscape | safeHTML }}</code></pre>
+</div>

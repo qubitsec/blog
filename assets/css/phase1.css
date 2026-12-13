@@ -119,6 +119,33 @@ body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-
 .ux-body .code-block .highlight{margin:0}
 .ux-code-label{min-height:44px;line-height:1.45;padding:.75rem 7rem .75rem 1rem;font-size:.85rem;font-family:monospace;color:#c3edea}
 .ux-body .code-copy{font-size:.82rem;line-height:1.4;top:.4rem;opacity:1}
+/* Keep the raw source readable even if JavaScript or Mermaid never loads. */
+.ux-mermaid{position:relative;min-width:0;max-width:100%;margin:1.5rem 0;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}
+.ux-mermaid [hidden]{display:none!important}
+.ux-mermaid-bar,.ux-mermaid-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}
+.ux-mermaid-bar{justify-content:space-between;background:#182d43;color:#c3edea;border-radius:8px 8px 0 0;padding:.45rem .7rem .45rem 1rem;line-height:1.4}
+.ux-mermaid-bar>span{font:600 .83rem/1.5 ui-monospace,monospace;letter-spacing:.09em}
+.ux-mermaid-bar>span:empty::before{content:attr(data-label)}
+.ux-mermaid-actions{margin-left:auto;justify-content:flex-end}
+.ux-mermaid-actions button{background:transparent;border:1px solid #7894ac;color:white;font-size:.85rem;font-weight:600;line-height:1.4;padding:.4rem .75rem;min-height:36px;border-radius:6px;cursor:pointer}
+.ux-mermaid-actions .ux-mermaid-toggle{background:#e3faf7;border-color:#e3faf7;color:#094844;min-width:4.2rem}
+.ux-mermaid-actions button:hover{background:#b5f3ed;border-color:#b5f3ed;color:#093735}
+.ux-mermaid-actions button:focus-visible{outline:3px solid #ffc75b;outline-offset:2px}
+.ux-mermaid .ux-mermaid-source:focus-visible{outline:3px solid #4299ed;outline-offset:-3px}
+.ux-mermaid .ux-mermaid-source,.ux-mermaid pre.mermaid{margin:0!important;border:0;border-radius:0 0 8px 8px}
+.ux-mermaid:not([data-state="ready"]) pre.mermaid{position:absolute;inset:0;visibility:hidden;pointer-events:none;max-height:100%}
+.ux-mermaid .ux-mermaid-source{padding:1rem;max-height:60vh;overflow:auto;background:#f4f8fb;color:#162f48;text-align:left}
+.ux-mermaid .ux-mermaid-source code{padding:0;white-space:pre;overflow-wrap:normal;word-break:normal;user-select:text;background:none;color:inherit;font:.9rem/1.65 ui-monospace,Consolas,monospace}
+.ux-mermaid-status:not(:empty),.ux-mermaid-error{padding:.5rem 1rem;font-size:.88rem;line-height:1.55}
+.ux-mermaid-status{background:#e3faf7;color:#084a48}
+.ux-mermaid-error{background:#fff4df;color:#743912}
+@media(max-width:480px){
+  .ux-mermaid-bar{padding:.45rem .55rem}
+  .ux-mermaid-actions button{padding:.42rem .55rem;min-width:0;font-size:.8rem;min-height:40px}
+}
+@media(prefers-color-scheme:dark){
+  .ux-mermaid .ux-mermaid-source{background:#112235;color:#e0edf8}
+}
 .ux-body table{display:block;max-width:100%;overflow-x:auto;font-size:.95rem;line-height:1.6;margin:1.5rem 0}
 .ux-body table :is(td,th){min-width:7.5rem}
 .ux-body table :is(td,th):first-child{min-width:3rem}

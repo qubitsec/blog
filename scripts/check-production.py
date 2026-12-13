@@ -77,7 +77,15 @@ def verify(tree, previous=None):
                         and digest(target).hex() == digest_hex, "Invalid resource: " + url)
                 stats["resources"] += 1
             stats["cards"] += text.count('class="ux-file"')
-        stats["mermaid"] += text.count('<pre class="mermaid">')
+        diagrams = text.count('<pre class="mermaid">')
+        if diagrams:
+            require(diagrams == text.count('<div class="ux-mermaid">')
+                    == text.count('<pre class="ux-mermaid-source"')
+                    == text.count('class="ux-mermaid-toggle"')
+                    == text.count('class="ux-mermaid-copy"'), "Incomplete Mermaid UI: " + name)
+            module = re.search(r'import\("(/js/plura/mermaid\.[a-f0-9]+\.js)"\)', text)
+            require(module and module[1][1:] in names, "Missing Mermaid module: " + name)
+        stats["mermaid"] += diagrams
         stats["tables"] += len(re.findall(r"<table\b", text))
         stats["copy"] += text.count('class="code-copy"')
         if previous and (previous / name).is_file():

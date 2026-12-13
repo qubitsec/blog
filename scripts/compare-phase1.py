@@ -36,6 +36,15 @@ def images(text):
     return sorted(re.findall(r'<img\b[^>]*?src="([^"]+)"', text))
 
 
+def diagram_sources(text):
+    # Earlier builds kept the source directly in the rendering target.
+    if '<pre class="ux-mermaid-source"' in text:
+        pattern = r'<pre class="ux-mermaid-source"[^>]*><code>(.*?)</code></pre>'
+    else:
+        pattern = r'<pre class="mermaid">(.*?)</pre>'
+    return [html.unescape(value) for value in re.findall(pattern, text, re.S)]
+
+
 def ids(text):
     return set(re.findall(r'<h[1-6]\b[^>]*\bid="([^"]+)"', text))
 
@@ -73,6 +82,8 @@ for lang in langs:
     totals[lang] = {'indexed': len(indexed), 'sitemap': len(urls), 'alternate': len(alt)}
     home = lang + '/index.html'
     x = re.findall(r'<a href="([^"]+)" class="link black dim">', read(before, home))
+    if not x:
+        x = re.findall(r'<h3><a href="([^"]+)">', read(before, home))
     y = re.findall(r'<h3><a href="([^"]+)">', read(after, home))
     check(x == y and bool(x), 'latest ' + lang)
     totals[lang]['latest'] = len(y)
@@ -110,8 +121,11 @@ with output.open('w', newline='', encoding='utf-8-sig') as stream:
                     body = y.partition('class="ux-body nested-copy-line-height"')[2].split('>', 1)[1]
                     check(images(x) == images(body), 'img src: ' + p)
                     totals['images'] += len(images(body))
-                    for key, regex in [('mermaid', r'<pre class="mermaid">.*?</pre>'),
-                                       ('code', r'<pre[^>]*><code\b.*?</code></pre>'),
+                    sources = diagram_sources(y)
+                    totals['mermaid'] += len(sources)
+                    check(diagram_sources(x) == sources and len(sources) == y.count('<pre class="mermaid">'),
+                          'mermaid: ' + p)
+                    for key, regex in [('code', r'<pre(?! class="ux-mermaid-source")[^>]*><code\b.*?</code></pre>'),
                                        ('copy', r'class="code-copy"'), ('tables', r'<table\b')]:
                         original = re.findall(regex, x, re.S)
                         result = re.findall(regex, y, re.S)
