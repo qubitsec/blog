@@ -1,0 +1,59 @@
+{{ define "main" }}
+  {{ $labels := dict }}
+  {{ range slice "uxMatches" "searching" "resultCount" "emptyResults" "searchError" "reviewed" }}
+    {{ $labels = merge $labels (dict . (T .)) }}
+  {{ end }}
+  {{ $posts := dict }}
+  {{ $kinds := dict }}
+  {{ $topics := slice }}
+  {{ range site.RegularPages }}
+    {{ $kind := .Params.content_kind | default .Section }}
+    {{ $label := T (printf "kind-%s" $kind) | default $kind }}
+    {{ $kinds = merge $kinds (dict $kind $label) }}
+    {{ with .Params.topic_keys }}{{ $topics = $topics | append . }}{{ end }}
+    {{ $review := "" }}
+    {{ with .Params.plura }}{{ with .technical_reviewed_at }}{{ $review = time.Format "2006-01-02" . }}{{ end }}{{ end }}
+    {{ $posts = merge $posts (dict .RelPermalink (dict "kind" $label "review" $review "title" (.Title | default .File.ContentBaseName) "description" (.Description | plainify | truncate 165))) }}
+  {{ end }}
+  <div class="ux-shell ux-search" data-client="{{ (site.SearchClient | fingerprint).RelPermalink }}">
+    <h1>{{ .Title }}</h1>
+    {{ partial "plura/query.html" . }}
+    <div class="ux-filters">
+      <label>{{ T "locale" }}
+        <select id="ux-locale">
+          {{ range .AllTranslations }}<option value="{{ .RelPermalink }}" {{ if eq .Language.Lang $.Language.Lang }}selected{{ end }}>{{ .Language.Label }}</option>{{ end }}
+        </select>
+      </label>
+      <label>{{ T "uxCurated" }}
+        <select id="ux-topic">
+          <option value="">{{ T "showAll" }}</option>
+          {{ range index hugo.Data.plura.topics .Language.Lang }}
+            {{ if in $topics .key }}<option value="{{ .key }}">{{ .title }}</option>{{ end }}
+          {{ end }}
+        </select>
+      </label>
+      <label>{{ T "kind" }}
+        <select id="ux-kind">
+          <option value="">{{ T "showAll" }}</option>
+          {{ range $key, $value := $kinds }}<option value="{{ $key }}">{{ $value }}</option>{{ end }}
+        </select>
+      </label>
+    </div>
+    <noscript><p>{{ T "noScript" }}</p></noscript>
+    <p id="ux-state" role="status" aria-live="polite"></p>
+    <button type="button" id="ux-retry" hidden>{{ T "retry" }}</button>
+    <section id="ux-examples">{{ T "examples" }}
+      {{ range index (dict "ko" (slice "PQC" "웹셸" "HAProxy") "en" (slice "Zero-Day" "ShimCache" "POST") "ja" (slice "WAF" "自己診断" "AI")) .Language.Lang }}
+        <a href="?q={{ . }}">{{ . }}</a>
+      {{ end }}
+    </section>
+    <ol id="ux-results"></ol>
+    <button type="button" id="ux-more" hidden>{{ T "loadMore" }}</button>
+    <div id="ux-fallback">
+      {{ partial "plura/topics.html" . }}
+      <a href="/{{ .Language.Lang }}/tags/">{{ T "browse" }} →</a>
+    </div>
+    <script id="ux-data" type="application/json">{{ dict "labels" $labels "posts" $posts | jsonify | safeJS }}</script>
+    {{ with resources.Get "js/plura/search.js" | fingerprint }}<script type="module" src="{{ .RelPermalink }}"></script>{{ end }}
+  </div>
+{{ end }}

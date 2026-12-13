@@ -6,6 +6,12 @@ draft: false
 description: "NGINX와 ModSecurity를 기준으로 Java4Shell의 HTTP 메서드별 검사 위치, Base64 탐지식, 본문 파서, 동기 차단과 검증 방법을 설명합니다."
 featured_image: "/cdn/respond/java4shell-waf-get-post-put.png"
 tags: ["Java4Shell", "CVE-2026-114938", "Java", "웹방화벽", "WAF", "ModSecurity", "NGINX", "가상 패치", "PLURA-WAF"]
+topic_keys: ["web"]
+params:
+  plura:
+    key_points: ["HTTP 메서드에 따라 점검할 요청 영역을 구분합니다.", "본문 파서의 역할과 검증 시 확인할 항목을 설명합니다."]
+    audience: ["웹 방화벽 운영자"]
+    applicable_environment: ["NGINX", "ModSecurity"]
 ---
 
 ### 🛡️ Java가 디코딩하기 전에 차단해야 합니다

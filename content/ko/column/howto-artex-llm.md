@@ -5,6 +5,46 @@ draft: false
 description: "ARTEX와 LLM을 연계한 사내 모의시험에서 웹 요청 8건과 LLM 호출 20회를 분석했습니다. AI가 생성한 요청의 User-Agent 특성과 WAF 관측 결과, 탐지의 한계를 살펴봅니다."
 featured_image: "/cdn/column/howto-artex-llm.png"
 tags: ["ARTEX", "LLM", "AI공격", "AI해킹", "웹방화벽", "WAF", "PLURA-XDR", "User-Agent", "IOC", "모의시험"]
+content_kind: "report"
+topic_keys: ["ai", "web"]
+params:
+  plura:
+    key_points: ["사내 모의시험의 웹 요청 8건과 LLM 호출 20회를 구분해 설명합니다.", "독립 수집 기록과 WAF 관측 결과를 대조합니다."]
+    audience: ["보안 관제 및 웹 방화벽 운영자"]
+    applicable_environment: ["ARTEX", "LLM", "WAF"]
+    verified_environment: ["ARTEX v0.3.14 · 2026-10-09 사내 모의시험"]
+    verification_scope: "공개용 파생 기록과 흐름도입니다. 파일 해시는 내려받은 자료의 동일성을 확인하는 데 사용합니다."
+    resources:
+      - file: "01_requests.json"
+        name: "비식별 요청 기록"
+        kind: "시험 기록"
+        scope: "요청 8건의 시각, 상태, 응답 크기와 해시를 담았습니다. 원본 응답 본문은 제외했습니다."
+        action: "요청 기록 받기"
+      - file: "02_tool_timeline.json"
+        name: "도구 실행 순서"
+        kind: "시험 기록"
+        scope: "공개된 도구 실행 순서를 대조할 수 있습니다. 전체 실행 로그는 포함하지 않습니다."
+        action: "실행 기록 받기"
+      - file: "03_verification.json"
+        name: "시험 조건과 확인 범위"
+        kind: "점검 자료"
+        scope: "해당 모의시험에서 확인한 항목만 담았습니다. 다른 환경의 탐지 성능을 보증하지 않습니다."
+        action: "점검 자료 받기"
+      - file: "artex-llm-flow.mmd"
+        name: "흐름도 원본"
+        kind: "Mermaid"
+        scope: "도구와 요청의 관계를 편집할 수 있는 도식입니다."
+        action: "구성도 원본 받기"
+      - file: "artex-llm-flow.png"
+        name: "흐름도 이미지"
+        kind: "PNG"
+        scope: "모의시험의 흐름을 한눈에 보는 이미지입니다."
+        action: "구성도 받기"
+      - file: "artex-llm-flow.svg"
+        name: "벡터 흐름도"
+        kind: "SVG"
+        scope: "같은 흐름을 확대해서 읽을 수 있는 벡터 이미지입니다."
+        action: "벡터 구성도 받기"
 ---
 
 ## LLM의 판단부터 ARTEX의 도구 실행까지 — 실제 HTTP 요청 8건으로 검증한 AI 공격 자동화의 구조
@@ -230,12 +270,6 @@ A와 B는 각각 대조 요청과 쿼리 요청의 **HTTP 상태·본문 길이�
 
 이 글은 2026년 10월 9일 실시한 **승인된 사내 ARTEX·LLM 합성 시그니처 시험의 공개용 파생 기록**을 바탕으로 작성했습니다. 공개용 자료는 원본 증거 전체가 아니며, IP·계정·원본 응답·비밀값·관리 화면을 제외했습니다.
 
-- [`01_requests.json`](https://blog.plura.io/ko/column/howto-artex-llm/01_requests.json): 요청 8건의 비식별 시각·상태·응답 크기·해시
-- [`02_tool_timeline.json`](https://blog.plura.io/ko/column/howto-artex-llm/02_tool_timeline.json): ARTEX 도구 실행 순서
-- [`03_verification.json`](https://blog.plura.io/ko/column/howto-artex-llm/03_verification.json): 시험 조건과 완료 검증 범위
-- [`artex-llm-flow.mmd`](https://blog.plura.io/ko/column/howto-artex-llm/artex-llm-flow.mmd): 수정 가능한 Mermaid 흐름도
-- [`artex-llm-flow.png`](https://blog.plura.io/ko/column/howto-artex-llm/artex-llm-flow.png): 이미지(PNG) 흐름도
-- [`artex-llm-flow.svg`](https://blog.plura.io/ko/column/howto-artex-llm/artex-llm-flow.svg): 벡터 이미지(SVG) 흐름도
 
 ## 함께 보기
 

@@ -29,3 +29,183 @@ other = "Recent Posts"
 
 [viewAll]
 other = "View All"
+
+[find]
+other = "Search"
+
+[query]
+other = "Search articles and headings"
+
+[searchLabel]
+other = "What are you looking for?"
+
+[topics]
+other = "Explore topics"
+
+[pathLabel]
+other = "Reading guide"
+
+[allTagged]
+other = "All posts with this tag"
+
+[topic]
+other = "Topic"
+
+[kind]
+other = "Article type"
+
+[locale]
+other = "Language"
+
+[showAll]
+other = "All"
+
+[examples]
+other = "Try a search"
+
+[searching]
+other = "Searching…"
+
+[emptyResults]
+other = "No matches. Try another term or change a filter."
+
+[searchError]
+other = "Unable to load the search index."
+
+[retry]
+other = "Try again"
+
+[resultCount]
+other = "Articles found · {n}"
+
+[loadMore]
+other = "Show more articles"
+
+[noScript]
+other = "Search needs JavaScript. Browse the topics below to read articles."
+
+[browse]
+other = "Browse all tags"
+
+[articleToc]
+other = "On this page"
+
+[permalink]
+other = "Link to section"
+
+[minutes]
+other = "%d min read"
+
+[written]
+other = "Published"
+
+[reviewed]
+other = "Technical review"
+
+[audience]
+other = "Audience"
+
+[applicable]
+other = "Applicable environment"
+
+[verified]
+other = "Test environment"
+
+[status]
+other = "Document status"
+
+[nextDoc]
+other = "Follow-up"
+
+[keyPoints]
+other = "Key points"
+
+[resources]
+other = "Supporting files"
+
+[copyHash]
+other = "Copy hash"
+
+[copiedHash]
+other = "Copied"
+
+[manualCopy]
+other = "Select and copy the hash"
+
+[copyCodeUx]
+other = "Copy code"
+
+[codeUx]
+other = "Code"
+
+[kind-column]
+other = "Column"
+
+[kind-tech]
+other = "Technology"
+
+[kind-respond]
+other = "Response"
+
+[kind-threats]
+other = "Threats"
+
+[kind-qna]
+other = "Q&A"
+
+[kind-report]
+other = "Test report"
+
+[kind-guide]
+other = "Guide"
+
+[stage-start]
+other = "Understand the basics"
+
+[stage-apply]
+other = "Apply the concepts"
+
+[stage-check]
+other = "Check the results"
+
+[stage-ops]
+other = "Plan for changes"
+
+[homeLocale]
+other = "Home"
+
+[filesize]
+other = "bytes"
+
+[previousUx]
+other = "Previous"
+
+[nextUx]
+other = "Next"
+
+[recentUx]
+other = "Latest articles"
+
+[uxViewer]
+other = "Image viewer"
+
+[uxClose]
+other = "Close viewer"
+
+[uxZoomed]
+other = "Enlarged image"
+
+[uxDiagram]
+other = "Enlarged Mermaid diagram"
+
+[uxOpen]
+other = "Enlarge image"
+
+[uxZoom]
+other = "Enlarge"
+
+[uxMatches]
+other = "Matching sections"
+
+[uxCurated]
+other = "Curated topic"

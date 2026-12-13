@@ -5,6 +5,7 @@ draft: false
 description: "PQC는 AES-256을 대체하는 거대한 암호 체계 교체 사업이 아니라, RSA/ECC 기반 공개키 암호의 표준 전환 문제입니다. NIST·OpenSSL·IETF·브라우저 생태계 흐름을 준용하면 되는 영역과 정부 예산이 필요한 영역을 구분하고, 과장된 양자보안 마케팅의 문제를 짚어봅니다."
 featured_image: "/cdn/column/pqc_standard_model_and_marketing_hype.png"
 tags: ["PQC", "양자내성암호", "NIST", "OpenSSL", "TLS", "RSA", "ECC", "공개키 암호", "양자보안", "팩트체크"]
+topic_keys: ["pqc"]
 ---
 
 🔐 **요지**: PQC(양자내성암호)는 AES-256을 대체하는 거대한 암호 체계 교체 사업이 아닙니다.  

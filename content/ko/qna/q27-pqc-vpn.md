@@ -5,6 +5,12 @@ draft: false
 description: "SSL VPN은 중요하지만, PQC 우선순위는 VPN이라는 제품명이 아니라 누가 어떤 시스템에 접속하고 어떤 데이터가 흐르는지가 결정합니다. SSL VPN 마케팅 주장과 OpenVPN의 RSA·ECC·TLS·ML-KEM 구조를 Q&A 형식으로 정리합니다."
 featured_image: "/cdn/qna/q27.png"
 tags: ["PQC", "양자내성암호", "SSLVPN", "VPN", "OpenVPN", "HNDL", "TLS", "OpenSSL", "ML-KEM", "X25519MLKEM768", "접속보안", "Q&A"]
+topic_keys: ["pqc"]
+params:
+  plura:
+    key_points: ["접속 대상과 데이터 흐름을 기준으로 VPN 전환 우선순위를 살펴봅니다.", "OpenVPN의 PQC 지원 여부를 확인하는 질문을 모았습니다."]
+    audience: ["원격 접속 관리자"]
+    applicable_environment: ["SSL VPN", "OpenVPN", "OpenSSL"]
 ---
 
 **A. 아닙니다. SSL VPN이 중요하다는 사실과 지금 PQC VPN 제품을 도입해야 한다는 결론은 전혀 다릅니다.**

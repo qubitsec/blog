@@ -5,6 +5,7 @@ draft: false
 description: "양자컴퓨팅이 AES, SHA-3, RSA, ECC에 미치는 영향과 PQC 표준, 하이브리드 전환 전략, 그리고 보안팀이 지금 준비해야 할 실무 체크리스트를 정리합니다."
 featured_image: "/cdn/column/quantum-era-cryptography.png"
 tags: ["암호", "양자컴퓨팅", "PQC", "AES", "SHA-3", "RSA", "ECC", "TLS", "PKI"]
+topic_keys: ["pqc"]
 ---
 
 양자컴퓨팅을 이야기할 때  

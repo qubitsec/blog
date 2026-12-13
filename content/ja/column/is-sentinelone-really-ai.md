@@ -5,6 +5,7 @@ draft: false
 description: "SentinelOneのAI自律セキュリティが実際にどのような技術を指すのか、ChatGPTのようなLLMと比較して技術的実態を分析します。"
 featured_image: "cdn/column/is-sentinelone-really-ai.png"
 tags: ["SentinelOne", "AIセキュリティ", "LLM", "セキュリティ運用", "自動化セキュリティ", "PLURA-XDR"]
+topic_keys: ["ai"]
 ---
 
 📉 最近のグローバルなセキュリティソリューション市場では、「**AIベースの自律型セキュリティ**」という表現が流行しています。SentinelOneも例外ではありません。しかし、**果たしてSentinelOneが言う「AI」は、私たちが考えるAIと同じなのでしょうか？**

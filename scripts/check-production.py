@@ -38,7 +38,7 @@ def verify(tree, previous=None):
     require((tree / "index.html").read_bytes() == (ROOT / "static/index.html").read_bytes(),
             "The root was overwritten")
     stats = Counter()
-    panels = Counter()
+    articles = Counter()
     naver = set()
     for name in sorted(names):
         path = tree / name
@@ -58,26 +58,44 @@ def verify(tree, previous=None):
         require('<html lang="' + lang + '"' in text, "Locale: " + name)
         require(text.count('class="ananke-nav-link ') == 6, "Missing menu: " + name)
         require(text.count('rel="canonical"') == 1, "Canonical: " + name)
-        for key in ("G-CV7F2BTZ1R", "GTM-MS4HWNDB", "plura-badge.js", "installContentLightbox"):
+        tracking = ("G-CV7F2BTZ1R", "GTM-MS4HWNDB", "plura-badge.js")
+        if name == lang + "/search/index.html":
+            require(not any(key in text for key in tracking), "Third-party script on search")
+            require("data-client=" in text and "ux-results" in text, "Missing search client")
+            continue
+        for key in tracking + ("installContentLightbox",):
             require(key in text, key + " missing: " + name)
-        if "backdrop-filter: blur(2px)" in text:
-            panels[lang] += 1
+        if "data-article" in text:
+            articles[lang] += 1
+            require('class="ux-heading"' in text, "Missing article heading: " + name)
+            for size, url, digest_hex in re.findall(
+                r'class="ux-file" data-size="(\d+)".*?download="[^"]+" href="(/[^"]+)".*?<code>([a-f0-9]{64})</code>',
+                text, re.S
+            ):
+                target = tree / url.lstrip("/")
+                require(url.lstrip("/") in names and target.stat().st_size == int(size)
+                        and digest(target).hex() == digest_hex, "Invalid resource: " + url)
+                stats["resources"] += 1
+            stats["cards"] += text.count('class="ux-file"')
         stats["mermaid"] += text.count('<pre class="mermaid">')
         stats["tables"] += len(re.findall(r"<table\b", text))
         stats["copy"] += text.count('class="code-copy"')
         if previous and (previous / name).is_file():
             old = (previous / name).read_text(encoding="utf-8")
-            if 'class="nested-copy-line-height lh-copy f5"' in old:
-                require("backdrop-filter: blur(2px)" in text, "Missing title panel: " + name)
+            if 'backdrop-filter: blur(2px)' in old or 'data-article' in old:
+                require("data-article" in text, "Missing article: " + name)
                 for tag in ('<pre class="mermaid">', '<table', '<img '):
                     require(text.count(tag) >= old.count(tag), "Missing " + tag + " in " + name)
+    require(stats["cards"] == stats["resources"], "Incomplete file card")
     require(naver == {"ko/index.html", "ja/index.html"}, "Naver scope: " + repr(naver))
     for lang in LANGS:
         home = (tree / lang / "index.html").read_text(encoding="utf-8")
         require('content="Hugo ' + version + '"' in home, "Unexpected Hugo: " + lang)
         require((tree / lang / "404.html").is_file(), "Missing localized 404")
         require('id="lang-menu"' in home and "ananke-nav-toggle" in home, "Missing navigation")
-        require(panels[lang] > 0, "No posts for " + lang)
+        require(lang + "/search/index.html" in names and lang + "/_search/meta.json" in names,
+                "Missing search assets: " + lang)
+        require(articles[lang] > 0, "No posts for " + lang)
         require(rss(tree / lang / "index.xml"), "Empty RSS: " + lang)
         sheet = re.search(r'href="(/ananke/css/main[^"]+\.css)"', home)
         require(sheet and sheet[1][1:] in names, "Missing theme CSS: " + lang)
@@ -88,14 +106,14 @@ def verify(tree, previous=None):
                 require(before == after, "Review changed links in " + path)
     if previous:
         old = files(previous)
-        missing = sorted(p for p in old - names if not p.startswith("ananke/css/"))
+        missing = sorted(p for p in old - names if not p.startswith(("ananke/css/", "js/plura/", "css/phase1.", "ko/_search/", "ja/_search/", "en/_search/")))
         require(not missing, "Missing public files: " + ascii(missing[:10]))
         changed = [p for p in old & names if p.startswith(("images/", "cdn/"))
                    and digest(tree / p) != digest(previous / p)]
         require(not changed, "Changed static files: " + ascii(changed[:10]))
         print("Old/new files:", len(old), len(names), "retired:", ascii(sorted(old - names)[:8]),
               "added:", ascii(sorted(names - old)[:8]))
-    print("HTML metrics:", dict(stats), "panels:", dict(panels), "Naver:", sorted(naver))
+    print("HTML metrics:", dict(stats), "articles:", dict(articles), "Naver:", sorted(naver))
 
 
 if __name__ == "__main__":

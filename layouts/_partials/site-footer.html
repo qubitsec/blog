@@ -15,6 +15,7 @@
     {{ end }}
     <div>{{ partialCached "social/follow.html" . }}</div>
   </div>
-  <!-- PLURA Badge Script -->
+  {{ if ne .Type "search" }}
   <script src="https://welcome.plura.io/badge/plura-badge.js"></script>
+  {{ end }}
 </footer>

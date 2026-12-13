@@ -4,8 +4,11 @@
   <ul id="lang-menu" class="list absolute right-0 bg-white ma0 pa0 z-5">
     {{ range hugo.Sites }}
       {{ if ne .Language.Lang $current }}
+        {{ $target := .Home }}
+        {{ $language := .Language.Lang }}
+        {{ range $.page.Translations }}{{ if eq .Language.Lang $language }}{{ $target = . }}{{ end }}{{ end }}
         <li><a class="db link black ph3 pv2 nowrap" lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}"
-               href="{{ .Home.RelPermalink }}">{{ .Language.Label }}</a></li>
+               href="{{ $target.RelPermalink }}">{{ .Language.Label }}{{ if and (not $.page.IsHome) $target.IsHome }} · {{ T "homeLocale" }}{{ end }}</a></li>
       {{ end }}
     {{ end }}
   </ul>
