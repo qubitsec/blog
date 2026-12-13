@@ -7,7 +7,7 @@
 ## 빌드와 소유 범위
 
 - `config.toml`이 `theme = "ananke"`로 Git에 들어 있는 일반 디렉터리를 사용한다. 루트 `go.mod`는 `github.com/theNewDynamic/gohugo-theme-ananke/exampleSite`, Go 1.23, 간접 의존성 `v0.0.0-20241018002841-8e1a6dc21313`과 `replace github.com/theNewDynamic/gohugo-theme-ananke => ../`를 유지한다. 이 빌드에 Go CLI는 필요하지 않았다.
-- 공개 KO/EN/JA 홈의 generator는 Hugo 0.138.0이다. 이 PC에는 PATH에서 Hugo가 발견되지 않아 같은 버전의 공식 Windows amd64 Extended를 별도 설치 없이 실행했다. 현 테마의 `GetMainCSS`가 `css.Sass`를 쓴다. 배포 호스트의 실행 파일 종류와 설치 상태, 미커밋 변경, Nginx 설정 및 public 원본은 미확인이다.
+- 공개 KO/EN/JA 홈의 generator는 Hugo 0.138.0이다. 이 PC에는 PATH에서 Hugo가 발견되지 않아 같은 버전의 공식 Windows amd64 Extended를 별도 설치 없이 실행했다. 현 테마의 `GetMainCSS`가 `css.Sass`를 쓴다. 운영 서버에서도 같은 버전의 Linux amd64 Extended를 확인했다. Nginx 설정 검사를 통과했으며 현재 public의 표본 7개는 응답 본문과 SHA-256이 같다.
 - `layouts` 41개, `assets` 501개, `i18n` 24개, `config` 2개는 분리 후 위 비교본과 Git blob이 모두 같다. 검토 자료와 동일하게 dist·fonts 디렉터리를 제외한 4개 영역에서는 기존 555개가 같고 수정 12개·추가 7개였다.
 - 테마 전체는 비교본과 607개가 같다. 기존 README와 PR 양식 차이, 예제 config 및 생성 캐시 2개의 부재는 유지했다. upstream 기본 JPG를 원래 이름으로 추가하면 공개 경로가 늘어나므로 기존 이름을 유지했다. 테마 전체 교체는 후속 작업이다.
 
@@ -23,7 +23,7 @@
 | `partials/plura/gtm-noscript.html` | 사이트 전용. body 시작 직후 GTM iframe 유지 | body 시작 hook이 같은 위치를 지원하는지 확인 |
 | `_default/baseof.html` | 위 noscript가 모든 헤더 변형보다 앞서야 해서 유지. GA와 canonical, RSS, Open Graph는 기존 구성 유지 | body 시작 hook을 쓸 수 있으면 전체 override 제거 |
 | `partials/site-navigation.html` | `menu.ko/en/ja` 순서, 외부 News의 새 창, 언어별 홈 전환, 바깥 클릭 닫기 | 언어별 main 메뉴, 헤더 hook 및 언어 선택 JS |
-| `partials/site-header.html` | 페이지 대표 이미지 → 언어 기본 배경 → 샘플 경로 순서, cover·어둡기·여백·`omit_header_text` 유지. `featured_image_class` 지역값은 미사용 | 헤더 설정과 구성요소 hook |
+| `partials/site-header.html` | 페이지 대표 이미지 → 언어 기본 배경 → 샘플 경로 순서, cover·어둡기·여백·`omit_header_text` 유지. 일반 글(`.IsPage`)의 제목과 설명에만 운영 서버의 반투명 검정 패널과 그림자를 적용한다. `featured_image_class` 지역값은 미사용 | 헤더 설정과 구성요소 hook |
 | `partials/site-footer.html` | 언어별 회사 링크, 사이트 copyright, social과 PLURA 배지 스크립트 | footer hook, 회사 주소 설정 |
 | `layouts/index.html` | `mainSections` 제한 없이 언어별 `RegularPages.ByDate.Reverse` 상위 50개. 대표 이미지, 글 요약, 번역 제목 | 전체 섹션 정렬과 한도 지원 시 기본 홈 재검토 |
 | `_default/list.html` | 8개씩 표시. 대표 이미지와 제목, Description → summary → Plain의 텍스트를 150자로 줄이고 번역 링크 및 페이지 이동 제공 | 기본 카드와 요약 hook |
@@ -61,28 +61,46 @@
 
 다음 전환에서는 먼저 production·홈·KO/JA 조건의 분석 partial을 head 끝에 연결한다. 외부 JS와 초기화 순서를 보존하고 해당 두 페이지만 한 번씩 출력되는지 확인한 뒤 같은 변경에서 sed를 제거한다. GA4와 GTM의 중복 이벤트를 검토하고 미리보기 전송을 차단한다. 루트는 쿼리와 저장값 우선순위를 확정한 뒤 정적 파일로 통합하고 배포 시 덮어쓰기를 제거한다. 세 언어 직접 주소와 JS 없는 진입을 함께 시험한다.
 
+## 운영 헤더 회수와 배포 전 확인
+
+2026-12-13 점검 시 운영 서버의 HEAD는 `3ae9b9c2`였다. 추적 파일 중 미커밋 변경은 `themes/ananke/layouts/partials/site-header.html` 한 건이었다. 일반 글에만 투명도 효과가 있는 배경(검정, 불투명도 72%)과 텍스트 그림자를 추가한 변경이다. 홈, 섹션, 분류 및 태그 화면에는 패널이 없다. 변경분을 `layouts/partials/site-header.html`로 회수했다. 테마 쪽 파일은 비교본 그대로 유지한다.
+
+- 서버 원본과 프로젝트 헤더의 SHA-256은 `47fb61ebb0706ddc99f28b30a6adba500c30e37b78e6ca683c83e9b81229e060`이다.
+- Git main과 운영 헤더 복원본을 별도로 비교했다. 기본 본문 458개에서 제목 패널이 추가됐고 다른 화면 1,788개는 헤더 공백만 달랐다. CSS 소스맵 1개의 경로를 제외한 나머지 2,249개 파일은 바이트가 같다.
+- **배포 전 주의** · 서버의 기존 수정분과 PR의 테마 원본 복원을 3방향 병합하면 해당 파일에서 충돌이 발생한다. 서버에 미커밋 변경이 남아 있는 상태에서 `git pull --autostash --rebase`를 실행하면 복원 중 충돌할 수 있다. GitHub의 병합 가능 여부는 서버 작업 트리를 검사하지 않는다.
+- 실제 배포 전 서버의 변경 내역과 해시를 다시 확인하고 서버 수정본과 현재 public을 백업한다. 추가 편집이 있으면 먼저 차이를 검토한다. 운영자가 보존을 확인한 뒤 서버에 남은 테마 수정분을 정리하고 검증한 커밋을 반영한다. 이 PR은 운영 작업을 수행하지 않는다.
+
 ## 재현과 검증
 
-같은 콘텐츠의 두 checkout과 서로 다른 빈 출력 폴더를 사용한다. 아래는 저장소 바깥의 예시 명령이다. `main-src`는 위 기준 커밋, `branch-src`는 이 브랜치다.
+아래는 Linux에서 Hugo 0.138.0 Extended로 점검 시점의 동작을 비교하는 예시다. `main-src`는 `3ae9b9c2`가 있는 저장소, `branch-src`는 이 PR의 체크아웃이다. 임시 폴더에 Git main 소스를 내보낸 뒤 운영 서버 원본의 해시와 일치하는 헤더를 복원한다. 기존 checkout의 테마 파일은 건드리지 않는다. 배포 후처리 전의 두 Hugo 출력 전체를 비교한다.
 
 ```sh
+set -eu
+tmp=$(mktemp -d)
+mkdir "$tmp/baseline"
+git -C main-src archive -o "$tmp/main.tar" 3ae9b9c2ecf4defd326b0bf82ec9183a8a35fc32
+tar -xf "$tmp/main.tar" -C "$tmp/baseline"
+header=layouts/partials/site-header.html
+cp "branch-src/$header" "$tmp/baseline/themes/ananke/$header"
+echo "47fb61ebb0706ddc99f28b30a6adba500c30e37b78e6ca683c83e9b81229e060  $tmp/baseline/themes/ananke/$header" | sha256sum -c -
 export GOMAXPROCS=1 HUGO_NUMWORKERMULTIPLIER=1
-hugo --source main-src --environment production --destination "$PWD/main-out" --templateMetrics --printPathWarnings
-hugo --source branch-src --environment production --destination "$PWD/branch-out" --templateMetrics --printPathWarnings
-python3 branch-src/scripts/compare-theme-builds.py main-out branch-out > main-urls.txt
+hugo --source "$tmp/baseline" --environment production --destination "$tmp/baseline-out" --templateMetrics --printPathWarnings
+hugo --source branch-src --environment production --destination "$tmp/branch-out" --templateMetrics --printPathWarnings
+python3 branch-src/scripts/compare-theme-builds.py "$tmp/baseline-out" "$tmp/branch-out" > "$tmp/urls.txt"
+echo "$tmp/urls.txt"
 ```
 
 | 검증 | 결과 |
 |---|---|
-| 빌드 두 쌍 | 기본 병렬과 단일 작업 모두 종료 코드 0. 단일 작업 비교에서 4,496개 경로가 같고 2,244개는 바이트 일치, 2,251개는 custom.css 링크 끝 CRLF → LF만 다르며 1개는 소스맵 경로 차이다. |
-| 콘텐츠 | Markdown KO 322, EN 28, JA 162, 비활성 FR 4개. `_index.md` 등을 포함한다. 기본 본문 279/23/156개, 별도 `page/single` 2개. 홈 50/23/50개, 목록 66개. 표 532개와 코드 요소 2,550개가 유지됐다. |
+| 운영 헤더 복원본과 PR | 단일 작업 빌드 모두 종료 코드 0. 4,496개 경로가 같고 2,244개는 바이트 일치, 2,251개는 custom.css 링크 끝 CRLF → LF만 다르며 1개는 소스맵 경로 차이다. |
+| 콘텐츠 | Markdown KO 322, EN 28, JA 162, 비활성 FR 4개. `_index.md` 등을 포함한다. 기본 본문 279/23/156개 모두 패널 확인, 별도 `page/single` 2개. 홈 50/23/50개, 목록 66개. 표 532개와 코드 요소 2,550개가 유지됐다. |
 | 주소와 검색 | 언어별 sitemap이 공개본과 바이트 일치. 고유 loc 1,345/145/706개. 홈 RSS 링크가 각각 같은 순서다. XML 1,740개 및 robots.txt 동일. 언어별 404 보존. hreflang은 sitemap에서 확인했으며 기존 공통 HTML에 별도 언어 alternate 링크는 없다. |
-| Chrome | 1440×960과 390×844에서 언어별 홈·목록·본문, 메뉴 열기·외부 클릭·다른 언어 홈 주소, KO 페이지 이동, 이미지와 다이어그램 확대, Escape·Tab·초점, 루트 언어 선택을 비교했다. 26쌍 중 최초 모바일 이미지 확대만 4픽셀 차이, 렌더링 안정 후 양쪽 각 3회 동일했다. |
-| Mermaid | 73개 문서의 실제 블록 102개를 기존 스크립트로 묶음 검증해 102개 모두 SVG 및 확대 대상이 됐다. CDN 응답은 11.17.2였다. 실제 PQC 글에서도 두 도식의 확대를 확인했다. |
+| Chrome | 1440×960과 390×844에서 언어별 홈·목록·본문, 메뉴 열기·외부 클릭·다른 언어 홈 주소, KO 페이지 이동, 이미지와 다이어그램 확대, Escape·Tab·초점, 루트 언어 선택을 비교했다. KO·EN·JA 글의 헤더와 PQC 글을 포함해 운영 헤더 복원본과 PR의 캡처 34쌍이 모두 일치했다. |
+| Mermaid | 73개 문서의 실제 블록 102개를 기존 스크립트로 묶음 검증해 102개 모두 SVG 및 확대 대상이 됐다. 처음 확인한 CDN 버전 11.17.2를 캐시에서 다시 사용했다. 실제 PQC 글에서도 두 도식의 확대를 확인했다. |
 
 ### 기존 문제와 검토 한계
 
-1. KO·JA의 `tags/mitre-attck/index.{html,xml}`에 공백 문자가 다른 태그들이 같은 경로를 쓴다. `--printPathWarnings`가 두 빌드 모두에서 경고한다. 기본 병렬 빌드에서 JA 태그 HTML·RSS 내용이 달랐고 두 빌드를 단일 작업으로 실행하면 일치했다. 비교 스크립트는 이 충돌을 무시하지 않는다. 태그 정규화는 별도 콘텐츠 검토가 필요하다.
+1. KO·JA의 `tags/mitre-attck/index.{html,xml}`에 공백 문자가 다른 태그들이 같은 경로를 쓴다. `--printPathWarnings`가 두 빌드 모두에서 경고한다. 헤더 회수 전의 기본 병렬 비교에서 JA 태그 HTML·RSS 내용이 달랐고 두 빌드를 단일 작업으로 실행하면 일치했다. 비교 스크립트는 이 충돌을 무시하지 않는다. 태그 정규화는 별도 콘텐츠 검토가 필요하다.
 2. EN·JA의 QnA 메뉴는 해당 언어의 출력 대상이 없다. 기본 배경 `/images/ko-bg.png`, `/images/ja-bg.png`는 공개 요청도 404다. 홈은 `_index.md`의 JPG를 우선한다. 헤더와 본문의 같은 호스트 이미지 참조 중 상대경로 등을 포함한 198개 고유 경로가 로컬 파일과 연결되지 않았다. 모두 운영 404로 판정한 수치는 아니다. 두 빌드의 참조와 이미지 파일은 동일하다.
-3. 공개 홈·Column은 네이버 삽입과 헤더 공백을 제외하면 비교 시점 빌드와 일치했다. 공개 PQC 본문에는 main의 최근 편집과 차이가 있었다. 이 PR은 Git의 글과 이미지를 기준으로 한다. 운영 전 서버에만 있는 변경의 유무는 별도로 확인해야 한다.
+3. 점검한 내부 Nginx와 공개 HTTPS 응답 18건은 상태 코드와 본문이 일치했다. 배포 스크립트의 루트 대체와 네이버 삽입을 로컬에서 재현했을 때 정상 응답 15건은 운영 헤더 복원본과 바이트가 같았다. PR에서는 9건이 같고 PQC 본문을 포함한 HTML 6건은 CSS 링크 끝 줄바꿈만 달랐다. `/404.html`과 EN·JA QnA는 모두 404였다. HTTP 비교는 이 표본에 한정한다.
 4. `git diff --check`는 원본 그대로 복원한 `themes/ananke/layouts/index.html` 7·58행의 공백을 지적한다. 이 파일은 비교 태그와 같은 blob이며 사이트 파일의 공백 검사는 통과한다.
