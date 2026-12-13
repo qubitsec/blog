@@ -47,7 +47,11 @@ TLS에서 **키 교환**과 **서버 인증**은 서로 다른 역할을 한다.
 
 이 구조에서 브라우저가 HTTPS로 접속하는 대상은 HAProxy다. HAProxy가 TLS 연결을 처리하고, 복호화한 요청을 사용자 웹서버에 전달한다.
 
-Let’s Encrypt 인증서는 HAProxy에 적용한다. 인증서의 발급·갱신과 HAProxy 반영은 ACME 클라이언트 등을 이용해 자동화한다. 암호 라이브러리 업데이트와 TLS 정책 변경도 이 앞단에서 관리한다.
+Let’s Encrypt 인증서는 HAProxy에 적용한다. 인증서의 발급·갱신과 HAProxy 반영은 ACME 클라이언트 등을 이용해 자동화한다.
+
+**ACME(Automatic Certificate Management Environment)**는 도메인 관리 권한 확인과 TLS 인증서의 발급·갱신을 자동화하는 표준 프로토콜이다. [10]
+
+암호 라이브러리 업데이트와 TLS 정책 변경도 이 앞단에서 관리한다.
 
 **사용자 웹서버에는 공인 인증서도, 별도의 사설 인증서도 설치하지 않는다. 인증서를 갱신하거나 교체하는 작업도 수행하지 않는다.**
 
@@ -162,3 +166,4 @@ Let’s Encrypt와 HAProxy를 중심으로, 운영자가 실제로 적용하고 
 7. HAProxy Technologies, [How to enable post-quantum cryptography & TLS termination with HAProxy](https://www.haproxy.com/blog/how-to-enable-post-quantum-cryptography-and-tls-termination-with-haproxy).
 8. Let’s Encrypt, [Cryptographic Algorithm Plans and Recommendations](https://letsencrypt.org/2026/12/03/crypto-algorithms.html), 2026-12-03.
 9. Chromium, [Post-Quantum HTTPS Authentication Roadmap](https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/), 2026-02-27.
+10. IETF, [RFC 8555: Automatic Certificate Management Environment (ACME)](https://www.rfc-editor.org/rfc/rfc8555.html), 2019-03.
