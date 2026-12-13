@@ -21,3 +21,183 @@ other = "最近の投稿"
 
 [viewAll]
 other = "すべてを見る"
+
+[find]
+other = "検索"
+
+[query]
+other = "本文・見出しを検索"
+
+[searchLabel]
+other = "何をお探しですか？"
+
+[topics]
+other = "テーマから読む"
+
+[pathLabel]
+other = "おすすめの読む順番"
+
+[allTagged]
+other = "このタグの記事一覧"
+
+[topic]
+other = "テーマ"
+
+[kind]
+other = "記事の種類"
+
+[locale]
+other = "言語"
+
+[showAll]
+other = "すべて"
+
+[examples]
+other = "検索の例"
+
+[searching]
+other = "検索中…"
+
+[emptyResults]
+other = "該当する記事がありません。言葉や条件を変えてお試しください。"
+
+[searchError]
+other = "検索データを取得できませんでした。"
+
+[retry]
+other = "再試行"
+
+[resultCount]
+other = "検索結果 {n} 件"
+
+[loadMore]
+other = "さらに表示"
+
+[noScript]
+other = "検索には JavaScript が必要です。下のテーマから記事をご覧ください。"
+
+[browse]
+other = "タグ一覧へ"
+
+[articleToc]
+other = "この記事の目次"
+
+[permalink]
+other = "見出しへのリンク"
+
+[minutes]
+other = "約%d分で読めます"
+
+[written]
+other = "公開日"
+
+[reviewed]
+other = "技術レビュー日"
+
+[audience]
+other = "対象"
+
+[applicable]
+other = "対象環境"
+
+[verified]
+other = "検証環境"
+
+[status]
+other = "文書の状態"
+
+[nextDoc]
+other = "続編"
+
+[keyPoints]
+other = "要点"
+
+[resources]
+other = "検証資料"
+
+[copyHash]
+other = "ハッシュをコピー"
+
+[copiedHash]
+other = "コピーしました"
+
+[manualCopy]
+other = "ハッシュを選択してコピーしてください"
+
+[copyCodeUx]
+other = "コードをコピー"
+
+[codeUx]
+other = "コード"
+
+[kind-column]
+other = "コラム"
+
+[kind-tech]
+other = "技術"
+
+[kind-respond]
+other = "対応"
+
+[kind-threats]
+other = "脅威分析"
+
+[kind-qna]
+other = "よくある質問"
+
+[kind-report]
+other = "試験記録"
+
+[kind-guide]
+other = "ガイド"
+
+[stage-start]
+other = "基礎を知る"
+
+[stage-apply]
+other = "構成と導入"
+
+[stage-check]
+other = "結果を確認"
+
+[stage-ops]
+other = "運用と変更点"
+
+[homeLocale]
+other = "ホーム"
+
+[filesize]
+other = "バイト"
+
+[previousUx]
+other = "前の記事"
+
+[nextUx]
+other = "次の記事"
+
+[recentUx]
+other = "新着記事"
+
+[uxViewer]
+other = "画像ビューア"
+
+[uxClose]
+other = "拡大表示を閉じる"
+
+[uxZoomed]
+other = "拡大画像"
+
+[uxDiagram]
+other = "拡大した Mermaid 図"
+
+[uxOpen]
+other = "画像を拡大"
+
+[uxZoom]
+other = "拡大する"
+
+[uxMatches]
+other = "一致する見出し"
+
+[uxCurated]
+other = "特集テーマ"

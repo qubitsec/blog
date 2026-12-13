@@ -1,0 +1,159 @@
+{
+  "ko": [
+    {
+      "key": "pqc",
+      "tag": "pqc",
+      "title": "PQC 전환",
+      "intro": "양자내성암호의 기초부터 인증서와 VPN 전환까지",
+      "steps": [
+        {
+          "stage": "start",
+          "page": "qna/q26-pqc",
+          "reason": "PQC를 도입해야 하는 이유와 시점을 질문별로 짚습니다. 전환 계획을 세우기 전에 읽어 보세요.",
+          "anchor": "1-pqc를-지금-도입해야-하나요"
+        },
+        {
+          "stage": "apply",
+          "page": "column/pqc-letsencrypt-haproxy-two-stage",
+          "reason": "웹 서비스에서 인증서를 관리하는 지점과 키 교환 구간을 구성도로 구분합니다.",
+          "anchor": "전체-구성도--flowchart"
+        },
+        {
+          "stage": "check",
+          "page": "qna/q27-pqc-vpn",
+          "reason": "OpenVPN 환경에서 실제 지원 여부를 확인할 때 살펴볼 항목을 모았습니다.",
+          "anchor": "20-openvpn-환경에서-pqc-지원을-어떻게-확인하나요"
+        },
+        {
+          "stage": "ops",
+          "page": "column/pqc-current-state",
+          "reason": "서버의 라이브러리와 별도로 추적해야 할 브라우저와 앱의 지원 일정을 살펴봅니다.",
+          "anchor": "3-브라우저와-앱의-지원-로드맵을-따로-확인한다"
+        }
+      ]
+    },
+    {
+      "key": "ai",
+      "tag": "ai공격",
+      "title": "AI 공격",
+      "intro": "에이전트 권한과 관측 기록",
+      "steps": [
+        {
+          "stage": "start",
+          "page": "qna/q23-ai-agent",
+          "reason": "AI 에이전트가 가진 권한을 먼저 파악하고 운영자가 정할 범위를 살펴봅니다."
+        },
+        {
+          "stage": "check",
+          "page": "column/howto-artex-llm",
+          "reason": "사내 모의시험에서 두 관측 기록을 비교한 절입니다. 각각의 기록이 보여 주는 범위를 구분합니다.",
+          "anchor": "waf-화면과-독립-수집-기록의-대조"
+        }
+      ]
+    },
+    {
+      "key": "web",
+      "tag": "waf",
+      "title": "웹 공격 대응",
+      "intro": "웹 방화벽의 역할과 HTTP 요청 점검",
+      "steps": [
+        {
+          "stage": "start",
+          "page": "column/waf_ips_utm_comparison",
+          "reason": "장비별 역할을 비교해 웹 서비스에 필요한 보호 범위를 정합니다."
+        },
+        {
+          "stage": "apply",
+          "page": "respond/java4shell-waf-get-post-put",
+          "reason": "HTTP 메서드별 검사 범위를 사례로 읽고 운영 환경과 비교합니다."
+        }
+      ]
+    }
+  ],
+  "en": [
+    {
+      "key": "pqc",
+      "tag": "pqc",
+      "source": "ko",
+      "title": "Post-quantum cryptography",
+      "intro": "Key exchange, certificates and VPNs · In Korean"
+    },
+    {
+      "key": "ai",
+      "tag": "ai-security",
+      "title": "AI security",
+      "intro": "Security data and AI in practice",
+      "steps": [
+        {
+          "stage": "start",
+          "page": "column/plura-xdr-ai-infosec-moat",
+          "reason": "Explore the role of security data before comparing tools that use large language models."
+        }
+      ]
+    },
+    {
+      "key": "web",
+      "tag": "web-security",
+      "title": "Web attack response",
+      "intro": "From HTTP logs to incident reports",
+      "steps": [
+        {
+          "stage": "start",
+          "page": "column/why_analyze_get_post_logs",
+          "reason": "Compare the information in two types of HTTP logs before reading the incident report."
+        },
+        {
+          "stage": "check",
+          "page": "threats/case-gs_credential_stuffing",
+          "reason": "See how the GS Retail and GS Home Shopping incidents affected customer accounts."
+        }
+      ]
+    }
+  ],
+  "ja": [
+    {
+      "key": "pqc",
+      "tag": "pqc",
+      "source": "ko",
+      "title": "耐量子暗号への移行",
+      "intro": "鍵交換、証明書、VPN の移行手順（韓国語原文）"
+    },
+    {
+      "key": "ai",
+      "tag": "ai",
+      "title": "AI とセキュリティ",
+      "intro": "AI 製品の役割と運用上の注意点",
+      "steps": [
+        {
+          "stage": "start",
+          "page": "column/is-sentinelone-really-ai",
+          "reason": "AI と呼ばれる機能の違いを把握するため、製品と ChatGPT の比較を読みます。",
+          "anchor": "3-chatgptとの比較分析"
+        },
+        {
+          "stage": "ops",
+          "page": "column/plura-xdr-ai-infosec-moat",
+          "reason": "製品の違いを踏まえ、運用に必要なセキュリティデータを考えます。"
+        }
+      ]
+    },
+    {
+      "key": "web",
+      "tag": "waf",
+      "title": "ウェブ攻撃への対応",
+      "intro": "WAF の選定とクラウドでの運用",
+      "steps": [
+        {
+          "stage": "start",
+          "page": "column/waf_hardware_vs_software",
+          "reason": "導入方式を選ぶため、ハードウェアとソフトウェアの特徴を比較します。"
+        },
+        {
+          "stage": "apply",
+          "page": "respond/xwaf_cloud_native",
+          "reason": "クラウド環境の運用例として、サービス型 WAF の構成を確認します。"
+        }
+      ]
+    }
+  ]
+}

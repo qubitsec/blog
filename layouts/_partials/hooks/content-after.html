@@ -1,0 +1,12 @@
+{{ with .Params.plura }}
+  {{ with .resources }}
+    <section class="ux-files">
+      <h2>{{ T "resources" }}</h2>
+      {{ with $.Params.plura.verification_scope }}<p>{{ . }}</p>{{ end }}
+      {{ with $.Params.plura.verified_environment }}<p>{{ T "verified" }} · {{ delimit . ", " }}</p>{{ end }}
+      {{ range . }}
+        {{ partial "plura/file.html" (dict "page" $ "item" .) }}
+      {{ end }}
+    </section>
+  {{ end }}
+{{ end }}

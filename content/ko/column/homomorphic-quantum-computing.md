@@ -5,6 +5,7 @@ draft: false
 description: "동형암호는 여전히 중요한 기술이지만, 양자컴퓨터 시대의 주력 보안 기술이 될 가능성은 높지 않다. 양자 시대의 중심은 계산 보호보다 공개키 인프라 전환에 있고, 그 주인공은 PQC다."
 featured_image: "/cdn/column/homomorphic-quantum-computing.png"
 tags: ["동형암호", "FHE", "양자컴퓨터", "PQC", "양자내성암호", "QKD", "보안전략", "AI"]
+topic_keys: ["pqc"]
 ---
 
 동형암호는 오랫동안  

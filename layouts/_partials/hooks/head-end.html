@@ -1,4 +1,4 @@
-{{ if and (not .Params.featured_image) (in (slice "term" "taxonomy" "section" "page") .Kind) }}
+{{ if and (not .Params.featured_image) (in (slice "taxonomy" "section") .Kind) }}
   <style>
     body > header:not(.cover) > div {
       background: linear-gradient(#0006, #0006), url("{{ .Site.Params.background_image | relURL }}") center/cover;
@@ -25,3 +25,5 @@
     </script>
   {{ end }}
 {{ end }}
+
+{{ partial "plura/styles.html" . }}

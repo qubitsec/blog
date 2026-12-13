@@ -1,0 +1,3 @@
+{{- $level := math.Max 2 .Level -}}
+{{- $same := and (eq .Level 1) (eq (.Text | plainify | strings.TrimSpace) (.Page.Title | strings.TrimSpace)) -}}
+<h{{ $level }} id="{{ .Anchor }}" tabindex="-1"{{ if $same }} class="ux-repeated"{{ end }}>{{ .Text }}<a class="ux-anchor" href="#{{ .Anchor }}" aria-label="{{ T "permalink" }}"></a></h{{ $level }}>

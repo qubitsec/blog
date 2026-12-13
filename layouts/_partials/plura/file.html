@@ -1,0 +1,20 @@
+{{- $name := .item.file -}}
+{{- if not (findRE "^[a-zA-Z0-9_-][a-zA-Z0-9._-]+[.][a-zA-Z0-9]+$" $name) }}{{ errorf "Invalid public file name %s" $name }}{{ end -}}
+{{- $base := strings.TrimSuffix (path.Ext .page.File.Path) .page.File.Path -}}
+{{- $path := path.Join "content" .page.Language.Lang $base $name -}}
+{{- $data := os.ReadFile $path -}}
+{{- if not $data }}{{ errorf "Missing or empty public file %s" $path }}{{ end -}}
+{{- $digest := crypto.SHA256 $data -}}
+<article class="ux-file" data-size="{{ len $data }}">
+  <div class="ux-byline">{{ .item.kind }} · {{ upper (strings.TrimPrefix "." (path.Ext $name)) }} · {{ len $data }} {{ T "filesize" }}</div>
+  <h3>{{ .item.name }}</h3>
+  <p>{{ .item.scope }}</p>
+  <a class="ux-download" download="{{ $name }}" href="{{ .page.RelPermalink }}{{ $name }}">{{ .item.action }} ↓</a>
+  <span class="ux-filename">{{ $name }}</span>
+  <div class="ux-sum">
+    <b>SHA-256</b>
+    <button type="button" hidden data-success="{{ T "copiedHash" }}" data-fail="{{ T "manualCopy" }}">{{ T "copyHash" }}</button>
+    <code>{{ $digest }}</code>
+    <span role="status"></span>
+  </div>
+</article>

@@ -5,6 +5,7 @@ draft: false
 description: "xWAFはクラウド環境に最適化されたSaaS型ウェブファイアウォールサービスです。運用の複雑性を減らしつつ、最新の攻撃に対応する強力な保護機能を提供します。"
 featured_image: "cdn/respond/xwaf_cloud_native.png"
 tags: ["ウェブファイアウォール", "次世代WAF", "クラウドセキュリティ", "APIセキュリティ", "クレデンシャルスタッフィング", "ゼロデイ対応"]
+topic_keys: ["web"]
 ---
 
 ## 🌐 [**xWAF (https://xwaf.io)**](https://xwaf.io)

@@ -5,6 +5,12 @@ draft: false
 description: "PQC는 먼 미래의 연구 주제가 아니라, 이미 표준화와 구현이 시작된 전환 과제다. NIST 표준화, OpenSSL 지원 현황, 브라우저·애플리케이션 확산 조건, 현실 적용 단계, 그리고 한국형 PQC의 방향성까지 현재 시점에서 정리한다."
 featured_image: "/cdn/column/pqc-current-state.png"
 tags: ["PQC", "양자내성암호", "NIST", "OpenSSL", "ML-KEM", "ML-DSA", "SLH-DSA", "KpqC", "양자보안", "암호전환", "브라우저보안", "TLS"]
+topic_keys: ["pqc"]
+params:
+  plura:
+    key_points: ["NIST 표준화와 OpenSSL 구현 현황을 정리합니다.", "브라우저와 애플리케이션별로 지원 범위를 확인할 때 고려할 점을 살펴봅니다."]
+    audience: ["암호 전환을 준비하는 인프라 담당자"]
+    applicable_environment: ["OpenSSL", "브라우저", "애플리케이션"]
 ---
 
 양자 내성 암호(PQC)는  

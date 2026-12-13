@@ -5,6 +5,7 @@ draft: false
 description: "양자 컴퓨팅은 아직 범용 단계에 이르지 못했지만, 공개키 암호체계에는 이미 장기적 위협이 되기 시작했다. 지금 필요한 것은 공포 마케팅이 아니라 PQC 전환을 위한 현실적인 준비다."
 featured_image: "/cdn/column/quantum_computing_progress.png"
 tags: ["Quantum Computing", "PQC", "Post-Quantum Cryptography", "Cybersecurity", "TLS", "CISO"]
+topic_keys: ["pqc"]
 ---
 
 양자 컴퓨팅을 이야기할 때  

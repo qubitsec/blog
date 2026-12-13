@@ -1,0 +1,21 @@
+{{/* Keep search terms out of analytics, the external badge and referrer headers. */}}
+<!doctype html>
+<html lang="{{ .Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,follow">
+  <title>{{ .Title }} | {{ site.Title }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
+  {{ partial "site-style.html" . }}
+  {{ partial "site-scripts.html" . }}
+  {{ partial "plura/styles.html" . }}
+</head>
+<body class="avenir">
+  {{ partial "plura/masthead.html" . }}
+  <main>{{ block "main" . }}{{ end }}</main>
+  {{ partial "site-footer.html" . }}
+</body>
+</html>

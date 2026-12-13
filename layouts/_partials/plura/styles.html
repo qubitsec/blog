@@ -1,0 +1,1 @@
+{{ with resources.Get "css/phase1.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}

@@ -60,3 +60,183 @@ other = "읽기 시간: {{ .Count }}분 (단어 수: {{ .WordCount }} 단어)"
 
 [menuToggle]
 other = "메뉴"
+
+[find]
+other = "검색"
+
+[query]
+other = "본문과 소제목에서 검색"
+
+[searchLabel]
+other = "무엇을 찾고 계신가요?"
+
+[topics]
+other = "주제별 읽기"
+
+[pathLabel]
+other = "추천 읽기 순서"
+
+[allTagged]
+other = "이 태그의 모든 글"
+
+[topic]
+other = "주제"
+
+[kind]
+other = "글 유형"
+
+[locale]
+other = "언어"
+
+[showAll]
+other = "전체"
+
+[examples]
+other = "추천 검색어"
+
+[searching]
+other = "검색 중…"
+
+[emptyResults]
+other = "일치하는 글이 없습니다. 다른 표현으로 검색하거나 필터를 바꿔 보세요."
+
+[searchError]
+other = "검색 자료를 불러오지 못했습니다."
+
+[retry]
+other = "다시 시도"
+
+[resultCount]
+other = "검색 결과 {n}편"
+
+[loadMore]
+other = "다음 결과 보기"
+
+[noScript]
+other = "검색에는 JavaScript가 필요합니다. 주제별 목록에서 글을 읽을 수 있습니다."
+
+[browse]
+other = "전체 글 찾아보기"
+
+[articleToc]
+other = "이 글의 목차"
+
+[permalink]
+other = "이 절의 링크"
+
+[minutes]
+other = "읽기 약 %d분"
+
+[written]
+other = "작성"
+
+[reviewed]
+other = "기술 검토"
+
+[audience]
+other = "적용 대상"
+
+[applicable]
+other = "적용 환경"
+
+[verified]
+other = "검증 환경"
+
+[status]
+other = "문서 상태"
+
+[nextDoc]
+other = "후속 문서"
+
+[keyPoints]
+other = "핵심 요약"
+
+[resources]
+other = "검증 자료"
+
+[copyHash]
+other = "해시 복사"
+
+[copiedHash]
+other = "복사했습니다"
+
+[manualCopy]
+other = "해시를 선택해 복사하세요"
+
+[copyCodeUx]
+other = "코드 복사"
+
+[codeUx]
+other = "코드"
+
+[kind-column]
+other = "칼럼"
+
+[kind-tech]
+other = "기술"
+
+[kind-respond]
+other = "대응"
+
+[kind-threats]
+other = "위협 분석"
+
+[kind-qna]
+other = "질문과 답변"
+
+[kind-report]
+other = "시험 기록"
+
+[kind-guide]
+other = "가이드"
+
+[stage-start]
+other = "처음 이해하기"
+
+[stage-apply]
+other = "구성·적용하기"
+
+[stage-check]
+other = "결과 확인하기"
+
+[stage-ops]
+other = "운영·변경 사항 확인하기"
+
+[homeLocale]
+other = "홈"
+
+[filesize]
+other = "바이트"
+
+[previousUx]
+other = "이전 글"
+
+[nextUx]
+other = "다음 글"
+
+[recentUx]
+other = "최신 글"
+
+[uxViewer]
+other = "이미지 확대 보기"
+
+[uxClose]
+other = "확대 화면 닫기"
+
+[uxZoomed]
+other = "확대 이미지"
+
+[uxDiagram]
+other = "확대된 Mermaid 다이어그램"
+
+[uxOpen]
+other = "이미지 크게 보기"
+
+[uxZoom]
+other = "크게 보기"
+
+[uxMatches]
+other = "관련 절"
+
+[uxCurated]
+other = "편집 주제"

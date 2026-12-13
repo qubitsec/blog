@@ -1,0 +1,32 @@
+{{ with .Params.plura }}
+  {{ $m := . }}
+  {{ $rows := slice }}
+  {{ range slice (slice "audience" "audience") (slice "applicable_environment" "applicable") (slice "verified_environment" "verified") }}
+    {{ $field := index . 0 }}
+    {{ $label := index . 1 }}
+    {{ with index $m $field }}
+      {{ $rows = $rows | append (dict "name" (T $label) "value" (delimit . " · ")) }}
+    {{ end }}
+  {{ end }}
+  {{ if or .key_points $rows .technical_reviewed_at .document_status .successor }}
+    <section class="ux-meta">
+      {{ with .key_points }}
+        <h2>{{ T "keyPoints" }}</h2>
+        <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+      {{ end }}
+      <dl>
+        {{ range $rows }}<dt>{{ .name }}</dt><dd>{{ .value }}</dd>{{ end }}
+        {{ with .technical_reviewed_at }}
+          {{ if not $m.review_reference }}{{ errorf "Missing review evidence on %s" $.RelPermalink }}{{ end }}
+          <dt>{{ T "reviewed" }}</dt><dd><time>{{ time.Format "2006-01-02" . }}</time>{{ with $m.reviewed_by }} · {{ . }}{{ end }}</dd>
+        {{ end }}
+        {{ with .document_status }}<dt>{{ T "status" }}</dt><dd>{{ . }}</dd>{{ end }}
+        {{ with .successor }}
+          {{ with site.GetPage . }}
+            <dt>{{ T "nextDoc" }}</dt><dd><a href="{{ .RelPermalink }}">{{ .Title }}</a></dd>
+          {{ else }}{{ errorf "Missing successor on %s" $.RelPermalink }}{{ end }}
+        {{ end }}
+      </dl>
+    </section>
+  {{ end }}
+{{ end }}

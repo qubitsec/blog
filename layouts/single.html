@@ -1,60 +1,43 @@
+{{ define "header" }}{{ partial "plura/masthead.html" . }}{{ end }}
 {{ define "main" }}
-  <article class="mw8 center ph3 ph5-ns pb5">
-    <!-- 본문 헤더 -->
-    <header class="mt4 mb4">
-      <h1 class="f2 lh-title fw7">{{ .Title | default .Site.Params.defaultTitle }}</h1>
-
-      <!-- 작성자 및 날짜 -->
-      <div class="f6 fw4 gray">
-        {{ with .Params.author | default .Site.Params.author }}
-          <span>{{ i18n "by" }} <strong>{{ . }}</strong></span>
-        {{ end }}
+  {{/* An image-only heading should contribute its alt text, not a second image, to navigation. */}}
+  {{ $toc := .TableOfContents | replaceRE `<img\b[^>]*\balt="([^"]*)"[^>]*>` "$1" | safeHTML }}
+  {{ $show := in $toc "<a " }}
+  <article class="ux-shell ux-article" data-article>
+    <header class="ux-heading">
+      <a class="ux-section" href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.LinkTitle }}</a>
+      <h1>{{ .Title | default .LinkTitle | default .File.ContentBaseName }}</h1>
+      <div class="ux-byline">
+        <strong>{{ .Params.author | default .Site.Params.author }}</strong>
         {{ if not .Date.IsZero }}
-          <time class="ml3" datetime="{{ .Date.Format "2006-01-02" }}">
-            {{ .Date.Format "2006-01-02" }}
-          </time>
+          <span>{{ T "written" }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></span>
         {{ end }}
+        {{ with .ReadingTime }}<span>{{ printf (T "minutes") . }}</span>{{ end }}
       </div>
     </header>
-
-    <!-- 본문 콘텐츠 -->
-    <div class="nested-copy-line-height lh-copy f5"
-         style="font-family: {{ .Site.Params.contentFontFamily | default "'Roboto', sans-serif" }};
-                line-height: {{ .Site.Params.contentLineHeight | default "1.8" }};
-                font-size: {{ .Site.Params.contentFontSize | default "1.1rem" }};">
-      {{ .Content }}
-    </div>
-
-    <!-- 태그 섹션 -->
-    {{ with .Params.tags }}
-    <div class="mt4 bt b--light-gray pt3">
-      <h3 class="f5 fw6 mt0 mb3">Tags</h3>
-      <ul class="list pl0 flex flex-wrap">
-        {{ range . }}
-          <li class="mr2 mb2">
-            <a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/" class="link dim br2 ba b--moon-gray ph2 pv1 f6 gray">
-              #{{ . }}
-            </a>
-          </li>
-        {{ end }}
-      </ul>
-    </div>
-    {{ end }}
-
-    <!-- 하단 네비게이션 -->
-    <nav class="bt b--light-gray mt5 pt3">
-      <div class="flex justify-between">
-        {{ with .PrevInSection }}
-        <a href="{{ .RelPermalink }}" class="link dim gray f6">
-          ← {{ .Title }}
-        </a>
-        {{ end }}
-        {{ with .NextInSection }}
-        <a href="{{ .RelPermalink }}" class="link dim gray f6">
-          {{ .Title }} →
-        </a>
-        {{ end }}
+    <div class="ux-reader{{ if not $show }} ux-no-toc{{ end }}">
+      {{ if $show }}
+        <aside>
+          <details class="ux-toc" open>
+            <summary>{{ T "articleToc" }}</summary>
+            {{ $toc }}
+          </details>
+        </aside>
+      {{ end }}
+      <div class="ux-column">
+        {{ partials.Include "hook.html" (dict "hook" "content-before" "context" .) }}
+        <div class="ux-body nested-copy-line-height" data-code="{{ T "codeUx" }}" data-copy="{{ T "copyCodeUx" }}">
+          {{ .Content }}
+        </div>
+        {{ partials.Include "hook.html" (dict "hook" "content-after" "context" .) }}
+        <div class="ux-tags">
+          {{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+        </div>
+        <nav class="ux-neighbours">
+          {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ T "previousUx" }}<strong>{{ .Title }}</strong></a>{{ end }}
+          {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ T "nextUx" }} →<strong>{{ .Title }}</strong></a>{{ end }}
+        </nav>
       </div>
-    </nav>
+    </div>
   </article>
 {{ end }}

@@ -1,16 +1,17 @@
-{{/* Keep the pre-upgrade taxonomy index and unpaginated term URLs. */}}
+{{ define "header" }}{{ partial "plura/masthead.html" . }}{{ end }}
 {{ define "main" }}
-  <article class="cf pa3 pa4-m pa4-l">
-    <div class="measure-wide-l center f4 lh-copy nested-copy-line-height nested-links {{ $.Param "text_color" | default "mid-gray" }}">
-      <p>{{ i18n "taxonomyPageList" . }}</p>
-    </div>
-  </article>
-  <div class="mw8 center">
-    <section class="flex-ns flex-wrap justify-around mt5">
+  <div class="ux-shell ux-tag">
+    {{ $name := replace (lower .Data.Term) " " "-" }}
+    {{ $hub := where (index hugo.Data.plura.topics .Language.Lang) "tag" $name }}
+    {{ if and $hub (eq .Data.Plural "tags") }}
+      {{ partial "plura/guide.html" (index $hub 0) }}
+      <h2>{{ T "allTagged" }} · {{ .Title }} ({{ len .Pages }})</h2>
+    {{ else }}
+      <h1>{{ .Title }}</h1>
+    {{ end }}
+    <section class="ux-tag-list">
       {{ range .Pages }}
-        <div class="relative w-100  mb4 bg-white">
-          {{ .Render "summary" }}
-        </div>
+        <div class="relative w-100 mb4 bg-white">{{ .Render "summary" }}</div>
       {{ end }}
     </section>
   </div>

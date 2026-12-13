@@ -1,44 +1,32 @@
+{{ define "header" }}{{ partial "plura/masthead.html" . }}{{ end }}
 {{ define "main" }}
-  <!-- 메인 콘텐츠 -->
-  <article class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy {{ $.Param "text_color" | default "mid-gray" }}">
-    {{ .Content }}
-  </article>
-
-  {{ if .IsHome }}
-    <div class="pa3 pa4-ns w-100 w-70-ns center">
-      <h1>{{ i18n "latestPostsTitle" }}</h1>
-      <section class="w-100 mw8">
-        {{ $n_posts := $.Site.Params.recent_posts_number | default 3 }} <!-- 동적 설정 -->
-        {{ $latestPosts := first $n_posts .Site.RegularPages.ByDate.Reverse }}
-        {{ range $latestPosts }}
-          <div class="relative w-100 mb4 flex-ns flex-wrap">
-            {{ $featured_image := partial "func/GetFeaturedImage.html" . }}
-            {{ $summary := .Summary | plainify | truncate (default .Site.Params.summaryLength 150) "..." }}
-
-            <!-- 이미지: 왼쪽에 작게 표시 -->
-            {{ if $featured_image }}
-              <div class="w-30-ns pr3-ns mb4 mb0-ns">
-                <a href="{{ .RelPermalink }}">
-                  <img src="{{ $featured_image }}" alt="{{ .Title }}" class="db w-100 br2 shadow-4" style="max-height: 150px; object-fit: cover;">
-                </a>
-              </div>
-            {{ end }}
-
-            <!-- 타이틀 및 요약 -->
-            <div class="w-70-ns">
-              <h2 class="f3 fw4 lh-title mt0">
-                <a href="{{ .RelPermalink }}" class="link black dim">{{ .Title }}</a>
-              </h2>
-              <p class="f5 lh-copy">{{ $summary }}</p>
-
-              <!-- 더 보기 링크 -->
-              <a href="{{ .RelPermalink }}" class="ba b--moon-gray bg-light-gray br2 color-inherit dib f7 hover-bg-moon-gray link mt2 ph2 pv1">
-                {{ $.Param "read_more_copy" | default (i18n "readMore") }}
-              </a>
-            </div>
-          </div>
-        {{ end }}
-      </section>
+  <section class="ux-hero" style="background-image:linear-gradient(95deg, #071c35f5, #0d3153cc 54%, #0d31534d),url('{{ .Params.featured_image | relURL }}')">
+    <div class="ux-shell">
+      <h1>{{ .Description | default .Title }}</h1>
+      {{ partial "plura/query.html" . }}
+      <details class="ux-quote">
+        <summary>{{ .Title }}</summary>{{ .Content }}
+      </details>
     </div>
-  {{ end }}
+  </section>
+  <div class="ux-shell">
+    {{ partial "plura/topics.html" . }}
+    <section class="ux-feed">
+      <h2>{{ T "recentUx" }}</h2>
+      {{ range first (.Site.Params.recent_posts_number | default 3) .Site.RegularPages.ByDate.Reverse }}
+        <article>
+          {{ with partial "func/GetFeaturedImage.html" . }}
+            <img src="{{ . }}" alt="" loading="lazy" decoding="async" width="208" height="128">
+          {{ end }}
+          <div>
+            <div class="ux-byline">{{ T (printf "kind-%s" (.Params.content_kind | default .Section)) }}
+              {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
+            </div>
+            <h3><a href="{{ .RelPermalink }}">{{ .Title | default .LinkTitle | default .File.ContentBaseName }}</a></h3>
+            <p>{{ .Description | default (.Summary | plainify) | truncate 180 }}</p>
+          </div>
+        </article>
+      {{ end }}
+    </section>
+  </div>
 {{ end }}

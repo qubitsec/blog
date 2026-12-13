@@ -5,6 +5,7 @@ draft: false
 description: "An overview of the large-scale credential stuffing attacks on GS Retail and GS Home Shopping during January–February 2025, including attack techniques."
 featured_image: "cdn/threats/case-gs_credential_stuffing_02.png"
 tags: ["GS Retail", "GS Home Shopping", "Credential Stuffing", "Security Incident", "Data Breach", "Web Security"]
+topic_keys: ["web"]
 ---
 
 In **January–February 2025**, a **credential stuffing** attack occurred on the online services of **GS Retail** and **GS Home Shopping**, leading to the leakage of personal information of tens of thousands of customers from both companies.  

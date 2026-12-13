@@ -5,6 +5,7 @@ draft: false
 description: "AES, SHA-3, PQC는 NIST 주도로 대표 표준 흐름이 형성됐다. 그런데 왜 동형암호는 아직 그런 단계에 이르지 못했을까. NIST의 실제 행보와 표준화 구조의 차이를 중심으로 정리한다."
 featured_image: "/cdn/column/homomorphic_encryption_nist_roadmap.png"
 tags: ["동형암호", "FHE", "NIST", "PEC", "PQC", "표준화", "암호정책"]
+topic_keys: ["pqc"]
 ---
 
 AES, SHA-3, PQC를 떠올리면  

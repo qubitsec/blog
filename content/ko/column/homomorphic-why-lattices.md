@@ -5,6 +5,7 @@ draft: false
 description: "동형암호와 양자내성암호는 왜 모두 격자 문제에 기대고 있을까. 단지 양자 알고리즘이 아직 없어서가 아니라, 보안성·효율성·수학적 확장성의 균형이 좋기 때문이다."
 featured_image: "/cdn/column/homomorphic-why-lattices.png"
 tags: ["동형암호", "FHE", "PQC", "격자", "LWE", "ML-KEM", "Ring-LWE", "양자컴퓨터", "암호수학"]
+topic_keys: ["pqc"]
 ---
 
 동형암호와 양자내성암호(PQC)를 보다 보면  

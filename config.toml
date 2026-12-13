@@ -4,6 +4,7 @@ defaultContentLanguage = "en"
 disableDefaultSiteRedirect = true
 defaultContentLanguageInSubdir = true
 buildFuture = true
+hasCJKLanguage = true
 copyright = "© 2014-2026 Qubit Security Inc. All Rights Reserved."
 enableRobotsTXT = true
 
@@ -176,13 +177,66 @@ filename = "sitemap.xml"
   header_section_class = "tc-l pv6 ph3 ph4-ns"
 
   [params.ananke.header]
-    navigation = [["logo"], ["menu", "plura-languages"]]
+    navigation = [["logo", "search"], ["menu", "plura-languages"]]
     content = ["plura-title"]
 
 [markup]
+  [markup.tableOfContents]
+    startLevel = 1
+    endLevel = 3
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
 
 [outputs]
 home = ["HTML", "RSS"]
+
+
+[search]
+  enable = true
+  fragments = true
+  includes = [{kind = "page"}]
+  facets = ["content_kind", "topic_keys"]
+  [search.fields]
+    title = 9
+    keywords = 7
+    headings = 5
+    description = 3
+    content = 1
+    tags = 2
+
+
+[[cascade]]
+  [cascade.params]
+    content_kind = "column"
+  [cascade.target]
+    path = "/column/**"
+    kind = "page"
+
+[[cascade]]
+  [cascade.params]
+    content_kind = "tech"
+  [cascade.target]
+    path = "/tech/**"
+    kind = "page"
+
+[[cascade]]
+  [cascade.params]
+    content_kind = "respond"
+  [cascade.target]
+    path = "/respond/**"
+    kind = "page"
+
+[[cascade]]
+  [cascade.params]
+    content_kind = "threats"
+  [cascade.target]
+    path = "/threats/**"
+    kind = "page"
+
+[[cascade]]
+  [cascade.params]
+    content_kind = "qna"
+  [cascade.target]
+    path = "/qna/**"
+    kind = "page"

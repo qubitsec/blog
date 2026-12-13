@@ -5,6 +5,7 @@ title: "Why Do We Analyze GET/POST Logs?"
 description: 
 featured_image: "cdn/column/why_analyze_get_post_logs-1.png"
 tags: ["HTTP", "GET Method", "POST Method", "Web Log Analysis", "Security", "PLURA"]
+topic_keys: ["web"]
 ---
 
 ## What is HTTP?

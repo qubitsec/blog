@@ -5,6 +5,7 @@ draft: false
 description: "웹 공격 방어를 위한 WAF, IPS, UTM의 차이와 2026년 기준 현실적인 선택 기준을 정리합니다."
 featured_image: "/cdn/column/waf_ips_utm_comparison.jpg"
 tags: ["WAF", "IPS", "UTM", "웹 보안", "정보보안", "API Security", "Bot Management", "PLURA-XDR"]
+topic_keys: ["web"]
 ---
 
 💻 **웹 공격에 대응하기 위한 최적의 보안 솔루션은 무엇일까요?**  
