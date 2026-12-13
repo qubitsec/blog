@@ -17,10 +17,10 @@ other = "この記事の概要"
 other = "関連"
 
 [yourName]
-other = "お名前"
+other = "あなたの名前"
 
 [emailAddress]
-other = "メールアドレス"
+other = "Eメール"
 
 [message]
 other = "内容"
@@ -29,10 +29,10 @@ other = "内容"
 other = "メールアドレスは必須です"
 
 [send]
-other = "送信"
+other = "送信する"
 
 [taxonomyPageList]
-other = "以下に、次の分類用語を使用するページがあります: “{{ .Title }}”"
+other = "以下に、次の分類用語を使用するページがあります “{{ .Title }}”"
 
 [readingTime]
 one = "1 分で読めます"
@@ -44,15 +44,3 @@ other = "{{ .Count }} 文字"
 
 [pageTitle]
 other = "{{ .Name }} ページ"
-
-[copyright]
-other = "© 2024 キュービットセキュリティ株式会社. 全著作権所有."
-
-[latestPostsTitle]
-other = "最新の記事"
-
-[recentPosts]
-other = "最近の投稿"
-
-[viewAll]
-other = "すべてを見る"

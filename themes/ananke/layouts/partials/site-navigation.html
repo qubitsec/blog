@@ -7,62 +7,20 @@
         {{ .Site.Title }}
       {{ end }}
     </a>
-
-    <div class="flex-l items-center ml-auto">
-      {{ $lang := .Site.Language.Lang }}
-      {{ if index .Site.Menus $lang }}
-        <ul class="pl0 mr3">
-          {{ range index .Site.Menus $lang }}
-            <li class="list f5 f4-ns fw4 dib pr3">
-              <a class="hover-white no-underline white-90" href="{{ .URL }}" title="{{ .Name }}"
-                 target="{{ .Params.target | default "_self" }}">
-                {{ .Name }}
-              </a>
-            </li>
+    <div class="flex-l items-center">
+      {{ partial "i18nlist.html" . }}
+      {{ if .Site.Menus.main }}
+        <ul class="{{ cond (eq $.Site.Language.LanguageDirection "rtl") "pr0 ml3" "pl0 mr3" }}">
+          {{ range .Site.Menus.main }}
+          <li class="list f5 f4-ns fw4 dib {{ cond (eq $.Site.Language.LanguageDirection "rtl") "pl3" "pr3" }}">
+            <a class="hover-white no-underline white-90" href="{{ .URL }}" title="{{ i18n "pageTitle" . }}">
+              {{ .Name }}
+            </a>
+          </li>
           {{ end }}
         </ul>
       {{ end }}
-
-      <!-- 🌐 언어 선택 드롭다운 (중첩 경로 방지) -->
-      <div class="language-selector relative" style="display: inline-block;">
-        <button onclick="toggleLangMenu()" style="background: transparent; border: 1px solid white; color: white; padding: 6px 12px; cursor: pointer;">
-          {{ .Site.Language.LanguageName }} ▼
-        </button>
-        <ul id="lang-menu" style="display: none; position: absolute; top: 100%; right: 0; background: white; border: 1px solid #ccc; list-style: none; margin: 0; padding: 0;">
-          {{ range $.Site.Languages }}
-            {{ if ne .Lang $.Site.Language.Lang }}
-              <li>
-                <a href="{{ printf "/%s/" .Lang | relURL }}"
-                   style="display: block; padding: 8px 12px; color: black; text-decoration: none;">
-                  {{ .LanguageName }}
-                </a>
-              </li>
-            {{ end }}
-          {{ end }}
-        </ul>
-      </div>
+      {{ partialCached "social/follow.html" . }}
     </div>
   </div>
 </nav>
-
-<script>
-  function toggleLangMenu() {
-    var menu = document.getElementById("lang-menu");
-    menu.style.display = (menu.style.display === "block") ? "none" : "block";
-  }
-
-  window.addEventListener('click', function(e){
-    if (!e.target.closest('.language-selector')) {
-      document.getElementById('lang-menu').style.display = 'none';
-    }
-  });
-</script>
-
-<!-- 디버깅 정보 -->
-<!--pre>
-현재 언어: {{ .Site.Language.Lang }}
-사용 가능한 메뉴 개수: {{ len (index .Site.Menus .Site.Language.Lang) }}
-{{ range index .Site.Menus .Site.Language.Lang }}
-  메뉴 이름: {{ .Name }} | URL: {{ .URL }}
-{{ end }}
-</pre-->

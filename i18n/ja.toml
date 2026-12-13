@@ -1,0 +1,23 @@
+[yourName]
+other = "お名前"
+
+[emailAddress]
+other = "メールアドレス"
+
+[send]
+other = "送信"
+
+[taxonomyPageList]
+other = "以下に、次の分類用語を使用するページがあります: “{{ .Title }}”"
+
+[copyright]
+other = "© 2024 キュービットセキュリティ株式会社. 全著作権所有."
+
+[latestPostsTitle]
+other = "最新の記事"
+
+[recentPosts]
+other = "最近の投稿"
+
+[viewAll]
+other = "すべてを見る"

@@ -1,0 +1,31 @@
+[more]
+other = "Check out other articles"
+
+[readMore]
+other = "Read more"
+
+[whatsInThis]
+other = "Overview of this article"
+
+[taxonomyPageList]
+other = "Below are pages that use the taxonomy term “{{ .Title }}”"
+
+[readingTime]
+one = "1 minute read"
+other = "{{ .Count }} minutes read"
+
+[wordCount]
+one = "1 word"
+other = "{{ .Count }} words"
+
+[copyright]
+other = "© 2024 Qubit Security Inc. All rights reserved."
+
+[latestPostsTitle]
+other = "Latest Posts"
+
+[recentPosts]
+other = "Recent Posts"
+
+[viewAll]
+other = "View All"
