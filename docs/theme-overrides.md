@@ -1,5 +1,26 @@
 # PLURA 테마 변경 관리
 
+## 1차 화면 개편 · Hugo 0.172.2 / Ananke 2.23.0
+
+기준은 [Ananke 2.23.0](https://github.com/gohugo-ananke/ananke/tree/v2.23.0)의 공식 모듈 사본이다. 아래쪽의 0.138.0 기록은 이전 이행 이력이다.
+
+| 프로젝트 경로 | 소유 범위와 업데이트 시 확인할 항목 |
+|---|---|
+| layouts/home.html, term.html, summary.html | 홈의 검색·주제와 최신 글, 기존 태그 전체 목록, 제목 계층. 섹션의 페이지 이동은 list.html을 유지한다. |
+| layouts/_partials/plura/masthead.html, hooks/header/search.html | 헤더는 테마의 site-navigation과 header 구성 요소를 호출한다. header hook에는 .page가 전달된다. |
+| layouts/_partials/hooks/header/plura-languages.html | 실제 .Translations 또는 대상 언어 홈으로 연결한다. |
+| layouts/single.html, _markup/render-heading.html | 대표 제목, ReadingTime, TableOfContents와 permalink를 제공한다. 기존 id와 텍스트를 유지하고 콘텐츠 훅에는 페이지를 직접 전달한다. |
+| layouts/_partials/hooks/content-before.html, content-after.html | 실제 메타데이터와 공개 자료를 정적 HTML로 만든다. 파일 바이트 계산은 plura/file.html에서 담당한다. |
+| layouts/search/baseof.html, section.html | 분석 및 외부 배지가 없는 검색 전용 셸이다. 테마의 site-style, site-scripts, 내비게이션과 프로젝트 footer를 재사용한다. |
+| layouts/_partials/hooks/head-end.html, body-end.html | 기존 분석, Mermaid 및 이미지 확대를 유지한다. SVG의 포커스를 복원한다. |
+| assets/css/phase1.css, assets/js/plura/ | 화면 스타일, 읽기 위치, 코드 언어, 자료 해시, 검색을 담당한다. CSS는 코드의 flex 줄이 복사 시 빈 줄을 추가하지 않도록 조정한다. |
+
+Ananke의 기본 코드 렌더러, site-scripts, 메뉴 토글, 코드 복사 로직을 그대로 쓴다. 테마의 단일 글 템플릿에는 목차와 관련 글, 읽기 시간 옵션이 있다. PLURA는 기존 프로젝트의 single.html에서 필요한 영역을 한 번씩만 출력하고 이전·다음 글 이동을 유지한다. 테마 원본을 수정하지 않는다.
+
+[현재 빌드 안내](phase1-blog-ux.md) · [회귀 확인](phase1-validation.md)
+
+## 이전 이행 기록
+
 **2026-12-13 검토** · [main 3ae9b9c2](https://github.com/qubitsec/blog/tree/3ae9b9c2ecf4defd326b0bf82ec9183a8a35fc32) · Hugo 0.138.0 Extended · [Ananke v2.11.2 비교본](https://github.com/gohugo-ananke/ananke/tree/892eaf2f18a8af63e4c586230332be86d772a26a)
 
 이 표의 모든 행에 위 검토 기준을 적용한다. `package.json`의 버전으로 비교본을 선정했다. 최초 커밋 `7a1c814e`에도 이미 수정된 파일이 있어 최초 반입 SHA는 확정할 수 없다. 이전 조사 기준 `9c94b012` 이후 PQC 글과 PNG가 추가됐고 하나저축은행 글이 수정됐다. 테마는 그 사이 바뀌지 않았다.
