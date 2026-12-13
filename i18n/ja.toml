@@ -187,6 +187,21 @@ other = "拡大表示を閉じる"
 [uxZoomed]
 other = "拡大画像"
 
+[mermaidDiagram]
+other = "図"
+
+[mermaidShowCode]
+other = "Mermaid コードを表示"
+
+[mermaidShowDiagram]
+other = "Mermaid 図を表示"
+
+[mermaidError]
+other = "図を表示できません。以下のソースコードをご確認ください。"
+
+[mermaidManual]
+other = "コードを選択して手動でコピーしてください。"
+
 [uxDiagram]
 other = "拡大した Mermaid 図"
 

@@ -195,6 +195,21 @@ other = "Close viewer"
 [uxZoomed]
 other = "Enlarged image"
 
+[mermaidDiagram]
+other = "Diagram"
+
+[mermaidShowCode]
+other = "Show Mermaid code"
+
+[mermaidShowDiagram]
+other = "Show Mermaid diagram"
+
+[mermaidError]
+other = "Unable to display the diagram. See the source code below."
+
+[mermaidManual]
+other = "Select the code and copy it manually."
+
 [uxDiagram]
 other = "Enlarged Mermaid diagram"
 

@@ -226,6 +226,21 @@ other = "확대 화면 닫기"
 [uxZoomed]
 other = "확대 이미지"
 
+[mermaidDiagram]
+other = "다이어그램"
+
+[mermaidShowCode]
+other = "Mermaid 코드 보기"
+
+[mermaidShowDiagram]
+other = "Mermaid 다이어그램 보기"
+
+[mermaidError]
+other = "다이어그램을 표시할 수 없습니다. 아래 원본 코드를 확인해 주세요."
+
+[mermaidManual]
+other = "코드를 선택해 직접 복사해 주세요."
+
 [uxDiagram]
 other = "확대된 Mermaid 다이어그램"
 
