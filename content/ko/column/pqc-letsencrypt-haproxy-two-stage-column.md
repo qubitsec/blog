@@ -1,8 +1,8 @@
 ---
-title: "PQC 전환, 웹서버마다 인증서를 설치할 필요는 없다"
+title: "PQC 전환, 어렵지 않아요. 지금 바로 시작하는 방법"
 date: 2026-12-13
 draft: false
-description: "기존 Let’s Encrypt 인증서로 브라우저와 HAProxy 사이의 하이브리드 PQC 키 교환을 먼저 적용하고, Let’s Encrypt의 PQC 인증서와 운영 지원이 준비되면 인증까지 확대합니다. HAProxy·OpenSSL에 TLS와 인증서 관리를 모아 사용자 웹서버의 인증서 설치·관리 부담을 없애는 2단계 전환을 제안합니다."
+description: "Let’s Encrypt와 HAProxy·OpenSSL로 시작하는 2단계 PQC 전환을 소개합니다. 기존 인증서로 브라우저와 HAProxy 사이에 하이브리드 PQC 키 교환을 먼저 적용하고, Let’s Encrypt의 PQC 인증서와 운영 지원이 준비되면 인증까지 확대합니다. 인증서 관리는 HAProxy에 모아 사용자 웹서버에는 인증서를 설치하거나 관리하지 않는 구조입니다."
 featured_image: "/cdn/column/pqc_letsencrypt_haproxy_two_stage.png"
 tags: ["PQC", "양자내성암호", "하이브리드 PQC", "Let's Encrypt", "HAProxy", "OpenSSL", "TLS 1.3", "ML-KEM", "인증서", "인증서 자동 갱신"]
 ---
