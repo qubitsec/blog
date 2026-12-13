@@ -4,7 +4,7 @@ date: 2025-06-20
 draft: false  
 description: "T1003.001 技法（LSASS メモリ ダンプ）を利用した資格情報盗難方法と Event ID に基づく検出、LSASS PPL、Credential Guard などの対策戦略をまとめます。"  
 featured_image: "cdn/respond/attck-T1003-os-credential-dumping.png"  
-tags: ["MITRE ATT&CK", "T1003.001", "LSASS Memory", "Credential Dumping", "RAM 攻撃", "EDR", "PLURA‑XDR", "サイバーセキュリティ"]  
+tags: ["MITRE ATT&CK", "T1003.001", "LSASS Memory", "Credential Dumping", "RAM 攻撃", "EDR", "PLURA‑XDR", "サイバーセキュリティ"]
 ---
 
 > **要約 3行**  
