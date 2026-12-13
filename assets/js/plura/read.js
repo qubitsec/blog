@@ -59,9 +59,18 @@
     const file = block.querySelector('[data-filename]')?.dataset.filename;
     label.textContent = [lang, file].filter(Boolean).join(' · ') || body.dataset.code;
     block.prepend(label);
-    button.setAttribute('aria-label', body.dataset.copy);
     const copy = button.querySelector('.code-copy-label');
-    if (copy) copy.textContent = body.dataset.copy;
+    // Ananke toggles is-copied and writes its own label on success and timeout.
+    // Retain its clipboard and fallback logic, including on repeated clicks.
+    const localize = () => {
+      const text = button.classList.contains('is-copied') ? body.dataset.copied : body.dataset.copy;
+      if (copy && copy.textContent !== text) copy.textContent = text;
+      button.setAttribute('aria-label', text);
+    };
+    localize();
+    new MutationObserver(localize).observe(button, {
+      attributeFilter: ['class'], childList: true, subtree: true
+    });
   }
 
   for (const area of article.querySelectorAll('.ux-sum')) {

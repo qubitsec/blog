@@ -26,7 +26,7 @@
       {{ end }}
       <div class="ux-column">
         {{ partials.Include "hook.html" (dict "hook" "content-before" "context" .) }}
-        <div class="ux-body nested-copy-line-height" data-code="{{ T "codeUx" }}" data-copy="{{ T "copyCodeUx" }}">
+        <div class="ux-body nested-copy-line-height" data-code="{{ T "codeUx" }}" data-copy="{{ T "copyCodeUx" }}" data-copied="{{ T "copiedUx" }}">
           {{ .Content }}
         </div>
         {{ partials.Include "hook.html" (dict "hook" "content-after" "context" .) }}

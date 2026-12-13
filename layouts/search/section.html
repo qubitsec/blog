@@ -7,9 +7,12 @@
   {{ $kinds := dict }}
   {{ $topics := slice }}
   {{ range site.RegularPages }}
-    {{ $kind := .Params.content_kind | default .Section }}
-    {{ $label := T (printf "kind-%s" $kind) | default $kind }}
-    {{ $kinds = merge $kinds (dict $kind $label) }}
+    {{ $kind := strings.TrimSpace (.Params.content_kind | default .Section) }}
+    {{ $label := "" }}
+    {{ with $kind }}
+      {{ $label = strings.TrimSpace (T (printf "kind-%s" .)) | default . }}
+      {{ $kinds = merge $kinds (dict . $label) }}
+    {{ end }}
     {{ with .Params.topic_keys }}{{ $topics = $topics | append . }}{{ end }}
     {{ $review := "" }}
     {{ with .Params.plura }}{{ with .technical_reviewed_at }}{{ $review = time.Format "2006-01-02" . }}{{ end }}{{ end }}

@@ -29,8 +29,9 @@ function render(group) {
   story.href = group.url;
   const title = document.createElement('h2');
   title.append(story);
-  const byline = meta.kind + (meta.review ? ' · ' + labels.reviewed + ' ' + meta.review : '');
-  li.append(element('small', byline), title);
+  const byline = [meta.kind, meta.review && labels.reviewed + ' ' + meta.review].filter(Boolean);
+  if (byline.length) li.append(element('small', byline.join(' · ')));
+  li.append(title);
   const summary = meta.description || group.hits.find(hit => !hit.anchor)?.snippet || group.hits[0].snippet;
   if (summary) li.append(element('p', summary));
   const anchors = new Set();

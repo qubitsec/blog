@@ -16,7 +16,7 @@
         <button type="button"
                 class="content-lightbox__close"
                 aria-label="{{ T "uxClose" }}">&times;</button>
-        <div class="content-lightbox__stage"></div>
+        <div class="content-lightbox__stage" tabindex="0" role="region" aria-label="{{ T "uxViewer" }}"></div>
       </div>
     `;
 
@@ -64,7 +64,9 @@
 
       lightbox.hidden = false;
       document.documentElement.classList.add("content-lightbox-open");
-      closeButton.focus({ preventScroll: true });
+      stage.scrollTo(0, 0);
+      const initialFocus = source.tagName === "IMG" ? closeButton : stage;
+      initialFocus.focus({ preventScroll: true });
     };
 
     const closeLightbox = () => {
@@ -116,7 +118,8 @@
           closeLightbox();
         } else if (event.key === "Tab") {
           event.preventDefault();
-          closeButton.focus();
+          const next = document.activeElement === closeButton ? stage : closeButton;
+          next.focus({ preventScroll: true });
         }
         return;
       }

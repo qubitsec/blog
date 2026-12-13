@@ -126,7 +126,7 @@ other = "Supporting files"
 [copyHash]
 other = "Copy hash"
 
-[copiedHash]
+[copiedUx]
 other = "Copied"
 
 [manualCopy]

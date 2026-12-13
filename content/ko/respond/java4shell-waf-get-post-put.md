@@ -12,6 +12,12 @@ params:
     key_points: ["HTTP 메서드에 따라 점검할 요청 영역을 구분합니다.", "본문 파서의 역할과 검증 시 확인할 항목을 설명합니다."]
     audience: ["웹 방화벽 운영자"]
     applicable_environment: ["NGINX", "ModSecurity"]
+    resources:
+      - file: "java4shell-waf-rules.zip"
+        name: "Java4Shell WAF 실습 자료"
+        kind: "설정 예제"
+        scope: "본문 표의 8개 항목에 해당하는 파일 9개를 담았습니다. 압축을 풀면 SHA256SUMS로 나머지 8개 파일의 무결성을 확인할 수 있습니다."
+        action: "실습 자료 받기"
 ---
 
 ### 🛡️ Java가 디코딩하기 전에 차단해야 합니다
@@ -489,7 +495,7 @@ Calif는 **악성 서버에 TLS로 접속하는 Java 프로그램의 클라이�
 
 ### 📦 규칙과 검증 자료
 
-실습 자료 `java4shell-waf-rules.zip`에는 다음 파일이 포함되어 있습니다. 이 글의 코드는 전체 설정의 주요 발췌이며, 실제 적용에는 전체 설정을 통합해야 합니다.
+실습 자료 [`java4shell-waf-rules.zip` 다운로드](./java4shell-waf-rules.zip) · 아래 표의 8개 항목에 파일 9개가 들어 있습니다. 이 글의 코드는 전체 설정의 주요 발췌이며, 실제 적용에는 전체 설정을 통합해야 합니다.
 
 | No. | 파일 | 내용 |
 | --- | --- | --- |
