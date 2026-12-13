@@ -124,7 +124,7 @@ body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-
 .ux-mermaid [hidden]{display:none!important}
 .ux-mermaid-bar,.ux-mermaid-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}
 .ux-mermaid-bar{justify-content:space-between;background:#182d43;color:#c3edea;border-radius:8px 8px 0 0;padding:.45rem .7rem .45rem 1rem;line-height:1.4}
-.ux-mermaid-bar>span{font:600 .83rem/1.5 ui-monospace,monospace;letter-spacing:.09em}
+.ux-mermaid-bar>span{font:600 .83rem/1.5 system-ui,sans-serif;letter-spacing:normal}
 .ux-mermaid-bar>span:empty::before{content:attr(data-label)}
 .ux-mermaid-actions{margin-left:auto;justify-content:flex-end}
 .ux-mermaid-actions button{background:transparent;border:1px solid #7894ac;color:white;font-size:.85rem;font-weight:600;line-height:1.4;padding:.4rem .75rem;min-height:36px;border-radius:6px;cursor:pointer}
