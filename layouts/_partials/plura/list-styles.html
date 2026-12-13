@@ -1,14 +1,55 @@
-  <!-- 반응형 스타일: CSS Grid -->
   <style>
+    /* Eight posts per page. Keep complete rows at each breakpoint. */
     .grid-layout {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 520px;
+      margin-inline: auto;
       gap: 1rem;
     }
 
-    @media (max-width: 768px) {
+    @media (min-width: 769px) {
       .grid-layout {
-        grid-template-columns: 1fr; /* 모바일에서 1열 */
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 960px;
       }
+    }
+
+    @media (min-width: 1320px) {
+      .grid-layout {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        max-width: 1760px;
+      }
+    }
+
+    .grid-layout > div {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .grid-layout > div > .pa3 {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      overflow-wrap: anywhere;
+    }
+
+    .grid-layout h2 {
+      text-wrap: pretty;
+    }
+
+    .grid-layout:lang(ko) {
+      word-break: keep-all;
+    }
+
+    .grid-layout p {
+      margin: 0 0 1.25rem;
+    }
+
+    .grid-layout .pa3 > a {
+      margin-top: auto;
     }
   </style>
