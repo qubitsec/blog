@@ -49,7 +49,7 @@ TLS에서 **키 교환**과 **서버 인증**은 서로 다른 역할을 한다.
 
 Let’s Encrypt 인증서는 HAProxy에 적용한다. 인증서의 발급·갱신과 HAProxy 반영은 ACME 클라이언트 등을 이용해 자동화한다.
 
-**ACME(Automatic Certificate Management Environment)**는 도메인 관리 권한 확인과 TLS 인증서의 발급·갱신을 자동화하는 표준 프로토콜이다. [10]
+**ACME**(Automatic Certificate Management Environment)는 도메인 관리 권한 확인과 TLS 인증서의 발급·갱신을 자동화하는 표준 프로토콜이다. [10]
 
 암호 라이브러리 업데이트와 TLS 정책 변경도 이 앞단에서 관리한다.
 
