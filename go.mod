@@ -1,7 +1,5 @@
-module github.com/theNewDynamic/gohugo-theme-ananke/exampleSite
+module github.com/qubitsec/blog
 
 go 1.23
 
-require github.com/theNewDynamic/gohugo-theme-ananke v0.0.0-20241018002841-8e1a6dc21313 // indirect
-
-replace github.com/theNewDynamic/gohugo-theme-ananke => ../
+require github.com/gohugo-ananke/ananke/v2 v2.23.0

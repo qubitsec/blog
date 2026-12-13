@@ -1,0 +1,36 @@
+{{ with .page }}
+{{ if not .Params.omit_header_text }}
+
+  {{/* 일반 콘텐츠(page)에만 반투명 검정 패널을 표시합니다.
+       home, section, taxonomy, term 등의 목록 페이지는 기존 디자인을 유지합니다. */}}
+  {{ if and .IsPage (ne .Type "page") }}
+    <div class="dib w-100 mw9 br2 pa3 pa4-ns"
+         style="background-color: rgba(0, 0, 0, 0.72);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+                backdrop-filter: blur(2px);
+                -webkit-backdrop-filter: blur(2px);">
+      <div class="f2 f1-l fw4 white mb0 lh-title"
+           style="text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);">
+        {{ .Title | default .Site.Title }}
+      </div>
+      {{ with .Description }}
+        <div class="fw3 f5 f3-l white-90 measure-wide-l center lh-copy mt3 mb0"
+             style="text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);">
+          {{ . }}
+        </div>
+      {{ end }}
+    </div>
+
+  {{ else }}
+    <div class="f2 f1-l fw2 white-90 mb0 lh-title">
+      {{ .Title | default .Site.Title }}
+    </div>
+    {{ with .Description }}
+      <div class="fw1 f5 f3-l white-80 measure-wide-l center lh-copy mt3 mb4">
+        {{ . }}
+      </div>
+    {{ end }}
+  {{ end }}
+
+{{ end }}
+{{ end }}

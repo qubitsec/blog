@@ -1,36 +1,40 @@
 title = "AI·PLURA-XDR – Cloud SaaS Platform w/ MITRE ATT&CK"
 baseURL = "https://blog.plura.io"
-languageCode = "en"
+defaultContentLanguage = "en"
+disableDefaultSiteRedirect = true
 defaultContentLanguageInSubdir = true
-theme = "ananke"
 buildFuture = true
 copyright = "© 2014-2026 Qubit Security Inc. All Rights Reserved."
-googleAnalytics = "G-CV7F2BTZ1R"
-
-SectionPagesMenu = ""
 enableRobotsTXT = true
+
+[module]
+  [[module.imports]]
+    path = "github.com/gohugo-ananke/ananke/v2"
+
+[services.googleAnalytics]
+  id = "G-CV7F2BTZ1R"
 
 [pagination]
 pagerSize = 8
 
 [languages]
   [languages.ja]
-    languageCode = "ja"
+    locale = "ja"
     title = "PLURA Blog"
     weight = 2
-    languageName = "日本語"
+    label = "日本語"
     contentDir = "content/ja"
 
     [languages.ja.params]
       lang = "ja"
-      background_image = "/images/ja-bg.png"
+      background_image = "/images/ja-bg.jpg"
       summaryLength = 30
 
   [languages.en]
-    languageCode = "en"
+    locale = "en"
     title = "PLURA Blog"
     weight = 3
-    languageName = "English"
+    label = "English"
     contentDir = "content/en"
 
     [languages.en.params]
@@ -39,108 +43,108 @@ pagerSize = 8
       summaryLength = 30
 
   [languages.ko]
-    languageCode = "ko"
+    locale = "ko"
     title = "PLURA Blog"
     weight = 1
-    languageName = "한국어"
+    label = "한국어"
     contentDir = "content/ko"
 
     [languages.ko.params]
       lang = "ko"
-      background_image = "/images/ko-bg.png"
+      background_image = "/images/ko-bg.jpg"
       summaryLength = 30
 
 # ✅ 한국어 메뉴
-[[menu.ko]]
+[[languages.ko.menus.main]]
 name = "Column"
 url = "/ko/column/"
 weight = 1
 
-[[menu.ko]]
+[[languages.ko.menus.main]]
 name = "Tech"
 url = "/ko/tech/"
 weight = 2
 
-[[menu.ko]]
+[[languages.ko.menus.main]]
 name = "Threats"
 url = "/ko/threats/"
 weight = 3
 
-[[menu.ko]]
+[[languages.ko.menus.main]]
 name = "Respond"
 url = "/ko/respond/"
 weight = 4
 
-[[menu.ko]]
+[[languages.ko.menus.main]]
 name = "QnA"
 url = "/ko/qna/"
 weight = 5
 
-[[menu.ko]]
+[[languages.ko.menus.main]]
 name = "News"
 url = "https://www.qubitsec.com/news"
 weight = 6
 params.target = "_blank"
 
 # ✅ 일본어 메뉴
-[[menu.ja]]
+[[languages.ja.menus.main]]
 name = "コラム"
 url = "/ja/column/"
 weight = 1
 
-[[menu.ja]]
+[[languages.ja.menus.main]]
 name = "技術"
 url = "/ja/tech/"
 weight = 2
 
-[[menu.ja]]
+[[languages.ja.menus.main]]
 name = "脅威"
 url = "/ja/threats/"
 weight = 3
 
-[[menu.ja]]
+[[languages.ja.menus.main]]
 name = "対応"
 url = "/ja/respond/"
 weight = 4
 
-[[menu.ja]]
+[[languages.ja.menus.main]]
 name = "QnA"
 url = "/ja/qna/"
 weight = 5
 
-[[menu.ja]]
+[[languages.ja.menus.main]]
 name = "ニュース"
 url = "https://www.damda.cloud/news"
 weight = 6
 params.target = "_blank"
 
 # ✅ 영어 메뉴
-[[menu.en]]
+[[languages.en.menus.main]]
 name = "Column"
 url = "/en/column/"
 weight = 1
 
-[[menu.en]]
+[[languages.en.menus.main]]
 name = "Tech"
 url = "/en/tech/"
 weight = 2
 
-[[menu.en]]
+[[languages.en.menus.main]]
 name = "Threats"
 url = "/en/threats/"
 weight = 3
 
-[[menu.en]]
+[[languages.en.menus.main]]
 name = "Respond"
 url = "/en/respond/"
 weight = 4
 
-[[menu.en]]
+[[languages.en.menus.main]]
 name = "QnA"
 url = "/en/qna/"
 weight = 5
 
-[[menu.en]]
+[[languages.en.menus.main]]
 name = "News"
 url = "https://w.qubitsec.com/en/news.html"
 weight = 6
@@ -160,14 +164,20 @@ filename = "sitemap.xml"
   description = "PLURA-XDR provides an integrated, real-time cybersecurity solution for detecting, analyzing, and responding to evolving cyber threats with EDR, WAF, Forensic, SIEM."
   recent_posts_number = 50
   googleFonts = "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap"
-  customCSS = true
-  css_file = ["/css/fonts.css", "/css/main.css"]
   summaryLength = 500
   mainSections = ["respond", "column", "tech", "threats"]
   contentFontFamily = "'Roboto', sans-serif"
   contentLineHeight = "1.8"
   contentFontSize = "1.1rem"
   contentColor = "#333"
+
+  featured_image_class = "cover bg-center"
+  cover_dimming_class = "bg-black-40"
+  header_section_class = "tc-l pv6 ph3 ph4-ns"
+
+  [params.ananke.header]
+    navigation = [["logo"], ["menu", "plura-languages"]]
+    content = ["plura-title"]
 
 [markup]
   [markup.goldmark]

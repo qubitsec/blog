@@ -1,0 +1,27 @@
+{{ $current := .page.Language.Lang }}
+<details class="language-selector relative dib white">
+  <summary class="pointer pa2 ba br2">{{ .page.Language.Label }}</summary>
+  <ul id="lang-menu" class="list absolute right-0 bg-white ma0 pa0 z-5">
+    {{ range hugo.Sites }}
+      {{ if ne .Language.Lang $current }}
+        <li><a class="db link black ph3 pv2 nowrap" lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}"
+               href="{{ .Home.RelPermalink }}">{{ .Language.Label }}</a></li>
+      {{ end }}
+    {{ end }}
+  </ul>
+</details>
+<script>
+  (() => {
+    const picker = document.currentScript.previousElementSibling;
+    document.addEventListener("click", e => {
+      if (!picker.contains(e.target)) picker.open = false;
+    });
+    picker.addEventListener("keydown", e => {
+      if (picker.open && e.key === "Escape") {
+        e.stopPropagation();
+        picker.open = false;
+        picker.querySelector("summary").focus();
+      }
+    });
+  })();
+</script>

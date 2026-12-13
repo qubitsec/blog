@@ -1,0 +1,10 @@
+{{/* The site uses a single level with one external News link per language. */}}
+<ul id="ananke-menu" class="ananke-nav-menu {{ .classes.menu }}">
+  {{ range .page.Site.Menus.main }}
+    <li class="ananke-nav-item {{ $.classes.item }}">
+      <a class="ananke-nav-link {{ $.classes.link }}" href="{{ .URL }}"
+         {{ if eq .Params.target "_blank" }}target="_blank" rel="noopener noreferrer"{{ end }}
+         {{ if $.page.IsMenuCurrent "main" . }}aria-current="page"{{ end }}>{{ .Name }}</a>
+    </li>
+  {{ end }}
+</ul>
