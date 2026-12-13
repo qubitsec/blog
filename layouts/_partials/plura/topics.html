@@ -1,14 +1,35 @@
 <section class="ux-topics" aria-labelledby="topics-title">
-  <h2 id="topics-title">{{ T "topics" }}</h2>
-  <div class="ux-cards">
+  {{ if .IsHome }}
+    <div class="ux-topics-head">
+      <h2 id="topics-title">{{ T "topicGuides" }}</h2>
+      <a href="{{ (site.GetPage "/tags").RelPermalink }}">{{ T "allTags" }} <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="ux-topics-intro">{{ T "topicIntro" }}</p>
+    <p class="ux-topics-note">{{ T "topicSelection" }}</p>
+  {{ else }}
+    <h2 id="topics-title">{{ T "topics" }}</h2>
+  {{ end }}
+  <div class="ux-cards{{ if .IsHome }} ux-guides{{ end }}">
   {{ range index hugo.Data.plura.topics .Language.Lang }}
-    <a class="ux-topic ux-{{ .key }}" href="/{{ .source | default $.Language.Lang }}/tags/{{ .tag }}/" {{ with .source }}hreflang="{{ . }}"{{ end }}>
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      {{ if eq .key "pqc" }}<rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v3"/>
-      {{ else if eq .key "ai" }}<path d="M7 7l4 4m2 2 4 4m0-10-4 4m-2 2-4 4"/><circle cx="5" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="5" r="3"/>
-      {{ else }}<path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/>{{ end }}
-      </svg>
-      <div><strong>{{ .title }}</strong><p>{{ .intro }}</p></div><span aria-hidden="true">→</span>
+    {{ $guide := partial "plura/resolve-guide.html" . }}
+    <a class="ux-topic ux-{{ .key }}" href="{{ $guide.href }}"{{ with .source }} hreflang="{{ . }}"{{ end }}>
+      {{ if $.IsHome }}
+        <h3>{{ partial "plura/topic-icon.html" .key }}{{ .title }}</h3>
+        <p>{{ T (printf "topic-%s" .key) }}{{ with .source }} <span class="ux-topic-source">{{ T (printf "topicSource-%s" .) }}</span>{{ end }}</p>
+        <span class="ux-topic-count">{{ T "topicCount" $guide.count }}</span>
+        <ol class="ux-topic-steps" aria-label="{{ T "pathLabel" }}">
+          {{ $key := .key }}
+          {{ range $guide.steps }}
+            {{ $label := T (printf "topic-%s-%s" $key .stage) }}
+            {{ if not $label }}{{ errorf "Missing %s step label for %s/%s" site.Language.Lang $key .stage }}{{ end }}
+            <li>{{ $label }}</li>
+          {{ end }}
+        </ol>
+        <span class="ux-topic-cta">{{ T "viewGuide" }} <span aria-hidden="true">→</span></span>
+      {{ else }}
+        {{ partial "plura/topic-icon.html" .key }}
+        <div><strong>{{ .title }}</strong><p>{{ .intro }}</p></div><span aria-hidden="true">→</span>
+      {{ end }}
     </a>
   {{ end }}
   </div>

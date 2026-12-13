@@ -4,6 +4,7 @@ from collections import Counter
 import hashlib
 from pathlib import Path
 import re
+from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 LANGS = ("ko", "en", "ja")
@@ -32,6 +33,28 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).digest()
 
 
+def topic_target(href):
+    path = unquote(urlsplit(href).path).lstrip("/")
+    return path + "index.html" if path.endswith("/") else path
+
+
+def verify_topics(home, lang, names, guides, articles):
+    tags = "/{}/tags/".format(lang)
+    require('href="{}"'.format(tags) in home and topic_target(tags) in names,
+            "Missing tag index: " + tags)
+    cards = re.findall(r'<a class="ux-topic [^"]+" href="([^"]+)"[^>]*>(.*?)</a>', home, re.S)
+    require(cards, "Missing topic cards: " + lang)
+    for href, card in cards:
+        links = guides.get(topic_target(href))
+        require(links, "Missing or empty topic guide: " + href)
+        posts = {topic_target(link) for link in links}
+        for post in posts:
+            require(post in articles, "Unpublished topic article: {} in {}".format(post, href))
+        count = re.search(r'class="ux-topic-count">[^<]*?(\d+)', card)
+        require(count and int(count[1]) == len(posts), "Wrong topic count: " + href)
+        require(card.count("<li>") == len(links), "Wrong topic step count: " + href)
+
+
 def verify(tree, previous=None):
     version = (ROOT / ".hugo-version").read_text().strip()
     names = files(tree)
@@ -39,6 +62,8 @@ def verify(tree, previous=None):
             "The root was overwritten")
     stats = Counter()
     articles = Counter()
+    article_paths = set()
+    guides = {}
     naver = set()
     for name in sorted(names):
         path = tree / name
@@ -65,7 +90,11 @@ def verify(tree, previous=None):
             continue
         for key in tracking + ("installContentLightbox",):
             require(key in text, key + " missing: " + name)
+        if '<section class="ux-guide">' in text:
+            guide = text.partition('<section class="ux-guide">')[2].partition("</section>")[0]
+            guides[name] = re.findall(r'<h3><a href="([^"]+)">', guide)
         if "data-article" in text:
+            article_paths.add(name)
             articles[lang] += 1
             require('class="ux-heading"' in text, "Missing article heading: " + name)
             for size, url, digest_hex in re.findall(
@@ -98,6 +127,7 @@ def verify(tree, previous=None):
     require(naver == {"ko/index.html", "ja/index.html"}, "Naver scope: " + repr(naver))
     for lang in LANGS:
         home = (tree / lang / "index.html").read_text(encoding="utf-8")
+        verify_topics(home, lang, names, guides, article_paths)
         require('content="Hugo ' + version + '"' in home, "Unexpected Hugo: " + lang)
         require((tree / lang / "404.html").is_file(), "Missing localized 404")
         require('id="lang-menu"' in home and "ananke-nav-toggle" in home, "Missing navigation")

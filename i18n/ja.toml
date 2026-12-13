@@ -34,6 +34,60 @@ other = "何をお探しですか？"
 [topics]
 other = "テーマから読む"
 
+[topicGuides]
+other = "おすすめのテーマガイド"
+
+[allTags]
+other = "すべてのタグを見る"
+
+[topicIntro]
+other = "テーマごとに、最初に読む記事と次に役立つ資料をご案内します。"
+
+[topicSelection]
+other = "PLURA が選んだテーマと読む順番"
+
+[viewGuide]
+other = "読む順番を見る"
+
+[topicCount]
+other = "おすすめ記事 {{ .Count }}本"
+
+[topic-pqc]
+other = "耐量子暗号の基礎からウェブサービスや VPN の移行までを解説します。"
+
+[topicSource-ko]
+other = "韓国語原文"
+
+[topic-ai]
+other = "AI 製品の違いと、運用に必要なセキュリティデータを学びます。"
+
+[topic-web]
+other = "WAF の導入方式を比較し、クラウドでの運用例を確認します。"
+
+[topic-pqc-start]
+other = "基礎知識"
+
+[topic-pqc-apply]
+other = "ウェブへの適用"
+
+[topic-pqc-check]
+other = "対応状況"
+
+[topic-pqc-ops]
+other = "運用の確認"
+
+[topic-ai-start]
+other = "製品の比較"
+
+[topic-ai-ops]
+other = "運用データの確認"
+
+[topic-web-start]
+other = "導入方式の比較"
+
+[topic-web-apply]
+other = "クラウドでの運用"
+
 [pathLabel]
 other = "おすすめの読む順番"
 

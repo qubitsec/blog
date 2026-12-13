@@ -3,17 +3,10 @@
   <p>{{ .intro }}</p>
   <h2>{{ T "pathLabel" }}</h2>
   <ol>
-    {{ range .steps }}
-      {{ $post := site.GetPage (printf "/%s" .page) }}
-      {{ if not $post }}{{ errorf "Missing topic article %s" .page }}{{ end }}
-      {{ $link := $post.RelPermalink }}
-      {{ with .anchor }}
-        {{ if not (in $post.Fragments.Identifiers .) }}{{ errorf "Missing section %s on %s" . $post.RelPermalink }}{{ end }}
-        {{ $link = printf "%s#%s" $link . }}
-      {{ end }}
+    {{ range (partial "plura/resolve-guide.html" .).steps }}
       <li>
         <span>{{ T (printf "stage-%s" .stage) }}</span>
-        <h3><a href="{{ $link }}">{{ $post.Title }}</a></h3>
+        <h3><a href="{{ .href }}">{{ .title }}</a></h3>
         <p>{{ .reason }}</p>
       </li>
     {{ end }}

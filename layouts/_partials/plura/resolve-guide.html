@@ -1,0 +1,30 @@
+{{/* Resolve articles on the guide's own site. Count URLs before adding fragments. */}}
+{{ $topic := . }}
+{{ $lang := .source | default site.Language.Lang }}
+{{ $site := index (where hugo.Sites "Language.Lang" $lang) 0 }}
+{{ with .source }}
+  {{ $matches := where (index hugo.Data.plura.topics $lang) "key" $topic.key }}
+  {{ if ne (len $matches) 1 }}{{ errorf "Expected one %s source guide for %s" $lang $topic.key }}{{ end }}
+  {{ $topic = index $matches 0 }}
+{{ end }}
+{{ $termPath := printf "/tags/%s" $topic.tag }}
+{{ $term := $site.GetPage $termPath }}
+{{ if not (and $term $term.RelPermalink) }}{{ errorf "Missing topic tag: /%s%s/" $lang $termPath }}{{ end }}
+{{ $steps := slice }}
+{{ $urls := slice }}
+{{ range $topic.steps }}
+  {{ $post := $site.GetPage (printf "/%s" .page) }}
+  {{ if not (and $post $post.IsPage $post.RelPermalink ($post.OutputFormats.Get "html")) }}
+    {{ errorf "Missing or unpublished topic article: /%s/%s (%s)" $lang .page $topic.key }}
+    {{ continue }}
+  {{ end }}
+  {{ $link := $post.RelPermalink }}
+  {{ $urls = $urls | append $link }}
+  {{ with .anchor }}
+    {{ if not (in $post.Fragments.Identifiers .) }}{{ errorf "Missing section %s on %s" . $link }}{{ end }}
+    {{ $link = printf "%s#%s" $link . }}
+  {{ end }}
+  {{ $steps = $steps | append (dict "stage" .stage "reason" .reason "href" $link "title" $post.Title) }}
+{{ end }}
+{{ if not $steps }}{{ errorf "Empty topic guide: /%s%s/" $lang $termPath }}{{ end }}
+{{ return (dict "href" $term.RelPermalink "steps" $steps "count" (len (uniq $urls))) }}
