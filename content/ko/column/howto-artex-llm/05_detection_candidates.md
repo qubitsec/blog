@@ -1,3 +1,9 @@
+---
+title: "탐지 후보와 검증 범위"
+rssExclude: true
+rssExcludeReason: "auxiliary-verification-material"
+---
+
 # 탐지 후보와 검증 범위
 
 고객 배포용 차단 룰이나 악성 IOC 목록이 아니라 승인 랩에서 얻은 검토 후보다.
