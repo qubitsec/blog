@@ -6,7 +6,13 @@
   {{ $posts := dict }}
   {{ $kinds := dict }}
   {{ $topics := slice }}
-  {{ range site.RegularPages }}
+  {{ $documents := site.RegularPages }}
+  {{ range where site.Pages "Type" "tools" }}
+    {{ if in (slice "glossary" "checklist") .Params.tool }}
+      {{ $documents = $documents | append . }}
+    {{ end }}
+  {{ end }}
+  {{ range $documents }}
     {{ $kind := strings.TrimSpace (.Params.content_kind | default .Section) }}
     {{ $label := "" }}
     {{ with $kind }}

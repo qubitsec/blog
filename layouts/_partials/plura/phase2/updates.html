@@ -1,0 +1,9 @@
+<p class="p2-lead">{{ T "p2ChangeNote" }}</p>
+{{ partial "plura/phase2/feed.html" (dict "page" . "label" (T "p2Updates")) }}
+{{ range partial "plura/phase2/events.html" . }}
+<article class="p2-entry">
+  <time datetime="{{ .date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .date.Format "2006-01-02 15:04 MST" }}</time>
+  <h2><a hreflang="{{ .lang }}" href="{{ .post.RelPermalink }}">{{ .post.Title }}</a> · {{ .source }}</h2>
+  <p>{{ .label }}</p>
+</article>
+{{ else }}<p>{{ T "p2NoChanges" }}</p>{{ end }}

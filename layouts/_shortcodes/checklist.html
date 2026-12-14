@@ -1,0 +1,20 @@
+{{ if site.Params.plura.phase2.checklists }}
+{{ $list := index (where hugo.Data.plura.checklists "id" .Page.Params.checklist_id) 0 }}
+{{ range $n, $item := $list.items }}
+{{ $src := site.GetPage .page }}
+{{ if not (and $src $src.RelPermalink (in $src.Fragments.Identifiers .anchor)) }}{{ errorf "Missing checklist evidence %s#%s" .page .anchor }}{{ end }}
+<section class="p2-item" data-key="{{ .id }}" data-version="{{ .version }}">
+
+## {{ printf "%02d" (add $n 1) }} · {{ .title }} {#{{ .id }}}
+
+**확인 방법** {{ .how }}
+
+**완료 기준** {{ .done }}
+
+[근거 · {{ $src.Title | plainify }}]({{ $src.RelPermalink }}#{{ .anchor }})
+
+<span class="p2-print-status">미확인</span>
+</section>
+
+{{ end }}
+{{ end }}

@@ -1,0 +1,14 @@
+<p class="p2-lead">{{ T "p2How" }}</p>
+{{ partial "plura/phase2/feed.html" (dict "page" site.Home "label" (printf "%s · %s" (T "p2News") .Language.Label)) }}
+{{ range index hugo.Data.plura.topics .Language.Lang }}
+  {{ $guide := partial "plura/resolve-guide.html" . }}
+  {{ $s := index (where hugo.Sites "Language.Lang" (.source | default $.Language.Lang)) 0 }}
+  {{ $name := .title }}
+  {{ if .source }}{{ $name = printf "%s · %s" $name (T "p2Original") }}{{ end }}
+  {{ $tag := $s.GetPage (printf "/tags/%s" .tag) }}
+  {{ if ne $tag.RelPermalink $guide.href }}{{ errorf "Unexpected feed language %s" .key }}{{ end }}
+  {{ partial "plura/phase2/feed.html" (dict "page" $tag "label" $name) }}
+{{ end }}
+<p class="p2-lead">{{ T "p2ChangeNote" }}</p>
+{{ partial "plura/phase2/feed.html" (dict "page" (site.GetPage "/updates") "label" (T "p2Updates")) }}
+<a href="{{ (site.GetPage "/updates").RelPermalink }}">{{ T "p2Updates" }} →</a>

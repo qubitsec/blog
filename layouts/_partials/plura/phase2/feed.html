@@ -1,0 +1,10 @@
+{{ with .page.OutputFormats.Get "rss" }}
+<article class="p2-feed">
+  <h2>{{ $.label }}</h2>
+  <a href="{{ .Permalink }}" class="p2-address">{{ .Permalink }}</a>
+  <div class="p2-actions">
+    <button class="p2-button p2-copy" data-done="{{ T "copiedUx" }}" hidden type="button">{{ T "p2Copy" }}</button>
+    <a href="{{ .Permalink }}">{{ T "p2Open" }} ↗</a><span role="status"></span>
+  </div>
+</article>
+{{ else }}{{ errorf "Missing RSS for %s" $.label }}{{ end }}

@@ -1,0 +1,16 @@
+{{ $flags := site.Params.plura.phase2 }}
+{{ if or $flags.checklists $flags.reading_list $flags.glossary $flags.subscriptions }}
+<li class="ananke-nav-item {{ .classes.item }}">
+  <details class="p2-menu">
+    <summary>{{ T "p2Tools" }} <span aria-hidden="true">⌄</span></summary>
+    <div>
+      {{ range slice "/checklists" "/glossary" "/reading-list" "/subscribe" }}
+        {{ with site.GetPage . }}
+          {{ if index $flags .Params.feature }}<a href="{{ .RelPermalink }}"{{ if eq $.page.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a>{{ end }}
+        {{ end }}
+      {{ end }}
+    </div>
+  </details>
+</li>
+{{ with resources.Get "js/plura/phase2/menu.js" | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+{{ end }}

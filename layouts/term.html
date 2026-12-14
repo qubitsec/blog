@@ -5,6 +5,13 @@
     {{ $hub := where (index hugo.Data.plura.topics .Language.Lang) "tag" $name }}
     {{ if and $hub (eq .Data.Plural "tags") }}
       {{ partial "plura/guide.html" (index $hub 0) }}
+      <nav class="p2-actions">
+        {{ if site.Params.plura.phase2.checklists }}<a href="{{ (site.GetPage "/checklists").RelPermalink }}">{{ T "p2Lists" }}</a>{{ end }}
+        {{ if site.Params.plura.phase2.subscriptions }}
+          <a href="{{ (site.GetPage "/subscribe").RelPermalink }}">{{ T "p2Subscribe" }}</a>
+          {{ with .OutputFormats.Get "rss" }}<a href="{{ .Permalink }}">{{ T "p2Open" }} · {{ $.Title }}</a>{{ end }}
+        {{ end }}
+      </nav>
       <h2>{{ T "allTagged" }} · {{ .Title }} ({{ len .Pages }})</h2>
     {{ else }}
       <h1>{{ .Title }}</h1>

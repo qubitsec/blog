@@ -14,6 +14,7 @@
         {{ end }}
         {{ with .ReadingTime }}<span>{{ printf (T "minutes") . }}</span>{{ end }}
       </div>
+      {{ if site.Params.plura.phase2.reading_list }}{{ partial "plura/phase2/save.html" . }}{{ end }}
     </header>
     <div class="ux-reader{{ if not $show }} ux-no-toc{{ end }}">
       {{ if $show }}

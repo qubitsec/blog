@@ -159,5 +159,8 @@
 </script>
 
 {{ if .IsPage }}
+  {{ if or site.Params.plura.phase2.reading_list (.HasShortcode "term") }}
+    {{ partial "plura/phase2/client.html" . }}
+  {{ end }}
   {{ with resources.Get "js/plura/read.js" | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
 {{ end }}

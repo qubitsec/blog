@@ -1,0 +1,6 @@
+{{ $labels := dict }}
+{{ range slice "Temp" "Remove" "Read" "Unread" "Mark" "Unmark" "Unavailable" "Empty" "None" "Clear" "Invalid" "Limit" "Stale" "Added" "Changed" "Duplicate" "Excluded" "Conflict" "Imported" "Manual" "Save" "Saved" "Unsaved" "More" "Close" "Source" }}
+  {{ $labels = merge $labels (dict . (T (print "p2" .))) }}
+{{ end }}
+<script id="p2-labels" type="application/json">{{ $labels | jsonify | safeJS }}</script>
+{{ with resources.Get "js/plura/phase2/app.js" | js.Build (dict "targetPath" "js/plura/tools.js" "target" "es2020" "minify" true) | fingerprint }}<script type="module" src="{{ .RelPermalink }}"></script>{{ end }}
