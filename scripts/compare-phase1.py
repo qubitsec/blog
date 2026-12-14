@@ -88,7 +88,12 @@ for lang in langs:
     if not x:
         x = re.findall(r'<h3><a href="([^"]+)">', read(before, home))
     y = re.findall(r'<h3><a href="([^"]+)">', read(after, home))
-    check(x == y and bool(x), 'latest ' + lang)
+    if x != y:
+        dates = {urlsplit(e.findtext('link')).path: e.findtext('pubDate') for e in
+                 ET.parse(str(before / lang / 'index.xml')).findall('channel/item')}
+        check(sorted(x) == sorted(y) and all(a == b or (dates.get(a) and dates[a] == dates.get(b))
+                                            for a, b in zip(x, y)), 'latest ' + lang)
+    check(bool(x), 'empty latest ' + lang)
     totals[lang]['latest'] = len(y)
 
 removed = sorted(p for p in old-new if not p.startswith(('css/phase1.', 'js/plura/', 'ananke/css/'))

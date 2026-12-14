@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# With no arguments, update the production checkout and publish. --build-only never touches Git or public.
+# The build-only path never enters the publication lock or updates Git.
 set -Eeuo pipefail
 umask 022
 cd "$(dirname "$(realpath "$0")")"
@@ -9,6 +9,7 @@ python_bin=${PYTHON_BIN:-python3}
 if ! command -v "$python_bin" >/dev/null && [[ -x /usr/libexec/platform-python ]]; then
   python_bin=/usr/libexec/platform-python
 fi
+export PYTHONDONTWRITEBYTECODE=1
 
 build() {
   local output=$1 version
@@ -29,28 +30,14 @@ build() {
 
 if [[ $# == 2 && $1 == --build-only ]]; then
   dest=$(realpath "$2")
-  [[ -d "$dest" && -z "$(find "$dest" -mindepth 1 -print -quit)" && "$dest" != "$root/public" ]] || {
+  [[ -d "$dest" && -z "$(find "$dest" -mindepth 1 -print -quit)" && "$dest/" != "$root/public/"* ]] || {
     echo 'Provide a separate empty directory.' >&2
     exit 2
   }
   build "$dest"
   exit 0
 fi
-[[ $# == 0 ]] || { echo "Usage: $0 [--build-only EMPTY_DIR]" >&2; exit 2; }
-command -v rsync >/dev/null
-exec 9>/run/lock/plura-blog-publication.lock
-flock -n 9
-[[ "$(git symbolic-ref --short HEAD)" == main ]]
-git diff --quiet && git diff --cached --quiet || { echo 'Tracked edits must be saved first.' >&2; exit 1; }
-git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main
-git merge --ff-only origin/main
-[[ "$(git rev-parse HEAD)" == "$(git rev-parse origin/main)" ]]
-output=$(mktemp -d "$root/.public-build.XXXXXXXX")
-trap 'rm -rf -- "$output"' EXIT
-build "$output"
-[[ ! -L "$root/public" ]]
-mkdir -p "$root/public"
-# A private mktemp directory must not propagate mode 0700 to the web root.
-rsync -a --delay-updates --delete-delay --chmod=D755,F644 "$output/" "$root/public/"
-if command -v restorecon >/dev/null; then restorecon -R "$root/public"; fi
-echo "Published $(git rev-parse HEAD)"
+if [[ $# == 0 ]]; then
+  set -- publish "${PLURA_BACKUP_ID:-}" "${PLURA_BACKUP_SHA256:-}" "${PLURA_APPROVED_SHA:-}"
+fi
+exec "$python_bin" scripts/publication.py "$@"
