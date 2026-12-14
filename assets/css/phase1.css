@@ -42,10 +42,33 @@ body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-
 .ux-shell .ux-ai{color:#554797;background:#f4f3fc;border-color:#dedbf5}
 .ux-shell .ux-web{color:#135994;background:#eff6fd;border-color:#d0e2f5}
 .ux-topic svg{flex:none;margin-top:.18rem}
-.ux-topic span{margin-left:auto;font-size:1.2rem;line-height:1.35}
+.ux-topic>span[aria-hidden]{margin-left:auto;font-size:1.2rem;line-height:1.35}
 .ux-topic strong{font-size:1.12rem;letter-spacing:-.025em}
 .ux-topic p{word-break:keep-all;text-wrap:pretty;font-size:.91rem;margin:.25rem 0 0;color:var(--sub)}
 .ux-shell a.ux-topic:hover{border-color:currentColor;box-shadow:0 4px 12px #0b203a10}
+/* The search fallback retains the compact cards. */
+.ux-topics-head{display:flex;align-items:center;justify-content:space-between;gap:.25rem 1rem;margin-bottom:.75rem}
+.ux-topics-head h2{font-size:1.75rem;letter-spacing:-.025em;margin:0}
+.ux-topics-head a{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-size:.875rem;font-weight:700;text-decoration:underline}
+.ux-topics-intro{color:#516579;font-size:.9375rem;line-height:1.75;margin:0 0 .625rem;text-wrap:pretty}
+.ux-topics-note{display:inline-block;margin:0 0 1.25rem;padding:5px 8px;color:#405d66;background:#f0f5f6;border-radius:5px;font-size:.75rem;line-height:1.5}
+.ux-guides .ux-topic{min-width:0;align-items:stretch;flex-direction:column;gap:.75rem;padding:1.4375rem 1.3125rem;border-radius:13px;background:#f0faf8;border-color:#d0e4e1;color:#236c6d}
+.ux-guides .ux-ai{background:#f5f3fe;border-color:#ded9f0;color:#5d528e}
+.ux-guides .ux-web{background:#eff7ff;border-color:#d1e3f3;color:#28648e}
+.ux-shell .ux-guides .ux-topic:hover{text-decoration:none;box-shadow:0 4px 16px #0c314315}
+.ux-guides .ux-topic h3{display:flex;align-items:center;gap:.625rem;font-size:1.3125rem;line-height:1.4;letter-spacing:-.02em;color:inherit;margin:0}
+.ux-guides .ux-topic svg{width:24px;margin:0}
+.ux-guides .ux-topic p{word-break:normal;margin:0;line-height:1.8;font-size:.9375rem;color:#526a79}
+.ux-topic-source{white-space:nowrap;font-weight:600;color:var(--sea)}
+.ux-topic-count{align-self:flex-start;background:#ffffffbd;padding:3px 7px;border-radius:5px;font-size:.75rem;font-weight:700;line-height:1.5}
+.ux-topic-steps{display:flex;flex-wrap:wrap;gap:.3rem 0;margin:0;padding:0;list-style:none;color:#496273;font-size:.8125rem;line-height:1.7}
+.ux-topic-steps li+li::before{content:"›";padding-inline:7px;color:#738795}
+.ux-topic-cta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-top:1px solid #183b451a;margin-top:auto;padding-top:.875rem;font-size:.875rem;line-height:1.5;font-weight:700}
+.ux-topic:is(:hover,:focus-visible) .ux-topic-cta{text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){
+  .ux-guides .ux-topic{transition:box-shadow .15s,transform .15s}
+  .ux-guides .ux-topic:hover{transform:translateY(-2px)}
+}
 .ux-feed article{display:flex;align-items:center;gap:1.6rem;padding-block:1.4rem;border-block-start:1px solid var(--line)}
 .ux-feed img{flex:none;border-radius:9px;object-fit:cover;background:var(--wash)}
 .ux-feed h3{font-size:1.25rem;margin:.33rem 0}
@@ -181,6 +204,8 @@ body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-
   .ux-shell .ux-topic{padding:1rem}
   .ux-topic p{margin:.14rem 0 0}
   .ux-topics{margin-bottom:1.65rem}
+  .ux-cards.ux-guides{gap:.75rem}
+  .ux-shell .ux-guides .ux-topic{padding:1.25rem;gap:.625rem}
   .ux-feed img{width:135px;height:92px}
   .ux-feed article{gap:.9rem}
   .ux-bar .ananke-nav-menu{margin:1rem 0}
@@ -200,6 +225,9 @@ body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-
   .ux-topic strong{font-size:1rem}
   .ux-topic p{font-size:.855rem}
   .ux-topic svg{width:20px}
+  .ux-topics-head{flex-direction:column;align-items:flex-start;margin-bottom:.25rem}
+  .ux-topics-head h2{font-size:1.5625rem}
+  .ux-guides .ux-topic h3{font-size:1.25rem}
   .ux-feed article{padding-block:1rem;align-items:flex-start}
   .ux-feed h3{font-size:1rem}
   .ux-feed img{width:24%;height:72px}

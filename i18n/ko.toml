@@ -73,6 +73,57 @@ other = "무엇을 찾고 계신가요?"
 [topics]
 other = "주제별 읽기"
 
+[topicGuides]
+other = "추천 주제 가이드"
+
+[allTags]
+other = "전체 태그 보기"
+
+[topicIntro]
+other = "주제별로 먼저 읽을 글과 다음에 살펴볼 자료를 안내합니다."
+
+[topicSelection]
+other = "PLURA가 선정한 주제와 읽기 순서"
+
+[viewGuide]
+other = "읽기 순서 보기"
+
+[topicCount]
+other = "추천 글 {{ .Count }}편"
+
+[topic-pqc]
+other = "PQC의 기초부터 웹 서비스·VPN의 전환 확인까지"
+
+[topic-ai]
+other = "에이전트 권한을 이해하고 모의시험 관측 기록을 살펴봅니다."
+
+[topic-web]
+other = "보호 범위를 정하고 HTTP 요청 검사 기준을 살펴봅니다."
+
+[topic-pqc-start]
+other = "개념 이해"
+
+[topic-pqc-apply]
+other = "웹 적용"
+
+[topic-pqc-check]
+other = "지원 확인"
+
+[topic-pqc-ops]
+other = "운영 점검"
+
+[topic-ai-start]
+other = "권한 이해"
+
+[topic-ai-check]
+other = "관측 기록 확인"
+
+[topic-web-start]
+other = "보호 범위 이해"
+
+[topic-web-apply]
+other = "요청 검사 적용"
+
 [pathLabel]
 other = "추천 읽기 순서"
 

@@ -42,6 +42,58 @@ other = "What are you looking for?"
 [topics]
 other = "Explore topics"
 
+[topicGuides]
+other = "Recommended topic guides"
+
+[allTags]
+other = "Browse all tags"
+
+[topicIntro]
+other = "Find a starting point for each topic and see what to read next."
+
+[topicSelection]
+other = "Topics and reading order selected by PLURA"
+
+[viewGuide]
+other = "View reading guide"
+
+[topicCount]
+one = "{{ .Count }} recommended article"
+other = "{{ .Count }} recommended articles"
+
+[topic-pqc]
+other = "Explore how PQC changes web services and VPNs."
+
+[topicSource-ko]
+other = "In Korean"
+
+[topic-ai]
+other = "Learn how security data shapes the way AI tools detect threats."
+
+[topic-web]
+other = "Compare HTTP logs and see how they help explain a real incident."
+
+[topic-pqc-start]
+other = "PQC basics"
+
+[topic-pqc-apply]
+other = "Web setup"
+
+[topic-pqc-check]
+other = "VPN support"
+
+[topic-pqc-ops]
+other = "Operations"
+
+[topic-ai-start]
+other = "Security data and AI"
+
+[topic-web-start]
+other = "Compare HTTP logs"
+
+[topic-web-check]
+other = "Read the incident report"
+
 [pathLabel]
 other = "Reading guide"
 
