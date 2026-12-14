@@ -9,7 +9,7 @@ tags: ["Overengineering", "IPS", "NIPS", "HIPS", "NDR", "Security", "PLURA-XDR"]
 
 ⛑️Focusing on **small- to mid-sized enterprises (SMEs)**, we revisit the question of whether **NIPS** (Network-based Intrusion Prevention System) and **NDR** (Network Detection & Response)—both network-layer security solutions—are truly indispensable.
 
-🚀 To cut right to the chase: **unless you operate in a highly specialized environment or must comply with specific regulations**, you often do not need NIPS/NDR. In most cases, **WAF + EDR/HIPS** can provide a sufficiently robust security posture.
+🚀 To cut right to the chase: **unless you operate in a highly specialized environment or must comply with specific regulations**, you often do not need NIPS/NDR. In most cases, **WAF + {{< term "edr" >}}/HIPS** can provide a sufficiently robust security posture.
 
 ![NIPS/NDR—Is it really necessary?](https://blog.plura.io/cdn/column/ips_ndr_needed.png)
 

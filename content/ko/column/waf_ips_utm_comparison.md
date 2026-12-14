@@ -9,7 +9,7 @@ topic_keys: ["web"]
 ---
 
 💻 **웹 공격에 대응하기 위한 최적의 보안 솔루션은 무엇일까요?**  
-WAF(Web Application Firewall), IPS(Intrusion Prevention System), UTM(Unified Threat Management)은 모두 보안 장비이지만, **무엇을 얼마나 깊게 보는지**가 다릅니다.
+{{< term "waf" >}}(Web Application Firewall), IPS(Intrusion Prevention System), UTM(Unified Threat Management)은 모두 보안 장비이지만, **무엇을 얼마나 깊게 보는지**가 다릅니다.
 
 예전에는 이 셋을 단순히 “웹 보안 장비 / 네트워크 보안 장비 / 통합 장비” 정도로 나눠도 충분했습니다.  
 하지만 지금은 상황이 달라졌습니다.

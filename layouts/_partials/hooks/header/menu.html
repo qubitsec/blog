@@ -7,4 +7,5 @@
          {{ if $.page.IsMenuCurrent "main" . }}aria-current="page"{{ end }}>{{ .Name }}</a>
     </li>
   {{ end }}
+  {{ partial "plura/phase2/menu.html" . }}
 </ul>

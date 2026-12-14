@@ -1,0 +1,20 @@
+{{ $posts := slice }}
+{{ range hugo.Sites }}
+  {{ range .RegularPages }}
+    {{ $posts = $posts | append (dict "path" .RelPermalink "lang" .Language.Lang "title" (.Title | default .File.ContentBaseName) "topics" (.Params.topic_keys | default slice) "aliases" (.Aliases | default slice)) }}
+  {{ end }}
+{{ end }}
+{{ $index := resources.FromString "js/plura/reading.json" ($posts | jsonify) | fingerprint }}
+<section class="p2-library" data-index="{{ $index.RelPermalink }}">
+  <p class="p2-lead">{{ T "p2Newest" }}</p>
+  {{ partial "plura/phase2/transfer.html" . }}
+  <div class="p2-filters" hidden>
+    <label>{{ T "locale" }}<select id="p2-language"><option value="">{{ T "p2All" }}</option>{{ range hugo.Sites }}<option value="{{ .Language.Lang }}">{{ .Language.Label }}</option>{{ end }}</select></label>
+    <label>{{ T "p2State" }}<select id="p2-state"><option value="">{{ T "p2All" }}</option><option value="read">{{ T "p2Read" }}</option><option value="unread">{{ T "p2Unread" }}</option></select></label>
+    <label>{{ T "topic" }}<select id="p2-topic"><option value="">{{ T "p2All" }}</option>{{ range index hugo.Data.plura.topics .Language.Lang }}<option value="{{ .key }}">{{ .title }}</option>{{ end }}</select></label>
+    <button type="button" class="p2-button" id="p2-unfilter">{{ T "p2Reset" }}</button>
+  </div>
+  <p id="p2-count" role="status"></p>
+  <ol id="p2-books"></ol>
+  <a href="{{ site.Home.RelPermalink }}">{{ T "p2Explore" }} →</a>
+</section>

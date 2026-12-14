@@ -1,0 +1,5 @@
+{{- $term := index (where hugo.Data.plura.glossary "id" (.Get 0)) 0 -}}
+{{- if not $term }}{{ errorf "Unknown term %s" (.Get 0) }}{{ end -}}
+{{- if site.Params.plura.phase2.glossary -}}
+<a class="p2-term" href="{{ (site.GetPage "/glossary").RelPermalink }}#{{ $term.id }}" data-full="{{ $term.full }}" data-definition="{{ index $term.definition .Page.Language.Lang }}">{{ $term.name }}</a>
+{{- else -}}{{ $term.name }}{{- end -}}

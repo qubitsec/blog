@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="{{ .Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  {{ if or (eq .Params.tool "reading-list") (not (index site.Params.plura.phase2 .Params.feature)) }}<meta name="robots" content="noindex,follow">{{ end }}
+  <title>{{ .Title }} | {{ site.Title }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
+  {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Title }}">{{ end }}
+  {{ partial "site-style.html" . }}
+  {{ partial "site-scripts.html" . }}
+  {{ partial "plura/styles.html" . }}
+</head>
+<body>
+  {{ partial "plura/masthead.html" . }}
+  <main class="ux-shell p2-shell">
+    <div class="p2-kicker">{{ if eq .Params.tool "checklist" }}<a href="{{ (site.GetPage "/checklists").RelPermalink }}">← {{ T "p2Lists" }}</a>{{ else }}PLURA · {{ T "p2Tools" }}{{ end }}</div>
+    <h1>{{ .Title }}</h1>
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "site-footer.html" . }}
+</body>
+</html>

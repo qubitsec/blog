@@ -1,0 +1,13 @@
+<p class="p2-lead">{{ T "p2Pick" }}</p>
+{{ $ko := index (where hugo.Sites "Language.Lang" "ko") 0 }}
+<div class="p2-grid">
+{{ range $n, $list := hugo.Data.plura.checklists }}
+  {{ $page := $ko.GetPage (print "/checklists/" .id) }}
+  <a class="p2-tile" href="{{ $page.RelPermalink }}" hreflang="ko">
+    <span class="p2-index">{{ printf "%02d" (add $n 1) }}</span>
+    <h2>{{ index .title $.Language.Lang }}</h2>
+    <p>{{ if eq $.Language.Lang "ko" }}{{ .description }}{{ else }}<span lang="ko">{{ .title.ko }}</span> · {{ T "p2Original" }}{{ end }}</p>
+    <strong>{{ T "p2Items" }} <span aria-hidden="true">→</span></strong>
+  </a>
+{{ end }}
+</div>

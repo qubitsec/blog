@@ -1,0 +1,308 @@
+[
+  {
+    "id": "pqc-transition",
+    "version": 1,
+    "title": {
+      "ko": "PQC 전환 전·후 점검",
+      "en": "PQC migration",
+      "ja": "PQC 移行前後の確認"
+    },
+    "description": "TLS 키 교환과 인증서 전환을 구분하고 실제 연결 결과를 확인합니다.",
+    "items": [
+      {
+        "id": "scope",
+        "version": 1,
+        "title": "전환 구간 식별",
+        "how": "서비스 구성도에서 브라우저, HAProxy, 원본 서버 사이의 TLS 종료 지점을 표시합니다.",
+        "done": "외부 연결과 내부 연결의 암호화 범위를 따로 설명할 수 있습니다.",
+        "page": "column/pqc-letsencrypt-haproxy-two-stage",
+        "anchor": "전체-구성도--flowchart"
+      },
+      {
+        "id": "versions",
+        "version": 1,
+        "title": "실행 환경 확인",
+        "how": "서비스에서 실행 중인 HAProxy와 연결된 OpenSSL의 빌드 정보 및 지원 그룹을 확인합니다.",
+        "done": "대상 환경에서 사용할 하이브리드 키 교환 그룹의 지원 근거가 있습니다.",
+        "page": "column/pqc-letsencrypt-haproxy-two-stage",
+        "anchor": "1단계-현재의-lets-encrypt-인증서로-하이브리드-pqc부터"
+      },
+      {
+        "id": "baseline",
+        "version": 1,
+        "title": "기존 호환성 기록",
+        "how": "변경 전 대표 브라우저와 앱의 정상 연결 기록에서 TLS 버전과 협상 그룹을 정리합니다.",
+        "done": "변경 후 같은 조건으로 비교할 대상과 기준 기록이 있습니다.",
+        "page": "column/pqc-letsencrypt-haproxy-two-stage",
+        "anchor": "전환하기-쉬운-구조를-먼저-만들자"
+      },
+      {
+        "id": "separation",
+        "version": 1,
+        "title": "인증과 키 교환 구분",
+        "how": "인증서의 서명 방식과 TLS 연결에서 선택한 키 교환 방식을 각각 확인합니다.",
+        "done": "키 교환만 전환된 구간과 인증까지 전환된 구간이 구별됩니다.",
+        "page": "column/pqc-letsencrypt-haproxy-two-stage",
+        "anchor": "1단계-현재의-lets-encrypt-인증서로-하이브리드-pqc부터"
+      },
+      {
+        "id": "renewal",
+        "version": 1,
+        "title": "인증서 갱신 경로",
+        "how": "ACME 갱신 이력과 HAProxy에 반영한 인증서의 만료일을 비교합니다.",
+        "done": "발급·갱신부터 서비스 반영까지 담당자와 확인 지점이 정해져 있습니다.",
+        "page": "column/pqc-letsencrypt-haproxy-two-stage",
+        "anchor": "인증서는-haproxy에서-관리한다"
+      },
+      {
+        "id": "origin",
+        "version": 1,
+        "title": "원본 서버 경로",
+        "how": "서비스 구성도와 승인된 접근 정책을 대조해 원본 서버로 향하는 경로를 확인합니다.",
+        "done": "공개 요청이 지정한 프록시 경로를 통과하고 예외는 승인된 범위에 한정됩니다.",
+        "page": "column/pqc-letsencrypt-haproxy-two-stage",
+        "anchor": "전체-구성도--flowchart"
+      },
+      {
+        "id": "negotiation",
+        "version": 1,
+        "title": "실제 협상 결과",
+        "how": "변경 후 지원 클라이언트의 연결 정보에서 선택된 그룹을 운영 설정과 비교합니다.",
+        "done": "설정값뿐 아니라 실제 연결에서도 의도한 하이브리드 그룹이 확인됩니다.",
+        "page": "column/pqc-letsencrypt-haproxy-two-stage",
+        "anchor": "연결과-요청-처리-순서--sequence-diagram"
+      },
+      {
+        "id": "compatibility",
+        "version": 1,
+        "title": "기존 클라이언트 확인",
+        "how": "기존 방식으로 연결되는 클라이언트의 접속 결과와 협상 기록을 살펴봅니다.",
+        "done": "호환 연결이 필요한 대상과 전환 완료 대상을 각각 기록했습니다.",
+        "page": "column/pqc-letsencrypt-haproxy-two-stage",
+        "anchor": "1단계-현재의-lets-encrypt-인증서로-하이브리드-pqc부터"
+      },
+      {
+        "id": "trust",
+        "version": 1,
+        "title": "인증 전환 조건",
+        "how": "인증기관, 서버, ACME 클라이언트와 브라우저의 지원 현황을 대조합니다.",
+        "done": "신뢰 경로와 실제 TLS 인증 서명까지 확인한 조합만 적용 대상으로 분류했습니다.",
+        "page": "column/pqc-letsencrypt-haproxy-two-stage",
+        "anchor": "2단계-lets-encrypt의-pqc-인증서가-준비되면-인증까지"
+      },
+      {
+        "id": "operations",
+        "version": 1,
+        "title": "변경 후 운영 기준",
+        "how": "접속 오류와 협상 기록을 변경 전과 비교하고 되돌릴 설정과 담당자를 확인합니다.",
+        "done": "예외를 재점검할 시점과 이전 설정으로 복구할 조건이 명확합니다.",
+        "page": "column/pqc-letsencrypt-haproxy-two-stage",
+        "anchor": "전환하기-쉬운-구조를-먼저-만들자"
+      }
+    ]
+  },
+  {
+    "id": "waf-deployment",
+    "version": 1,
+    "title": {
+      "ko": "WAF 도입·변경 점검",
+      "en": "WAF deployment",
+      "ja": "WAF 導入と変更"
+    },
+    "description": "트래픽 경로부터 본문 처리, 정책과 운영 로그까지 확인합니다.",
+    "items": [
+      {
+        "id": "scope",
+        "version": 1,
+        "title": "보호할 서비스 목록",
+        "how": "대상 도메인과 API, 담당 부서, 처리하는 데이터 종류를 서비스 목록과 대조합니다.",
+        "done": "WAF 적용 대상과 별도 보호가 필요한 범위가 구분됩니다.",
+        "page": "column/waf_ips_utm_comparison",
+        "anchor": "8-지금-당장-점검할-체크리스트"
+      },
+      {
+        "id": "route",
+        "version": 1,
+        "title": "요청 경로 확인",
+        "how": "구성도에서 외부 요청이 접수되어 애플리케이션에 도달하는 경로를 따라갑니다.",
+        "done": "보호할 각 서비스의 요청이 검사 지점을 거치는지 확인했습니다.",
+        "page": "column/waf_ips_utm_comparison",
+        "anchor": "1-트래픽이-거의-전부-웹--api-기반인-경우"
+      },
+      {
+        "id": "https",
+        "version": 1,
+        "title": "HTTPS 처리 위치",
+        "how": "TLS가 끝나는 위치와 WAF가 요청을 해석하는 위치를 비교합니다.",
+        "done": "암호화된 서비스에서도 요청 내용을 검사할 수 있는 지점과 부하 기준이 정해져 있습니다.",
+        "page": "column/waf_ips_utm_comparison",
+        "anchor": "1-https-처리-성능"
+      },
+      {
+        "id": "methods",
+        "version": 1,
+        "title": "메서드별 검사 범위",
+        "how": "서비스 명세에서 사용하는 메서드와 정책이 검사하는 쿼리·헤더·본문 범위를 대조합니다.",
+        "done": "실제 요청 형식별로 확인하는 영역과 제외 사유가 명확합니다.",
+        "page": "respond/java4shell-waf-get-post-put",
+        "anchor": "-getpostput은-어디를-검사해야-할까요"
+      },
+      {
+        "id": "parsers",
+        "version": 1,
+        "title": "본문 형식과 파서",
+        "how": "정상 요청 표본의 Content-Type과 정책에 연결된 JSON·폼·XML 처리기를 비교합니다.",
+        "done": "지원하는 형식별로 필요한 필드를 정상적으로 해석한 기록이 있습니다.",
+        "page": "respond/java4shell-waf-get-post-put",
+        "anchor": "-content-type을-해석한-뒤-개별-값을-검사합니다"
+      },
+      {
+        "id": "limits",
+        "version": 1,
+        "title": "본문 한도와 처리 실패",
+        "how": "업로드 용량과 파싱 실패 시 동작을 서비스 요구사항과 대조합니다.",
+        "done": "검사 한도 초과와 본문 해석 실패의 처리 방법 및 기록 위치가 정해져 있습니다.",
+        "page": "respond/java4shell-waf-get-post-put",
+        "anchor": "-검사-한도와-파싱-실패도-정책에-포함합니다"
+      },
+      {
+        "id": "policy",
+        "version": 1,
+        "title": "정책과 예외 승인",
+        "how": "정책의 적용 대상, 예외 범위, 승인자와 만료 조건을 확인합니다.",
+        "done": "예외가 필요한 서비스와 기능에만 적용되고 재검토 기준이 남아 있습니다.",
+        "page": "column/waf_ips_utm_comparison",
+        "anchor": "4-튜닝-가능성"
+      },
+      {
+        "id": "logs",
+        "version": 1,
+        "title": "판단 기록 확인",
+        "how": "정상 처리 표본에서 요청 시각, 적용한 정책 식별자와 최종 조치 기록을 찾습니다.",
+        "done": "원본 요청에 대한 판단 근거와 처리 결과를 함께 조회할 수 있습니다.",
+        "page": "respond/java4shell-waf-get-post-put",
+        "anchor": "-규칙-등록-이후에는-무엇을-검증해야-할까요"
+      },
+      {
+        "id": "baseline",
+        "version": 1,
+        "title": "변경 전후 정상 요청 비교",
+        "how": "승인된 정상 요청 표본의 변경 전후 처리 결과를 비교합니다.",
+        "done": "업무에 필요한 정상 요청의 처리 차이를 설명하고 오탐 조치를 기록했습니다.",
+        "page": "respond/java4shell-waf-get-post-put",
+        "anchor": "정상-트래픽을-확인하며-단계적으로-적용합니다"
+      },
+      {
+        "id": "rollout",
+        "version": 1,
+        "title": "단계적 적용과 복구",
+        "how": "모니터링에서 차단으로 전환할 조건과 직전 정책의 복구 방법을 검토합니다.",
+        "done": "승인된 적용 범위, 중단 기준과 정책 복구 담당자가 정해져 있습니다.",
+        "page": "respond/java4shell-waf-get-post-put",
+        "anchor": "정상-트래픽을-확인하며-단계적으로-적용합니다"
+      }
+    ]
+  },
+  {
+    "id": "xdr-evaluation",
+    "version": 1,
+    "title": {
+      "ko": "XDR 도입·PoC 점검",
+      "en": "XDR evaluation",
+      "ja": "XDR 導入と PoC"
+    },
+    "description": "실제 업무에서 필요한 조사·대응 역량을 열 가지 기준으로 평가합니다.",
+    "items": [
+      {
+        "id": "incident",
+        "version": 1,
+        "title": "사건 단위 분석",
+        "how": "같은 사건에 속하는 경보 두 건을 열고 연결 근거와 시간 순서를 확인합니다.",
+        "done": "관련 경보가 한 사건에 묶이고 각각의 원본까지 추적할 수 있습니다.",
+        "page": "tech/checklist-xdr",
+        "anchor": "1-단일-알림이-아니라-사건incident-단위로-분석하는가"
+      },
+      {
+        "id": "coverage",
+        "version": 1,
+        "title": "수집 범위와 깊이",
+        "how": "평가 대상 장비와 계정 목록을 실제 수집 출처, 마지막 수신 시각과 대조합니다.",
+        "done": "필수 출처별로 필요한 필드가 채워지고 수집 공백을 식별할 수 있습니다.",
+        "page": "tech/checklist-xdr",
+        "anchor": "2-실시간-텔레메트리의-폭과-깊이가-충분한가"
+      },
+      {
+        "id": "behavior",
+        "version": 1,
+        "title": "행위 기반 판단",
+        "how": "평가용 기록에서 행위가 연결된 순서와 이상으로 분류한 근거를 읽습니다.",
+        "done": "파일 이름이나 서명 외에 어떤 행위가 판단에 쓰였는지 설명할 수 있습니다.",
+        "page": "tech/checklist-xdr",
+        "anchor": "3-제로데이-시대에-필요한-실시간-행위-기반-탐지가-가능한가"
+      },
+      {
+        "id": "identity",
+        "version": 1,
+        "title": "계정과 인증 흐름",
+        "how": "승인된 표본의 로그인 이력에서 사용자, 접속 위치, 장치와 후속 활동을 대조합니다.",
+        "done": "동일 계정의 인증 전후 활동을 한 흐름으로 확인할 수 있습니다.",
+        "page": "tech/checklist-xdr",
+        "anchor": "4-계정인증-기반-공격을-중심적으로-탐지하는가"
+      },
+      {
+        "id": "endpoint",
+        "version": 1,
+        "title": "서버와 단말 내부 기록",
+        "how": "표본 프로세스에서 실행 주체, 부모 프로세스와 관련 파일 기록을 따라갑니다.",
+        "done": "실행 계보와 주요 변경 사항을 원본 기록으로 확인할 수 있습니다.",
+        "page": "tech/checklist-xdr",
+        "anchor": "5-엔드포인트와-서버-내부-행위를-깊게-볼-수-있는가"
+      },
+      {
+        "id": "correlation",
+        "version": 1,
+        "title": "서비스 간 상관관계",
+        "how": "정상 요청 표본의 웹·API 기록과 서버, 클라우드, 네트워크 기록을 비교합니다.",
+        "done": "시간대와 식별자를 기준으로 서비스 경계를 넘어 같은 요청을 연결할 수 있습니다.",
+        "page": "tech/checklist-xdr",
+        "anchor": "6-웹api클라우드네트워크-흐름을-함께-분석하는가"
+      },
+      {
+        "id": "response",
+        "version": 1,
+        "title": "대응 권한과 복구",
+        "how": "조치 이력과 운영 문서에서 승인자, 실행 주체, 취소 절차를 확인합니다.",
+        "done": "자동 조치와 승인 필요 조치가 구분되고 실행 결과와 복구 책임자가 명확합니다.",
+        "page": "tech/checklist-xdr",
+        "anchor": "7-실시간-대응과-자동화-수준이-명확한가"
+      },
+      {
+        "id": "pivot",
+        "version": 1,
+        "title": "조사 경로 전환",
+        "how": "보관된 사건에서 사용자나 장치를 기준으로 다른 시간대의 기록을 조회합니다.",
+        "done": "원래 사건으로 돌아갈 수 있고 조회 조건과 원본 증거를 보존할 수 있습니다.",
+        "page": "tech/checklist-xdr",
+        "anchor": "8-위협-헌팅과-조사-피벗이-실무적으로-가능한가"
+      },
+      {
+        "id": "handoff",
+        "version": 1,
+        "title": "관제 인계",
+        "how": "표본 사건의 접수·배정·종결 기록과 외부 관제 연계 절차를 비교합니다.",
+        "done": "내부 담당자와 위탁 관제의 역할, 인계 기준과 처리 내역이 일치합니다.",
+        "page": "tech/checklist-xdr",
+        "anchor": "9-soc-운영성과-mdr-연계가-현실적인가"
+      },
+      {
+        "id": "retention",
+        "version": 1,
+        "title": "증적과 운영 비용",
+        "how": "저장 위치, 보관 기간, 내보내기 형식, 데이터 증가에 따른 과금 기준을 확인합니다.",
+        "done": "요구 기간의 증적 확보 방법과 비용 산정 근거가 문서로 남아 있습니다.",
+        "page": "tech/checklist-xdr",
+        "anchor": "-증적아키텍처비용-구조가-투명한가"
+      }
+    ]
+  }
+]

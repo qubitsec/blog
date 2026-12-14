@@ -180,6 +180,12 @@ filename = "sitemap.xml"
     navigation = [["logo", "search"], ["menu", "plura-languages"]]
     content = ["plura-title"]
 
+  [params.plura.phase2]
+    checklists = true
+    glossary = true
+    reading_list = true
+    subscriptions = true
+
 [markup]
   [markup.tableOfContents]
     startLevel = 1
@@ -195,7 +201,8 @@ home = ["HTML", "RSS"]
 [search]
   enable = true
   fragments = true
-  includes = [{kind = "page"}]
+  includes = [{kind = "page"}, {kind = "section", path = "/glossary"}, {kind = "section", path = "/checklists/*"}]
+  excludes = [{kind = "section", path = "/checklists"}]
   facets = ["content_kind", "topic_keys"]
   [search.fields]
     title = 9

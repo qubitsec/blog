@@ -1,5 +1,6 @@
 """Validate the published blog and optionally compare a previous publish tree (Python 3.6+)."""
 import argparse
+from phase2_policy import feed_signature, tool_paths
 from collections import Counter
 import hashlib
 from pathlib import Path
@@ -21,7 +22,7 @@ def files(tree):
 
 
 def rss(path):
-    return [e.text for e in ET.parse(str(path)).findall("channel/item/link")]
+    return feed_signature(ET.parse(str(path)))
 
 
 def sitemap(path):
@@ -84,6 +85,12 @@ def verify(tree, previous=None):
         require(text.count('class="ananke-nav-link ') == 6, "Missing menu: " + name)
         require(text.count('rel="canonical"') == 1, "Canonical: " + name)
         tracking = ("G-CV7F2BTZ1R", "GTM-MS4HWNDB", "plura-badge.js")
+        if name in {p + "index.html" for p in tool_paths(lang) | {lang + "/reading-list/"}}:
+            require(not any(key in text for key in tracking + ("wcslog.js",)), "Tracking on " + name)
+            require("p2-shell" in text, "Missing tool shell: " + name)
+            if "/reading-list/" in name:
+                require("noindex" in text, "Reading list must not be indexed")
+            continue
         if name == lang + "/search/index.html":
             require(not any(key in text for key in tracking), "Third-party script on search")
             require("data-client=" in text and "ux-results" in text, "Missing search client")
@@ -134,13 +141,15 @@ def verify(tree, previous=None):
         require(lang + "/search/index.html" in names and lang + "/_search/meta.json" in names,
                 "Missing search assets: " + lang)
         require(articles[lang] > 0, "No posts for " + lang)
-        require(rss(tree / lang / "index.xml"), "Empty RSS: " + lang)
+        require(rss(tree / lang / "index.xml")[0], "Empty RSS: " + lang)
         sheet = re.search(r'href="(/ananke/css/main[^"]+\.css)"', home)
         require(sheet and sheet[1][1:] in names, "Missing theme CSS: " + lang)
         if previous:
             for file, get in (("sitemap.xml", sitemap), ("index.xml", rss)):
                 path = lang + "/" + file
                 before, after = get(previous / path), get(tree / path)
+                if file == "sitemap.xml":
+                    before |= {"https://blog.plura.io/" + p for p in tool_paths(lang)}
                 require(before == after, "Review changed links in " + path)
     if previous:
         old = files(previous)

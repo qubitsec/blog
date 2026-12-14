@@ -1,0 +1,6 @@
+{{ define "main" }}
+  {{ if index site.Params.plura.phase2 .Params.feature }}
+    {{ partial (printf "plura/phase2/%s.html" .Params.tool) . }}
+    {{ if ne .Params.tool "checklists" }}{{ partial "plura/phase2/client.html" . }}{{ end }}
+  {{ else }}<p>{{ T "p2Disable" }}</p>{{ end }}
+{{ end }}

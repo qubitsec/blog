@@ -1,5 +1,6 @@
 """Offline regression checks for two full builds from the same article set."""
 import csv
+from phase2_policy import feed_signature, tool_paths
 import hashlib
 import html
 import json
@@ -55,7 +56,7 @@ def anchors(text):
 
 def xml_info(folder, rel):
     xml = ET.parse(str(folder / rel))
-    return ([e.text for e in xml.findall('channel/item/link')],
+    return (feed_signature(xml),
             {e.text for e in xml.iter() if e.tag.endswith('}loc')},
             {(e.attrib.get('hreflang'), e.attrib.get('href')) for e in xml.iter()
              if 'hreflang' in e.attrib})
@@ -72,9 +73,11 @@ for lang in langs:
     index = json.loads(read(after, lang + '/_search/meta.json'))
     indexed = {unquote(row[0]).strip('/') + '/index.html' for row in index['pages']}
     check(len(indexed) == len(index['pages']), lang + ' duplicate pages')
-    check(all(k in old and k.startswith(lang + '/') for k in indexed), lang + ' index scope')
+    tools = {p+'index.html' for p in tool_paths(lang) if '/glossary/' in p or '/checklists/' in p and p.count('/') == 3}
+    check(tools <= indexed, lang+' missing indexed tools')
+    check(all(k in old and k.startswith(lang + '/') for k in indexed-tools), lang + ' index scope')
     check(all(not re.match(r'^\w+/(search|categories|tags)/', k) for k in indexed), lang + ' type')
-    posts.update(indexed)
+    posts.update(indexed-tools)
     search = read(after, lang + '/search/index.html')
     for key in ['GTM-MS4HWNDB', 'G-CV7F2BTZ1R', 'wcslog.js', 'plura-badge.js']:
         check(key not in search, lang + ' search privacy ' + key)
@@ -105,7 +108,13 @@ with output.open('w', newline='', encoding='utf-8-sig') as stream:
         if p in old and p in new:
             if p.endswith('.xml'):
                 x, y = xml_info(before, p), xml_info(after, p)
-                check(x == y, 'RSS or sitemap: ' + p)
+                if p in (l+'/sitemap.xml' for l in langs):
+                    permitted = {'https://blog.plura.io/'+path for path in tool_paths(p.split('/')[0])}
+                    extra = {(lang,'https://blog.plura.io/'+path) for lang in langs
+                             for path in tool_paths(lang) if path.count('/') == 2}
+                    check(x[1] | permitted == y[1] and x[2] | extra == y[2], 'sitemap: '+p)
+                else:
+                    check(x == y, 'RSS or sitemap: ' + p)
                 totals['xml'] += 1
             elif p.endswith('.html'):
                 a, b = read(before, p), read(after, p)

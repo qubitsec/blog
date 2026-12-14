@@ -274,5 +274,173 @@ other = "Enlarge"
 [uxMatches]
 other = "Matching sections"
 
+[p2Tools]
+other = "Tools"
+
+[p2Lists]
+other = "Checklists"
+
+[p2Glossary]
+other = "Glossary"
+
+[p2List]
+other = "Reading list"
+
+[p2Subscribe]
+other = "RSS subscriptions"
+
+[p2Updates]
+other = "Important article updates"
+
+[p2All]
+other = "All"
+
+[p2Save]
+other = "Save to reading list"
+
+[p2Saved]
+other = "Saved"
+
+[p2Remove]
+other = "Remove"
+
+[p2Unsaved]
+other = "Removed from reading list."
+
+[p2Original]
+other = "In Korean"
+
+[p2Browser]
+other = "Saved in this browser. Export your data to move it to another device."
+
+[p2Temp]
+other = "Not saved in this browser. Changes last only on this page."
+
+[p2Unavailable]
+other = "Article needs verification"
+
+[p2Empty]
+other = "Your reading list is empty."
+
+[p2None]
+other = "No matching results."
+
+[p2Explore]
+other = "Browse articles"
+
+[p2Read]
+other = "Read"
+
+[p2Unread]
+other = "Unread"
+
+[p2State]
+other = "Reading status"
+
+[p2Mark]
+other = "Mark as read"
+
+[p2Unmark]
+other = "Mark as unread"
+
+[p2Reset]
+other = "Reset filters"
+
+[p2Clear]
+other = "Clear entire list"
+
+[p2Import]
+other = "Import"
+
+[p2Export]
+other = "Export"
+
+[p2Preview]
+other = "Import preview"
+
+[p2Apply]
+other = "Apply selected changes"
+
+[p2Close]
+other = "Close"
+
+[p2Added]
+other = "New"
+
+[p2Changed]
+other = "Changed"
+
+[p2Duplicate]
+other = "Duplicates"
+
+[p2Excluded]
+other = "Excluded"
+
+[p2Conflict]
+other = "Only checked conflicts will use the imported values."
+
+[p2Imported]
+other = "Changes applied."
+
+[p2Stale]
+other = "Changes in another tab. Review again."
+
+[p2Invalid]
+other = "Check file type, version, format and size. Maximum 2 MiB."
+
+[p2Limit]
+other = "The list holds up to 500 articles."
+
+[p2Disable]
+other = "This feature is currently disabled."
+
+[p2Js]
+other = "Enable JavaScript to save and import data."
+
+[p2Pick]
+other = "Choose a checklist. Each opens the Korean original with guidance and sources."
+
+[p2Items]
+other = "10 items"
+
+[p2Find]
+other = "Search abbreviations, full names and definitions"
+
+[p2Source]
+other = "Source"
+
+[p2More]
+other = "View in glossary"
+
+[p2How]
+other = "In your RSS reader, choose Add feed and paste the copied URL."
+
+[p2News]
+other = "New articles"
+
+[p2Copy]
+other = "Copy RSS URL"
+
+[p2Open]
+other = "Open RSS"
+
+[p2Manual]
+other = "Select the URL and copy it manually."
+
+[p2ChangeNote]
+other = "Important changes use a separate feed. Subscribe alongside the new article feed."
+
+[p2NoChanges]
+other = "No important updates have been published yet."
+
+[p2Newest]
+other = "Most recently saved first."
+
+[kind-glossary]
+other = "Glossary"
+
+[kind-checklist]
+other = "Checklist"
+
 [uxCurated]
 other = "Curated topic"

@@ -268,5 +268,173 @@ other = "拡大する"
 [uxMatches]
 other = "一致する見出し"
 
+[p2Tools]
+other = "ツール"
+
+[p2Lists]
+other = "チェックリスト"
+
+[p2Glossary]
+other = "用語集"
+
+[p2List]
+other = "リーディングリスト"
+
+[p2Subscribe]
+other = "RSS 購読"
+
+[p2Updates]
+other = "重要な記事の訂正・更新"
+
+[p2All]
+other = "すべて"
+
+[p2Save]
+other = "リストに保存"
+
+[p2Saved]
+other = "保存済み"
+
+[p2Remove]
+other = "削除"
+
+[p2Unsaved]
+other = "保存を解除しました。"
+
+[p2Original]
+other = "韓国語原文"
+
+[p2Browser]
+other = "このブラウザーに保存されます。他の端末に移すにはエクスポートしてください。"
+
+[p2Temp]
+other = "このブラウザーには保存されません。この画面でのみ有効です。"
+
+[p2Unavailable]
+other = "記事の確認が必要です"
+
+[p2Empty]
+other = "まだ保存した記事がありません。"
+
+[p2None]
+other = "該当する結果がありません。"
+
+[p2Explore]
+other = "記事を探す"
+
+[p2Read]
+other = "既読"
+
+[p2Unread]
+other = "未読"
+
+[p2State]
+other = "既読状態"
+
+[p2Mark]
+other = "既読にする"
+
+[p2Unmark]
+other = "未読にする"
+
+[p2Reset]
+other = "絞り込みを解除"
+
+[p2Clear]
+other = "すべて削除"
+
+[p2Import]
+other = "インポート"
+
+[p2Export]
+other = "エクスポート"
+
+[p2Preview]
+other = "インポートのプレビュー"
+
+[p2Apply]
+other = "選択した変更を適用"
+
+[p2Close]
+other = "閉じる"
+
+[p2Added]
+other = "追加"
+
+[p2Changed]
+other = "変更"
+
+[p2Duplicate]
+other = "重複"
+
+[p2Excluded]
+other = "除外"
+
+[p2Conflict]
+other = "チェックした項目だけを取り込んだ値に変更します。"
+
+[p2Imported]
+other = "変更を適用しました。"
+
+[p2Stale]
+other = "別のタブで変更されました。もう一度確認してください。"
+
+[p2Invalid]
+other = "種類・バージョン・形式・サイズを確認してください。上限は 2 MiB です。"
+
+[p2Limit]
+other = "リストの上限は 500 件です。"
+
+[p2Disable]
+other = "この機能は現在利用できません。"
+
+[p2Js]
+other = "保存とインポートには JavaScript が必要です。"
+
+[p2Pick]
+other = "点検したいテーマを選ぶと、確認方法と参考資料を含む韓国語の原文が開きます。"
+
+[p2Items]
+other = "10 項目"
+
+[p2Find]
+other = "略称・正式名称・説明を検索"
+
+[p2Source]
+other = "出典"
+
+[p2More]
+other = "用語集で見る"
+
+[p2How]
+other = "RSS リーダーのフィード追加画面にコピーした URL を貼り付けてください。"
+
+[p2News]
+other = "新着記事"
+
+[p2Copy]
+other = "RSS URL をコピー"
+
+[p2Open]
+other = "RSS を開く"
+
+[p2Manual]
+other = "URL を選択してコピーしてください。"
+
+[p2ChangeNote]
+other = "重要な変更は専用フィードでお知らせします。新着記事とは別に購読してください。"
+
+[p2NoChanges]
+other = "現在、重要な更新のお知らせはありません。"
+
+[p2Newest]
+other = "保存日時の新しい順です。"
+
+[kind-glossary]
+other = "用語集"
+
+[kind-checklist]
+other = "チェックリスト"
+
 [uxCurated]
 other = "特集テーマ"

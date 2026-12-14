@@ -1,0 +1,14 @@
+<div class="p2-actions p2-transfer" hidden>
+  <button class="p2-button" type="button" id="p2-export">{{ T "p2Export" }} JSON</button>
+  <label class="p2-button">{{ T "p2Import" }} JSON<input type="file" id="p2-import" accept=".json,application/json"></label>
+  <button type="button" class="p2-button p2-danger" id="p2-reset">{{ if eq .Params.tool "checklist" }}이 점검표 초기화{{ else }}{{ T "p2Clear" }}{{ end }}</button>
+</div>
+<p class="p2-note">{{ T "p2Browser" }}</p>
+<noscript>{{ T "p2Js" }}</noscript>
+<div class="p2-message" role="alert" id="p2-warning"></div>
+<div class="p2-message" role="status" id="p2-result"></div>
+<dialog id="p2-preview" aria-labelledby="p2-preview-title">
+  <h2 id="p2-preview-title">{{ T "p2Preview" }}</h2>
+  <div id="p2-changes"></div>
+  <div class="p2-actions"><button type="button" class="p2-button p2-primary" id="p2-apply">{{ T "p2Apply" }}</button><button type="button" class="p2-button" id="p2-cancel">{{ T "p2Close" }}</button></div>
+</dialog>

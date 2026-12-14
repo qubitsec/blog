@@ -1,0 +1,21 @@
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>{{ .Title }} · {{ site.Title }}</title>
+  <link>{{ .Permalink }}</link>
+  <description>{{ T "p2ChangeNote" }}</description>
+  <language>{{ .Language.Lang }}</language>
+  {{ with .OutputFormats.Get "rss" }}<atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml" />{{ end }}
+  {{ if site.Params.plura.phase2.subscriptions }}
+    {{ range partial "plura/phase2/events.html" . }}
+      <item>
+        <title>{{ .post.Title }} · {{ .source }}</title>
+        <link>{{ .post.Permalink }}</link>
+        <guid isPermaLink="false">{{ .id }}</guid>
+        <pubDate>{{ .date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+        <description>{{ .label }} ({{ .source }})</description>
+      </item>
+    {{ end }}
+  {{ end }}
+</channel>
+</rss>

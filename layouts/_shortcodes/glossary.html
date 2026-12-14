@@ -1,0 +1,16 @@
+{{ if site.Params.plura.phase2.glossary }}
+{{ range hugo.Data.plura.glossary }}
+<section class="p2-entry" data-alias="{{ delimit .aliases " " }}">
+
+## {{ .name }} {#{{ .id }}}
+
+**{{ .full }}**
+
+{{ index .definition $.Page.Language.Lang }}
+
+[{{ T "p2Source" }} ↗]({{ .source }})
+
+</section>
+
+{{ end }}
+{{ end }}

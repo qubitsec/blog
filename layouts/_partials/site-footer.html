@@ -1,4 +1,7 @@
 <footer class="{{ .Site.Params.background_color_class | default "bg-black" }} bottom-0 w-100 pa3" role="contentinfo">
+  {{ if site.Params.plura.phase2.subscriptions }}
+    <div class="tc"><a class="white-90 dib pa2" href="{{ (site.GetPage "/subscribe").RelPermalink }}">{{ T "p2Subscribe" }}</a></div>
+  {{ end }}
   <div class="flex justify-center">
     {{ if eq .Site.Language.Lang "ko" }}
       <a href="https://www.qubitsec.com/" target="_blank" rel="noopener noreferrer" class="f4 fw4 white-70 pv2 ph3 tc no-underline hover-white">
@@ -15,7 +18,7 @@
     {{ end }}
     <div>{{ partialCached "social/follow.html" . }}</div>
   </div>
-  {{ if ne .Type "search" }}
+  {{ if not (in (slice "search" "tools") .Type) }}
   <script src="https://welcome.plura.io/badge/plura-badge.js"></script>
   {{ end }}
 </footer>

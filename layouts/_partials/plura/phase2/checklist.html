@@ -1,0 +1,13 @@
+{{ $list := index (where hugo.Data.plura.checklists "id" .Params.checklist_id) 0 }}
+<section class="p2-check" data-list="{{ $list.id }}" data-version="{{ $list.version }}">
+  <p class="p2-lead">직접 확인한 내용을 기록하는 점검표입니다. 해당 없음은 확인 완료율에서 제외합니다.</p>
+  <p class="p2-version">점검표 v{{ $list.version }} <time id="p2-printed"></time></p>
+  <div class="p2-summary" hidden>
+    <strong id="p2-progress" role="status"></strong>
+    <progress max="100" aria-label="확인 완료율"></progress>
+    <div id="p2-totals"></div>
+  </div>
+  {{ partial "plura/phase2/transfer.html" . }}
+  <button type="button" class="p2-button" id="p2-print" hidden>인쇄 / PDF 저장</button>
+  <div class="p2-items">{{ .Content }}</div>
+</section>
