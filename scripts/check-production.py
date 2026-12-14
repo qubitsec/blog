@@ -1,6 +1,6 @@
 """Validate the published blog and optionally compare a previous publish tree (Python 3.6+)."""
 import argparse
-from phase2_policy import feed_signature, tool_paths
+from phase2_policy import feed_preservation_errors, feed_signature, tool_paths
 from collections import Counter
 import hashlib
 from pathlib import Path
@@ -150,7 +150,11 @@ def verify(tree, previous=None):
                 before, after = get(previous / path), get(tree / path)
                 if file == "sitemap.xml":
                     before |= {"https://blog.plura.io/" + p for p in tool_paths(lang)}
-                require(before == after, "Review changed links in " + path)
+                    require(before == after, "Review changed links in " + path)
+                else:
+                    errors = feed_preservation_errors(ET.parse(str(previous / path)),
+                                                      ET.parse(str(tree / path)))
+                    require(not errors, "Review changed RSS in " + path + ": " + repr(errors))
     if previous:
         old = files(previous)
         missing = sorted(p for p in old - names if not p.startswith(("ananke/css/", "js/plura/", "css/phase1.", "ko/_search/", "ja/_search/", "en/_search/")))

@@ -438,3 +438,6 @@ other = "チェックリスト"
 
 [uxCurated]
 other = "特集テーマ"
+
+[copyCodeFailedUx]
+other = "コピーできませんでした。コードを選択して手動でコピーするか、もう一度お試しください。"

@@ -474,3 +474,6 @@ other = "체크리스트"
 
 [uxCurated]
 other = "편집 주제"
+
+[copyCodeFailedUx]
+other = "복사하지 못했습니다. 코드를 선택해 직접 복사하거나 다시 시도하세요."

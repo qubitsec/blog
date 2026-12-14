@@ -1,6 +1,6 @@
 """Offline regression checks for two full builds from the same article set."""
 import csv
-from phase2_policy import feed_signature, tool_paths
+from phase2_policy import feed_preservation_errors, feed_signature, tool_paths
 import hashlib
 import html
 import json
@@ -119,7 +119,10 @@ with output.open('w', newline='', encoding='utf-8-sig') as stream:
                              for path in tool_paths(lang) if path.count('/') == 2}
                     check(x[1] | permitted == y[1] and x[2] | extra == y[2], 'sitemap: '+p)
                 else:
-                    check(x == y, 'RSS or sitemap: ' + p)
+                    rss_errors = feed_preservation_errors(ET.parse(str(before / p)),
+                                                          ET.parse(str(after / p)))
+                    check(x[1:] == y[1:] and not rss_errors,
+                          'RSS or sitemap: ' + p + ' ' + repr(rss_errors))
                 totals['xml'] += 1
             elif p.endswith('.html'):
                 a, b = read(before, p), read(after, p)

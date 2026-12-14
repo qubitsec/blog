@@ -1,3 +1,9 @@
+---
+title: "매불쇼 영상 검토 및 팩트체크"
+rssExclude: true
+rssExcludeReason: "auxiliary-video-review"
+---
+
 **쇼/영상 메타**
 
 * **쇼 이름(채널)**: [팟빵] 매불쇼 ([YouTube][1])

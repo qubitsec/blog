@@ -1,3 +1,9 @@
+---
+title: "メリークリスマス！🎄🎅🤶🦌❄️🌟"
+rssExclude: true
+rssExcludeReason: "publication-date-unverified"
+---
+
 # メリークリスマス！🎄🎅🤶🦌❄️🌟
 
 サンタクロースがプレゼントを持ってきましたよ！🎁  
