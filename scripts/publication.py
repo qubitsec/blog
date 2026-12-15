@@ -8,7 +8,9 @@ import json
 import os
 from pathlib import Path
 import re
+import select
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -48,7 +50,7 @@ def sha(file):
 def locked(path):
     with path.open('a') as fp:
         fcntl.flock(fp.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-        yield
+        yield fp.fileno()
 
 
 def validate_tree(path):
@@ -209,27 +211,118 @@ def publish(receipt, source, output):
         raise
 
 
-def deploy(args, source, metadata):
+def check_checkout():
     guard()
     require(run('git','rev-parse','--abbrev-ref','HEAD') == 'main','Expected main')
     require(not run('git','status','--porcelain','-uno'),'Save tracked edits before publishing')
     require(not run('git','ls-files','--others','--exclude-standard','--','layouts','assets','data',
                     'content','static','i18n','_vendor','scripts'),'Review untracked build inputs')
+
+
+def fetch_main():
+    subprocess.check_call(['git','fetch','--no-tags','origin','refs/heads/main:refs/remotes/origin/main'])
+    return run('git','rev-parse','origin/main')
+
+
+def candidate():
+    check_checkout()
+    head = run('git','rev-parse','HEAD')
+    target = fetch_main()
+    require(run('git','merge-base',head,target) == head, 'Expected a fast-forward to origin/main')
+    latest = json.loads((STATE/'latest').read_text())
+    validate_tree(SITE/'public')
+    require(hashlib.sha256(manifest(SITE/'public')).hexdigest() == latest['manifest'],
+            'Live files differ from the last publication. Review public before proceeding.')
+    if latest['commit'] == target == head:
+        print('Already published:',target,flush=True)
+        return None
+    # Only auto-select editorial updates. A new executable or template requires review.
+    changes = run('git','diff','--raw','--no-renames','-z',head,target,'--')
+    fields = changes.rstrip('\0').split('\0') if changes else []
+    for entry, path in zip(fields[::2],fields[1::2]):
+        require(path.startswith(('content/', 'static/')) and
+                entry.split()[1] in ('100644','000000'),
+                'Review non-content changes with explicit publish: '+path)
+    print('Selected origin/main:',target,flush=True)
+    return target
+
+
+def receiver():
+    # Only the SSH session sees the archive. No TCP listener or PC login on the server.
+    path = STATE/'desktop.sock'
+    with locked(STATE/'desktop.lock'), socket.socket(socket.AF_UNIX) as listener:
+        if path.is_socket():
+            path.unlink()
+        listener.bind(str(path))
+        try:
+            listener.listen(1)
+            print('READY',flush=True)
+            while True:
+                if sys.stdin in select.select([listener,sys.stdin],[],[])[0]:
+                    return
+                with listener.accept()[0] as conn:
+                    conn.settimeout(900)
+                    conn.sendall(b'READY\n')
+                    with conn.makefile('rb') as src:
+                        shutil.copyfileobj(src,sys.stdout.buffer,1024**2)
+                    sys.stdout.buffer.flush()
+                    if not select.select([sys.stdin],[],[],180)[0]:
+                        raise RuntimeError('Desktop acknowledgement timed out')
+                    conn.sendall(sys.stdin.buffer.readline(160))
+        finally:
+            path.unlink()
+
+
+def snapshot(lock_fd, pc):
+    print('Creating and rehearsing a fresh backup B...', flush=True)
+    header = subprocess.check_output(['bash','scripts/backup-public.sh','--lock-fd',str(lock_fd)],
+                                     pass_fds=(lock_fd,)).decode('ascii').strip()
+    result = re.fullmatch(r'PLURA2 /var/('+NAME+r'[A-Za-z0-9]{8}) ([0-9a-f]{64}) '
+                          r'([1-9][0-9]*) ([0-9a-f]{40}) ([1-9][0-9]*)',header)
+    require(result,'Missing or invalid backup receipt')
+    bid, digest, size, head, count = result.groups()
+    folder = BACKUPS/bid
+    archive_path = folder/'site.tar.gz'
+    require(head == run('git','rev-parse','HEAD') and archive_path.resolve() == archive_path and
+            archive_path.stat().st_size == int(size),'Stale or incomplete backup')
+    (folder/'receipt.txt').write_text(header+'\n')
+    print('Backup B:',folder,'SHA-256:',digest,flush=True)
+    print('Waiting for Desktop copy verification...',flush=True)
+    pc.settimeout(900)
+    pc.sendall((header+'\n').encode('ascii'))
+    with archive_path.open('rb') as archive:
+        require(pc.sendfile(archive) == int(size),'Incomplete transfer')
+    pc.shutdown(socket.SHUT_WR)
+    with pc.makefile('rb') as reply:
+        require(reply.readline(160) == ('VERIFIED '+bid+' '+size+' '+digest+'\n').encode('ascii'),
+                'Desktop verification missing or incorrect')
+    record(folder/'verified.json',dict(backup=bid,sha256=digest,bytes=int(size),
+                                       files=int(count),desktop_ack=stamp()))
+    print('Desktop copy verified.',flush=True)
+    return bid, digest
+
+
+def deploy(args, source, metadata):
+    check_checkout()
     require(re.fullmatch('[0-9a-f]{40}',args.commit or ''),'Expected approved SHA')
     require(run('git','rev-parse','HEAD') == (metadata/'HEAD').read_text().split()[0], 'Refresh B for this checkout')
     require(manifest(SITE/'public') == (metadata/'public.sha256').read_bytes(),'Refresh B for current public')
     subprocess.check_call(['tar','-dzf',str(metadata/'nginx.tar.gz'),'-C','/etc'])
     http(SITE/'public')
-    subprocess.check_call(['git','fetch','--no-tags','origin','refs/heads/main:refs/remotes/origin/main'])
-    require(run('git','rev-parse','origin/main') == args.commit,'Remote moved; review commit and refresh B')
+    require(fetch_main() == args.commit,'Remote moved; review commit and refresh B')
     subprocess.check_call(['git','merge','--ff-only',args.commit])
     require(run('git','rev-parse','HEAD') == args.commit,'Unexpected revision')
     with tempfile.TemporaryDirectory(dir=str(STATE),prefix='build-') as tmp:
+        print('Building and checking',args.commit,flush=True)
         subprocess.check_call(['bash','update_and_build_new.sh','--build-only',tmp])
         subprocess.check_call([sys.executable,'scripts/check-phase2.py',tmp])
         require(manifest(SITE/'public') == (metadata/'public.sha256').read_bytes(),'Stale backup B')
         require(run('git','rev-parse','HEAD') == args.commit,'Unexpected source change')
+        if args.action == 'manual':
+            check_checkout()
+            require(fetch_main() == args.commit,'Remote changed during build. Review and retry.')
         receipt = dict(backup=args.backup,sha256=args.sha256,commit=args.commit,started=stamp())
+        print('Publishing and checking live HTTP responses...',flush=True)
         publish(receipt,source,Path(tmp))
 
 
@@ -237,7 +330,7 @@ def main():
     os.umask(0o077)
     os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
     parser = argparse.ArgumentParser()
-    parser.add_argument('action',choices=['publish','restore','dry-run','status'])
+    parser.add_argument('action',choices=['manual','receiver','publish','restore','dry-run','status'])
     parser.add_argument('backup',nargs='?')
     parser.add_argument('sha256',nargs='?')
     parser.add_argument('commit',nargs='?')
@@ -248,13 +341,29 @@ def main():
             'Verify nginx root')
     STATE.mkdir(mode=0o700,exist_ok=True)
     require(STATE.resolve()==STATE and run('stat','-c','%u:%a',STATE)=='0:700','Unsafe state directory')
-    with locked(LOCK):
+    if args.action == 'receiver':
+        return receiver()
+    with locked(LOCK) as lock_fd:
         if args.action == 'status':
             for name in ('STOP','publishing','latest','restored'):
                 if (STATE/name).exists():
                     print(name,(STATE/name).read_text())
             guard()
             return
+        if args.action == 'manual':
+            require(not any((args.backup,args.sha256,args.commit)), 'Unexpected manual arguments')
+            args.commit = candidate()
+            if not args.commit:
+                return
+            with socket.socket(socket.AF_UNIX) as pc:
+                pc.settimeout(10)
+                try:
+                    pc.connect(str(STATE/'desktop.sock'))
+                    with pc.makefile('rb') as greeting:
+                        require(greeting.readline(16) == b'READY\n','Desktop receiver not ready')
+                except OSError as exc:
+                    raise RuntimeError('Start scripts/desktop_backup.py on the PC first.') from exc
+                args.backup, args.sha256 = snapshot(lock_fd,pc)
         if args.action == 'publish':
             guard()
         require(args.backup and args.sha256,'Supply the backup ID and verified Desktop SHA-256')
@@ -273,4 +382,9 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except BlockingIOError:
+        sys.exit('Publication busy. Check status after the other job finishes.')
+    except (RuntimeError, OSError, subprocess.CalledProcessError, ValueError, KeyError) as exc:
+        sys.exit('Publication stopped: '+str(exc))

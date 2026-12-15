@@ -28,6 +28,37 @@ def make_site(path, version):
         directory.chmod(0o755)
 
 
+def check_manual(folder, receipt):
+    # Use an isolated remote and a real Git fast-forward. No production network.
+    remote = folder/'editor'
+    subprocess.check_call(['git','clone','-q',str(pub.SITE),str(remote)])
+    subprocess.check_call(['git','remote','add','origin',str(remote)])
+    def commit(path):
+        dest = remote/path
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        dest.write_text('new post')
+        subprocess.check_call(['git','-C',str(remote),'add',path])
+        subprocess.check_call(['git','-C',str(remote),'-c','user.email=test@example.invalid',
+                               '-c','user.name=Fixture','commit','-qm','fixture'])
+    latest = pub.STATE/'latest'
+    pub.record(latest,dict(receipt,manifest=pub.sha(folder/'manifest')))
+    pub.require(pub.candidate() is None,'no-op expected')
+    commit('content/ko/tech/post.md')
+    commit('static/cdn/post.png')
+    requested = pub.run('git','-C',remote,'rev-parse','HEAD')
+    pub.require(pub.candidate()==requested,'wrong target')
+    drift = pub.SITE/'public'/'drift'
+    drift.touch()
+    reject(pub.candidate,'changed public')
+    drift.unlink()
+    subprocess.check_call(['git','merge','--ff-only',requested])
+    pub.require(pub.candidate()==requested,'must retry an unpublished build')
+    commit('scripts/review.py')
+    reject(pub.candidate,'unreviewed script')
+    latest.unlink()
+    print('PASS one-command candidate selection',flush=True)
+
+
 def simulate(folder):
     pub.SITE = folder/'site'
     pub.STATE = folder/'state'
@@ -112,6 +143,8 @@ def simulate(folder):
                     f.unlink()
             subprocess.check_call(['git','symbolic-ref','HEAD','refs/heads/main'])
         print('PASS B-06 B-07 B-08',flush=True)
+        (folder/'manifest').write_bytes(before)
+        check_manual(folder, receipt)
 
 
 if __name__=='__main__':
