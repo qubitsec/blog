@@ -38,6 +38,11 @@ if [[ $# == 2 && $1 == --build-only ]]; then
   exit 0
 fi
 if [[ $# == 0 ]]; then
-  set -- publish "${PLURA_BACKUP_ID:-}" "${PLURA_BACKUP_SHA256:-}" "${PLURA_APPROVED_SHA:-}"
+  if [[ -n ${PLURA_BACKUP_ID:-}${PLURA_BACKUP_SHA256:-}${PLURA_APPROVED_SHA:-} ]]; then
+    # Keep the explicit, pinned deployment path. Never fall back on partial inputs.
+    set -- publish "${PLURA_BACKUP_ID:-}" "${PLURA_BACKUP_SHA256:-}" "${PLURA_APPROVED_SHA:-}"
+  else
+    set -- manual
+  fi
 fi
 exec "$python_bin" scripts/publication.py "$@"
