@@ -37,8 +37,8 @@ body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-
 .ux-query button,#ux-retry,#ux-more,.ux-shell a.ux-download{background:var(--sea);color:white;border:0;padding:.55rem 1.25rem;border-radius:.46rem;font-weight:650;flex:none;text-decoration:none}
 .ux-query button:hover,#ux-more:hover,.ux-shell a.ux-download:hover{background:#084a48}
 .ux-topics{margin-bottom:2.35rem}
-.ux-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
-@media(max-width:1119px){.ux-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ux-cards{--card-count:4;--card-gap:1rem;display:grid;grid-template-columns:repeat(var(--card-count),minmax(0,1fr));gap:var(--card-gap)}
+@media(max-width:1119px){.ux-cards{--card-count:2}}
 .ux-shell .ux-topic{display:flex;align-items:flex-start;gap:14px;background:#eef8f7;padding:1.25rem;border:1px solid #c9e3df;border-radius:12px;text-decoration:none;color:var(--sea)}
 .ux-shell .ux-ai{color:#554797;background:#f4f3fc;border-color:#dedbf5}
 .ux-shell .ux-web{color:#135994;background:#eff6fd;border-color:#d0e2f5}
@@ -75,7 +75,27 @@ body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-
 .ux-topic-steps li+li::before{content:"›";padding-inline:7px;color:#738795}
 .ux-topic-cta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-top:1px solid #183b451a;margin-top:auto;padding-top:.875rem;font-size:.875rem;line-height:1.5;font-weight:700}
 .ux-topic:is(:hover,:focus-visible) .ux-topic-cta{text-decoration:underline}
+/* Keep the regular grid until the controls are ready. Allow room for both arrows. */
+.ux-topic-slider.is-ready{position:relative;margin-inline:max(0px,calc(44px - 4vw))}
+.ux-topic-slider.is-ready .ux-guides{
+  grid-template-columns:none;grid-auto-flow:column;
+  grid-auto-columns:calc((100% + var(--card-gap)) / var(--card-count) - var(--card-gap));
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;
+  padding-block:6px;margin-block:-6px
+}
+.ux-topic-slider .ux-topic{scroll-snap-align:start}
+.ux-topic-slider .ux-topic:focus-visible{outline-offset:-4px}
+.ux-topic-slider button{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:1;display:grid;place-items:center;
+  width:44px;height:44px;padding:0;border:1px solid #bad9d7;border-radius:50%;
+  color:var(--sea);background:white;box-shadow:0 2px 8px #102c411a
+}
+.ux-topic-slider button:is(:hover,:focus-visible){background:var(--sea);color:white;border-color:var(--sea)}
+.ux-topic-slider button svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ux-topic-prev{left:-36px}
+.ux-topic-next{right:-36px}
 @media(prefers-reduced-motion:no-preference){
+  .ux-topic-slider .ux-guides{scroll-behavior:smooth}
   .ux-guides .ux-topic{transition:box-shadow .15s,transform .15s}
   .ux-guides .ux-topic:hover{transform:translateY(-2px)}
 }
@@ -210,11 +230,11 @@ body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-
   .ux-shell{padding-block:1.35rem 2.5rem}
   .ux-hero .ux-shell{padding-block:1.6rem 1.2rem}
   .ux-heading{padding:0 0 1.2rem}
-  .ux-cards{gap:.6rem}
+  .ux-cards{--card-gap:.6rem}
   .ux-shell .ux-topic{padding:1rem}
   .ux-topic p{margin:.14rem 0 0}
   .ux-topics{margin-bottom:1.65rem}
-  .ux-cards.ux-guides{gap:.75rem}
+  .ux-cards.ux-guides{--card-gap:.75rem}
   .ux-shell .ux-guides .ux-topic{padding:1.25rem;gap:.625rem}
   .ux-feed img{width:135px;height:92px}
   .ux-feed article{gap:.9rem}
@@ -222,7 +242,7 @@ body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-
   .ux-bar .ananke-nav-panel{padding-bottom:.6rem}
 }
 @media(max-width:640px){
-  .ux-cards{grid-template-columns:1fr}
+  .ux-cards{--card-count:1}
   .ux-shell,.ux-bar .ananke-nav>div{width:90%}
   .ux-bar .ananke-nav-brand{font-size:1.15rem}
   .ananke-nav .ananke-nav-lead{gap:.6rem}

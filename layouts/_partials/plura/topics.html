@@ -9,8 +9,16 @@
   {{ else }}
     <h2 id="topics-title">{{ T "topics" }}</h2>
   {{ end }}
-  <div class="ux-cards{{ if .IsHome }} ux-guides{{ end }}">
-  {{ range index hugo.Data.plura.topics .Language.Lang }}
+  {{ $topics := index hugo.Data.plura.topics .Language.Lang }}
+  {{ $slider := and .IsHome (gt (len $topics) 4) }}
+  {{ if $slider }}
+    <div class="ux-topic-slider">
+      <button type="button" class="ux-topic-prev" aria-label="{{ T "previousTopic" }}" aria-controls="topic-cards" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+  {{ end }}
+  <div id="topic-cards" class="ux-cards{{ if .IsHome }} ux-guides{{ end }}">
+  {{ range $topics }}
     {{ $guide := partial "plura/resolve-guide.html" . }}
     <a class="ux-topic ux-{{ .key }}" href="{{ $guide.href }}"{{ with .source }} hreflang="{{ . }}"{{ end }}>
       {{ if $.IsHome }}
@@ -33,4 +41,11 @@
     </a>
   {{ end }}
   </div>
+  {{ if $slider }}
+      <button type="button" class="ux-topic-next" aria-label="{{ T "nextTopic" }}" aria-controls="topic-cards" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    {{ with resources.Get "js/plura/topic-slider.js" | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+  {{ end }}
 </section>

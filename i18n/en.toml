@@ -54,6 +54,12 @@ other = "Find a starting point for each topic and see what to read next."
 [topicSelection]
 other = "Topics and reading order selected by PLURA"
 
+[previousTopic]
+other = "Previous topic"
+
+[nextTopic]
+other = "Next topic"
+
 [viewGuide]
 other = "View reading guide"
 
