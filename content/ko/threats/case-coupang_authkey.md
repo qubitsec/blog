@@ -4,7 +4,8 @@ date: 2025-12-08
 draft: false
 description: "쿠팡 인증 시스템의 JWT 서명키 관리 실패와 내부자 악용 가능성을 중심으로, 3,370만 계정 개인정보 유출 사고가 어떻게 발생했는지 위협 시나리오 관점에서 분석합니다."
 featured_image: "/cdn/threats/case-coupang_authkey.png"
-tags: ["쿠팡 해킹", "JWT 서명키", "내부자 공격", "Broken Authentication", "데이터 유출", "PLURA-XDR"]
+tags: ["쿠팡 해킹", "JWT 서명키", "내부자 공격", "Broken Authentication", "데이터 유출", "PLURA-XDR", "SOC", "보안관제"]
+topic_keys: ["soc"]
 ---
 
 2025년 6월 24일부터 약 **5개월간**, 쿠팡은 **정상 로그인 절차 없이도 고객 정보를 조회할 수 있는 인증 취약점**을 공격자에게 노출한 채 운영했습니다.

@@ -94,6 +94,18 @@ other = "Compare HTTP logs"
 [topic-web-check]
 other = "Read the incident report"
 
+[topic-soc]
+other = "See how a SOC uses logs to decide when to automate a response."
+
+[topic-soc-start]
+other = "SOC roles"
+
+[topic-soc-check]
+other = "Log coverage"
+
+[topic-soc-apply]
+other = "Automation"
+
 [pathLabel]
 other = "Reading guide"
 

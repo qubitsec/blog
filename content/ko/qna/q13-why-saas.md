@@ -4,7 +4,8 @@ date: 2026-01-13
 draft: false
 description: "담당자 퇴사와 함께 보안 맥락이 사라지는 ‘보안 치매(Security Amnesia)’ 현상이 왜 심각한 문제인지, 그리고 왜 많은 조직에서 클라우드 SaaS 기반 보안이 더 지속 가능한 선택이 되는지를 설명합니다."
 featured_image: "/cdn/qna/q13.png"
-tags: ["보안치매", "온프레미스보안", "클라우드SaaS", "SOC", "운영리스크", "PLURA-XDR"]
+tags: ["보안치매", "온프레미스보안", "클라우드SaaS", "SOC", "운영리스크", "PLURA-XDR", "보안관제"]
+topic_keys: ["soc"]
 ---
 
 **A. 핵심은 하나입니다.  

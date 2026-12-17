@@ -4,7 +4,8 @@ date: 2026-06-19
 draft: false
 description: "투자 유치와 대형 계약을 앞둔 스타트업 대표가 왜 사이버보안 투자를 미루면 안 되는지, 보안이 매출·고객 신뢰·후속 투자·기업가치에 미치는 영향을 설명합니다."
 featured_image: "/cdn/column/startup-ceo-cybersecurity-investment.png"
-tags: ["스타트업", "대표", "CEO", "사이버보안", "보안투자", "해킹", "투자유치", "대형계약", "PLURA-XDR"]
+tags: ["스타트업", "대표", "CEO", "사이버보안", "보안투자", "해킹", "투자유치", "대형계약", "PLURA-XDR", "SOC", "보안관제"]
+topic_keys: ["soc"]
 ---
 
 ## 🚀 스타트업 대표에게 사이버보안은 ‘나중에 할 일’이 아닙니다

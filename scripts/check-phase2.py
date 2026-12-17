@@ -100,7 +100,11 @@ for lang in LANGS:
     check(expected == indexed == {file(url) for url in ui}, 'Search mismatch '+lang+repr(expected ^ indexed)[:180])
     check(len(expected) == len(ui) == len(index['pages']), 'Search duplicates')
     links = re.findall(r'href="([^"]+)" class="p2-address"', read(base+'subscribe/index.html'))
-    check(len(set(links)) == len(links) == 5, 'Subscriptions: '+lang)
+    topics = load('topics')[lang]
+    expected_feeds = {base+'index.xml', base+'updates/index.xml'}
+    expected_feeds.update(t.get('source',lang)+'/tags/'+t['tag']+'/index.xml' for t in topics)
+    check(len(links) == len(topics)+2 == len(expected_feeds) and
+          {file(link) for link in links} == expected_feeds, 'Subscriptions: '+lang)
     for link in links:
         feed = file(link)
         check(link.startswith(ORIGIN+'/') and feed.endswith('/index.xml'), link)

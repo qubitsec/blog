@@ -5,6 +5,7 @@ draft: false
 description: "「処理量競争」の代わりに「意味のあること」に集中するように、騒音↓・コンテキスト↑・自動化↑を軸とした30/60/90日ロードマップと夜間・週末ストレス最小化戦略（Quiet Hours・承認人自動化・朝要約ブリーフィング）、そして何より「しっかりしたログ"
 featured_image: "cdn/column/soc-burnout.png"
 tags: ["SOC", "IR", "Burnout", "バーンアウト", "XDR", "AI SecOps", "PLURA"]
+topic_keys: ["soc"]
 ---
 
 > **1行のまとめ**：

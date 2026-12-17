@@ -4,7 +4,8 @@ date: 2025-05-16T00:00:01
 draft: false
 description: "SIEMを導入しても、適切なログ収集ができず、収集したログを分析する能力もなければ、それはただの高価な可視化ツールに過ぎません。実際の限界について整理します。"
 featured_image: "cdn/column/why_siem_always_fails.png"
-tags: ["SIEM", "セキュリティ運用", "オーバーエンジニアリング", "ログ分析", "セキュリティ", "Security", "PLURA-XDR"]
+tags: ["SIEM", "セキュリティ運用", "オーバーエンジニアリング", "ログ分析", "セキュリティ", "Security", "PLURA-XDR", "SOC"]
+topic_keys: ["soc"]
 ---
 
 📉 多くの企業が **統合ログ管理、SIEM** の導入を検討しています。  

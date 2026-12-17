@@ -4,7 +4,8 @@ date: 2025-05-17T00:00:01
 draft: false
 description: "SOARはSIEMから発生したイベントを基に自動対応を実行しますが、SIEM自体がログの収集・分析に限界がある場合、SOARも正しく機能するのは難しいです。なぜこのような問題が起こるのか、どのような準備が必要かを整理します。"
 featured_image: "cdn/column/why_soar_always_fails_00.png"
-tags: ["SOAR", "SIEM", "セキュリティ運用", "オーバーエンジニアリング", "セキュリティ", "Security", "PLURA-XDR"]
+tags: ["SOAR", "SIEM", "セキュリティ運用", "オーバーエンジニアリング", "セキュリティ", "Security", "PLURA-XDR", "SOC"]
+topic_keys: ["soc"]
 ---
 
 📉 **SOAR**は**SIEM**から発生したイベントを受け取り、**自動対応**を実行するソリューションとして知られています。  

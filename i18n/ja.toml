@@ -88,6 +88,18 @@ other = "導入方式の比較"
 [topic-web-apply]
 other = "クラウドでの運用"
 
+[topic-soc]
+other = "ログ収集の盲点と、監視チームの負担を減らす方法を学びます。"
+
+[topic-soc-start]
+other = "SOCの役割"
+
+[topic-soc-check]
+other = "ログの点検"
+
+[topic-soc-ops]
+other = "負担の軽減"
+
 [pathLabel]
 other = "おすすめの読む順番"
 

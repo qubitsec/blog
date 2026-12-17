@@ -4,7 +4,8 @@ date: 2026-06-21
 draft: false
 description: "상장사는 사이버보안을 IT 비용이 아니라 이사회, CFO, IR, 준법, 정보보호 담당 임원이 함께 관리해야 할 경영 리스크로 보아야 합니다. 상장사가 왜 PLURA-XDR 도입을 최우선으로 검토해야 하는지 설명합니다."
 featured_image: "/cdn/column/listed-company-cybersecurity-investment.png"
-tags: ["상장사", "대표이사", "CFO", "IR", "준법", "정보보호", "이사회", "감사위원회", "사이버보안", "PLURA-XDR"]
+tags: ["상장사", "대표이사", "CFO", "IR", "준법", "정보보호", "이사회", "감사위원회", "사이버보안", "PLURA-XDR", "SOC", "보안관제"]
+topic_keys: ["soc"]
 ---
 
 ## 🏢 상장사라면 사이버보안은 충분히 준비되어 있을까요?

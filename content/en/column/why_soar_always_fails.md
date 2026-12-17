@@ -4,7 +4,8 @@ date: 2025-05-17T00:00:01
 draft: false
 description: "SOAR relies on SIEM for event data and automated response. But if SIEM has inherent limitations in log collection and analysis, SOAR can’t function effectively either. Let’s see why this happens and what preparation is needed."
 featured_image: "cdn/column/why_soar_always_fails_00.png"
-tags: ["SOAR", "SIEM", "Security Operations", "Overengineering", "Security", "PLURA-XDR"]
+tags: ["SOAR", "SIEM", "Security Operations", "Overengineering", "Security", "PLURA-XDR", "SOC"]
+topic_keys: ["soc"]
 ---
 
 📉 **SOAR** solutions typically receive **security events** from **SIEM** and then carry out **automated responses**.
