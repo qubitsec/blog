@@ -3,6 +3,7 @@ title: "병원 랜섬웨어, 공격자는 어떻게 유지보수 계정으로 �
 date: 2026-12-16
 draft: false
 description: "나이트스파이어 공격으로 일부 병·의원이 휴진했습니다. 경찰이 136곳에서 추가 공격을 막은 사례를 통해 유지보수 계정 탈취부터 내부 이동, 자료 반출, 암호화까지 PLURA-XDR로 어디서 탐지할 수 있는지 살펴봅니다."
+featured_image: "/cdn/threats/case-nightspire-hospital-ransomware.png"
 tags: ["병원 해킹", "NightSpire", "나이트스파이어", "랜섬웨어", "공급망 공격", "원격접속", "이중 갈취", "PLURA-EDR", "PLURA-XDR"]
 ---
 
