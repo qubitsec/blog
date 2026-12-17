@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
-# PLURA Blog | 글·이미지 게시용 (운영 서버에서 root로 실행)
-# 1. 처음 한 번만 다음 줄의 괄호를 포함한 명령을 실행합니다. 각 명령 앞의 #은 빼세요.
-# (cd /usr/share/nginx/html/blog && git fetch --no-tags origin refs/heads/fix/editorial-server-backup && umask 077 && set -C && git show FETCH_HEAD:update_and_build_new.sh > /root/update_and_build_new.sh)
-# 2. 글과 이미지를 게시할 때마다 아래 명령을 사용하세요. blog 안의 원본은 그대로 둡니다.
+# PLURA Blog | 서버 전용 게시 (root)
+# /root/update_and_build_new.sh 로 설치합니다. blog 안의 Git 파일은 그대로 둡니다.
+# 검증된 f7f063be까지의 화면 변경과 그 이후의 글·이미지를 게시합니다.
+# 게시 전 서버에 백업 B를 새로 만들고 별도 경로 복원, 해시와 HTTP를 검증합니다.
+# PC 연결이나 Desktop 사본이 필요하지 않습니다.
 # bash /root/update_and_build_new.sh
-# 3. 마지막 게시 기록을 확인할 때만 아래 명령을 사용하세요.
+# 마지막 게시 기록만 확인할 때
 # bash /root/update_and_build_new.sh status
-# 게시 전에 서버에 새 백업 B를 만들고 별도 복원·해시·HTTP를 검증합니다.
-# Desktop 사본은 생략합니다. 양쪽 사본이 필요하면 수신기를 열고 manual 인자를 사용하세요.
 # 변경이 없으면 Already published, 게시가 끝나면 Published가 표시됩니다.
 # The build-only path never enters the publication lock or updates Git.
 set -Eeuo pipefail
@@ -50,12 +49,23 @@ if [[ $# == 2 && $1 == --build-only ]]; then
   build "$dest"
   exit 0
 fi
-publish_editorial() {
+publish_server() {
   cd /usr/share/nginx/html/blog
+  # These three files are identical in the installed and reviewed revisions.
+  if ! sha256sum --check --status <<'SUMS'
+b42953f117aaa517102c1dc677be3f03c00b0e9ee105757c2070c51b08180540  scripts/publication.py
+3e1a59d93df867fa50333401c0f7d7ccb29694f5a7bac5e6e30fd3d69b92f43b  scripts/backup-public.sh
+8c94862d1a28b8eba7a8ccb65842bb618b06d1ac1ad34ce954c15aa5b825e584  update_and_build_new.sh
+SUMS
+  then
+    echo 'Publication stopped: unexpected publishing tools. Keep the standalone script in /root.' >&2
+    exit 1
+  fi
   # The existing entry point checks root, the checkout, nginx and state permissions.
   "$python_bin" scripts/publication.py status >/dev/null
   exec "$python_bin" -I -B - <<'PY'
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -68,28 +78,51 @@ os.umask(0o077)
 sys.path.insert(0, str(Path.cwd() / 'scripts'))
 import publication as pub
 
+REVIEWED = 'f7f063be5790a196933d54937e9a308c43a0fe0e'
+
+
+def select_target():
+    # Keep the checkout, live manifest and fast-forward guards from pub.candidate().
+    pub.check_checkout()
+    head = pub.run('git', 'rev-parse', 'HEAD')
+    target = pub.fetch_main()
+    latest = json.loads((pub.STATE / 'latest').read_text())
+    last = latest['commit']
+    pub.require(re.fullmatch('[0-9a-f]{40}', last) and
+                pub.run('git', 'merge-base', last, head) == last and
+                pub.run('git', 'merge-base', head, target) == head,
+                'Review the last publication, local main and origin/main history.')
+    live = pub.SITE / 'public'
+    pub.validate_tree(live)
+    pub.require(hashlib.sha256(pub.manifest(live)).hexdigest() == latest['manifest'],
+                'Live files differ from the last publication. Review public before proceeding.')
+    if last == head == target:
+        print('Already published:', target, flush=True)
+        return None
+
+    # The only non-editorial release allowed here is this exact reviewed tree.
+    # Check the full delta from it, even if an operator already pulled new files.
+    pub.require(pub.run('git', 'merge-base', REVIEWED, target) == REVIEWED,
+                'origin/main must include the reviewed release ' + REVIEWED)
+    changes = subprocess.check_output(['git', 'diff', '--raw', '--no-renames',
+                                       '-z', REVIEWED, target, '--']).split(b'\0')
+    for meta, name in zip(changes[::2], changes[1::2]):
+        path = name.decode('utf8')
+        image = path.lower().endswith(('.jpg', '.jpeg', '.png', '.gif', '.webp',
+                                       '.avif', '.svg', '.ico'))
+        article = path.startswith('content/') and path.lower().endswith(('.md', '.markdown'))
+        pub.require(meta.split()[1] in (b'100644', b'000000') and
+                    (article or (image and path.startswith(('content/', 'static/')))),
+                    'Review this change with explicit publish: ' + repr(path))
+    print('Selected origin/main:', target, flush=True)
+    return target
+
 
 def publish():
     with pub.locked(pub.LOCK) as fd:
-        target = pub.candidate()
+        target = select_target()
         if target is None:
             return
-
-        # Include anything already pulled locally since the previous publication.
-        last = json.loads((pub.STATE / 'latest').read_text())['commit']
-        pub.require(re.fullmatch('[0-9a-f]{40}', last) and
-                    pub.run('git', 'merge-base', last, target) == last,
-                    'Review the previous publication and Git history.')
-        changes = subprocess.check_output(['git', 'diff', '--raw', '--no-renames',
-                                           '-z', last, target, '--']).split(b'\0')
-        for meta, name in zip(changes[::2], changes[1::2]):
-            path = name.decode('utf8')
-            image = path.lower().endswith(('.jpg', '.jpeg', '.png', '.gif', '.webp',
-                                           '.avif', '.svg', '.ico'))
-            article = path.startswith('content/') and path.lower().endswith(('.md', '.markdown'))
-            pub.require(meta.split()[1] in (b'100644', b'000000') and
-                        (article or (image and path.startswith(('content/', 'static/')))),
-                        'Review this change with explicit publish: ' + repr(path))
 
         print('Creating server backup B. No Desktop copy will be made.', flush=True)
         header = subprocess.check_output(['bash', 'scripts/backup-public.sh', '--lock-fd', str(fd)],
@@ -107,7 +140,7 @@ def publish():
         (folder / 'receipt.txt').write_text(header + '\n')
         pub.record(folder / 'verified.json', dict(backup=bid, sha256=digest, bytes=int(size),
                    files=int(count), head=head, target=target, verified=pub.stamp(),
-                   scope='server-only', desktop_verified=False))
+                   reviewed=REVIEWED, scope='server-only', desktop_verified=False))
         print('Verified server backup:', folder, 'SHA-256:', digest, flush=True)
         pub.require(shutil.disk_usage(str(pub.STATE)).free > 3 * 1024**3, 'Insufficient space')
         # Keep both remote SHA checks, production/phase2 checks, rollback and STOP.
@@ -129,7 +162,7 @@ if [[ $# == 0 ]]; then
     # Keep the explicit, pinned deployment path. Never fall back on partial inputs.
     set -- publish "${PLURA_BACKUP_ID:-}" "${PLURA_BACKUP_SHA256:-}" "${PLURA_APPROVED_SHA:-}"
   else
-    publish_editorial
+    publish_server
   fi
 fi
 exec "$python_bin" scripts/publication.py "$@"
