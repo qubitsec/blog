@@ -10,6 +10,7 @@
   {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
   {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Title }}">{{ end }}
   {{ partial "site-style.html" . }}
+  {{ partialCached "site-favicon.html" . }}
   {{ partial "site-scripts.html" . }}
   {{ partial "plura/styles.html" . }}
 </head>

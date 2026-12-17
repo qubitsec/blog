@@ -10,6 +10,7 @@
   <link rel="canonical" href="{{ .Permalink }}">
   {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
   {{ partial "site-style.html" . }}
+  {{ partialCached "site-favicon.html" . }}
   {{ partial "site-scripts.html" . }}
   {{ partial "plura/styles.html" . }}
 </head>

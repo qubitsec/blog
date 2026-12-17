@@ -61,6 +61,8 @@ def verify(tree, previous=None):
     names = files(tree)
     require((tree / "index.html").read_bytes() == (ROOT / "static/index.html").read_bytes(),
             "The root was overwritten")
+    require("favicon.ico" in names and (tree / "favicon.ico").read_bytes().startswith(b"\x00\x00\x01\x00"),
+            "Missing or invalid ICO favicon")
     stats = Counter()
     articles = Counter()
     article_paths = set()
@@ -74,6 +76,10 @@ def verify(tree, previous=None):
         if not name.endswith(".html"):
             continue
         text = path.read_text(encoding="utf-8")
+        if name == "index.html" or 'class="ananke-nav ' in text:
+            head = text.partition("</head>")[0]
+            icons = re.findall(r'<link\b[^>]*\brel="(?:shortcut )?icon"[^>]*>', head)
+            require(len(icons) == 1 and 'href="/favicon.ico"' in icons[0], "Favicon: " + name)
         if "wcslog.js" in text:
             require(text.count("wcslog.js") == 1, "Repeated Naver script in " + name)
             naver.add(name)
