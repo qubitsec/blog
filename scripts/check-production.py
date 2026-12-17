@@ -45,6 +45,14 @@ def verify_topics(home, lang, names, guides, articles):
             "Missing tag index: " + tags)
     cards = re.findall(r'<a class="ux-topic [^"]+" href="([^"]+)"[^>]*>(.*?)</a>', home, re.S)
     require(cards, "Missing topic cards: " + lang)
+    slider = re.findall(r'<script src="(/js/plura/topic-slider\.[a-f0-9]+\.js)"', home)
+    controls = re.findall(r'<button [^>]*aria-controls="topic-cards"[^>]*>', home)
+    if len(cards) > 4:
+        require(len(slider) == 1 and slider[0][1:] in names, "Missing topic slider: " + lang)
+        require(len(controls) == 2 and all('aria-label=""' not in b and 'aria-label="' in b for b in controls),
+                "Missing topic navigation labels: " + lang)
+    else:
+        require(not slider and not controls, "Unexpected topic navigation: " + lang)
     for href, card in cards:
         links = guides.get(topic_target(href))
         require(links, "Missing or empty topic guide: " + href)

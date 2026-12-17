@@ -85,6 +85,12 @@ other = "주제별로 먼저 읽을 글과 다음에 살펴볼 자료를 안내�
 [topicSelection]
 other = "PLURA가 선정한 주제와 읽기 순서"
 
+[previousTopic]
+other = "이전 주제"
+
+[nextTopic]
+other = "다음 주제"
+
 [viewGuide]
 other = "읽기 순서 보기"
 
