@@ -4,7 +4,8 @@ date: 2025-02-27
 draft: false
 description: "전통적인 SOC와 PLURA-XDR 기반 SOC의 차이를 살펴보고, 왜 보안 운영이 사후 대응 중심에서 사전 예방·자동화 중심으로 바뀌어야 하는지 정리합니다."
 featured_image: "/cdn/column/traditional_soc_vs_plura_xdr.png"
-tags: ["보안", "SOC", "PLURA-XDR", "XDR", "통합 보안", "Security Operation Center"]
+tags: ["보안", "SOC", "PLURA-XDR", "XDR", "통합 보안", "Security Operation Center", "보안관제"]
+topic_keys: ["soc"]
 ---
 
 ⛑️ 전통적인 SOC(Security Operation Center)와 **PLURA-XDR 기반 SOC**는 모두 기업 보안을 위한 관제 체계라는 점에서는 공통점이 있습니다.  

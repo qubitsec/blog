@@ -5,7 +5,7 @@ draft: false
 featured_image: cdn/column/plura-xdr-ai-infosec-moat-ja.png
 tags:  ["PLURA", "PLURA-XDR", "AIセキュリティ", "LLM", "サイバーセキュリティ", "情報セキュリティデータ", "XDR", "SOC", "Threat Hunting"]
 title: PLURAはAI時代のサイバーセキュリティにおける新たなマイルストーンです
-topic_keys: ["ai"]
+topic_keys: ["ai", "soc"]
 ---
 
 ### 🧭 本記事の結論（3行要約）

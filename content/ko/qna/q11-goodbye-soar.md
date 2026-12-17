@@ -4,7 +4,8 @@ date: 2026-01-13
 draft: false
 description: "자동 대응을 약속했던 SOAR가 왜 현장에서 한계에 부딪혔음에도 계속 사용되는지, 제도·운영·심리 구조 관점에서 분석합니다."
 featured_image: "/cdn/qna/q11.png"
-tags: ["SOAR", "SIEM", "보안자동화", "SOC현실", "GartnerHypeCycle", "ROI", "PLURA-XDR"]
+tags: ["SOAR", "SIEM", "보안자동화", "SOC현실", "GartnerHypeCycle", "ROI", "PLURA-XDR", "SOC", "보안관제"]
+topic_keys: ["soc"]
 ---
 
 **A. 기술 때문이 아니라, ‘기대·제도·책임 구조’ 때문입니다.**

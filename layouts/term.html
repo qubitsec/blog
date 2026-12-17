@@ -2,7 +2,9 @@
 {{ define "main" }}
   <div class="ux-shell ux-tag">
     {{ $name := replace (lower .Data.Term) " " "-" }}
-    {{ $hub := where (index hugo.Data.plura.topics .Language.Lang) "tag" $name }}
+    {{ $topics := index hugo.Data.plura.topics .Language.Lang }}
+    {{ $hub := where $topics "tag" $name }}
+    {{ if not $hub }}{{ $hub = where $topics "alternateTag" $name }}{{ end }}
     {{ if and $hub (eq .Data.Plural "tags") }}
       {{ partial "plura/guide.html" (index $hub 0) }}
       <nav class="p2-actions">

@@ -124,6 +124,21 @@ other = "보호 범위 이해"
 [topic-web-apply]
 other = "요청 검사 적용"
 
+[topic-soc]
+other = "로그를 모아 경보를 판단하고, 관제팀의 부담을 줄이는 방법을 살펴봅니다."
+
+[topic-soc-start]
+other = "관제 이해"
+
+[topic-soc-apply]
+other = "로그 점검"
+
+[topic-soc-check]
+other = "경보 판단"
+
+[topic-soc-ops]
+other = "피로 관리"
+
 [pathLabel]
 other = "추천 읽기 순서"
 

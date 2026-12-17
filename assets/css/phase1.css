@@ -37,7 +37,8 @@ body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-
 .ux-query button,#ux-retry,#ux-more,.ux-shell a.ux-download{background:var(--sea);color:white;border:0;padding:.55rem 1.25rem;border-radius:.46rem;font-weight:650;flex:none;text-decoration:none}
 .ux-query button:hover,#ux-more:hover,.ux-shell a.ux-download:hover{background:#084a48}
 .ux-topics{margin-bottom:2.35rem}
-.ux-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.ux-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+@media(max-width:1119px){.ux-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ux-shell .ux-topic{display:flex;align-items:flex-start;gap:14px;background:#eef8f7;padding:1.25rem;border:1px solid #c9e3df;border-radius:12px;text-decoration:none;color:var(--sea)}
 .ux-shell .ux-ai{color:#554797;background:#f4f3fc;border-color:#dedbf5}
 .ux-shell .ux-web{color:#135994;background:#eff6fd;border-color:#d0e2f5}
@@ -55,10 +56,19 @@ body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-
 .ux-guides .ux-topic{min-width:0;align-items:stretch;flex-direction:column;gap:.75rem;padding:1.4375rem 1.3125rem;border-radius:13px;background:#f0faf8;border-color:#d0e4e1;color:#236c6d}
 .ux-guides .ux-ai{background:#f5f3fe;border-color:#ded9f0;color:#5d528e}
 .ux-guides .ux-web{background:#eff7ff;border-color:#d1e3f3;color:#28648e}
+.ux-shell .ux-topic.ux-soc{background:#fff8ec;border-color:#efddbc;color:#8d5519}
 .ux-shell .ux-guides .ux-topic:hover{text-decoration:none;box-shadow:0 4px 16px #0c314315}
 .ux-guides .ux-topic h3{display:flex;align-items:center;gap:.625rem;font-size:1.3125rem;line-height:1.4;letter-spacing:-.02em;color:inherit;margin:0}
 .ux-guides .ux-topic svg{width:24px;margin:0}
 .ux-guides .ux-topic p{word-break:normal;margin:0;line-height:1.8;font-size:.9375rem;color:#526a79}
+.ux-guides .ux-topic p:lang(ko){word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+/* Align the title, description, count, steps and link within each row of guides. */
+@supports(grid-template-rows:subgrid){
+  @media(min-width:641px){
+    .ux-guides .ux-topic{display:grid;grid-row:span 5;grid-template-rows:subgrid;align-items:start}
+    .ux-guides .ux-topic-count{justify-self:start}
+  }
+}
 .ux-topic-source{white-space:nowrap;font-weight:600;color:var(--sea)}
 .ux-topic-count{align-self:flex-start;background:#ffffffbd;padding:3px 7px;border-radius:5px;font-size:.75rem;font-weight:700;line-height:1.5}
 .ux-topic-steps{display:flex;flex-wrap:wrap;gap:.3rem 0;margin:0;padding:0;list-style:none;color:#496273;font-size:.8125rem;line-height:1.7}
@@ -200,7 +210,7 @@ body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-
   .ux-shell{padding-block:1.35rem 2.5rem}
   .ux-hero .ux-shell{padding-block:1.6rem 1.2rem}
   .ux-heading{padding:0 0 1.2rem}
-  .ux-cards{grid-template-columns:1fr;gap:.6rem}
+  .ux-cards{gap:.6rem}
   .ux-shell .ux-topic{padding:1rem}
   .ux-topic p{margin:.14rem 0 0}
   .ux-topics{margin-bottom:1.65rem}
@@ -212,6 +222,7 @@ body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-
   .ux-bar .ananke-nav-panel{padding-bottom:.6rem}
 }
 @media(max-width:640px){
+  .ux-cards{grid-template-columns:1fr}
   .ux-shell,.ux-bar .ananke-nav>div{width:90%}
   .ux-bar .ananke-nav-brand{font-size:1.15rem}
   .ananke-nav .ananke-nav-lead{gap:.6rem}

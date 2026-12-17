@@ -4,7 +4,8 @@ date: 2025-05-16T00:00:01
 draft: false
 description: "SIEM을 도입했지만 제대로 된 로그 수집도 불가능하고, 수집한 로그를 분석할 역량도 없다면 그것은 그저 비싼 시각화 툴일 뿐입니다. 실질적인 한계를 정리해 봅니다."
 featured_image: "/cdn/column/why_siem_always_fails.png"
-tags: ["SIEM", "보안운영", "오버엔지니어링", "로그분석", "보안", "Security", "PLURA-XDR"]
+tags: ["SIEM", "보안운영", "오버엔지니어링", "로그분석", "보안", "Security", "PLURA-XDR", "SOC", "보안관제"]
+topic_keys: ["soc"]
 ---
 
 ## SIEM, 도입하면 뭐하나요? 로그 수집도 분석도 안 된다면

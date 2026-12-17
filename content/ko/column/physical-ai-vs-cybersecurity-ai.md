@@ -4,7 +4,8 @@ date: 2026-07-30
 draft: false
 description: "현실 세계를 이해하고 움직여야 하는 Physical AI와 디지털 증거를 분석하는 사이버보안 AI를 데이터, 검증, 안전, 대응 관점에서 비교합니다."
 featured_image: "/cdn/column/physical-ai-vs-cybersecurity-ai.png"
-tags: ["Physical AI", "사이버보안 AI", "생성형 AI", "보안 데이터", "XDR", "SOC", "AI 보안"]
+tags: ["Physical AI", "사이버보안 AI", "생성형 AI", "보안 데이터", "XDR", "SOC", "AI 보안", "보안관제"]
+topic_keys: ["soc"]
 ---
 
 🤖 최근 AI 산업에서 가장 주목받는 분야 중 하나가 **Physical AI**입니다.

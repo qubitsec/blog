@@ -68,6 +68,39 @@
           "reason": "HTTP 메서드별 검사 범위를 사례로 읽고 운영 환경과 비교합니다."
         }
       ]
+    },
+    {
+      "key": "soc",
+      "tag": "soc",
+      "title": "SOC · 보안관제",
+      "intro": "보안관제센터(SOC)가 어떤 로그를 모으고, 언제 경보를 올리며, 누가 대응을 결정하는지 살펴봅니다.",
+      "steps": [
+        {
+          "stage": "start",
+          "page": "column/traditional_soc_vs_plura_xdr",
+          "reason": "두 관제 모델을 비교하며 경보를 확인하고 대응을 결정하는 주체가 어떻게 달라지는지 살펴봅니다.",
+          "anchor": "4-한눈에-보는-차이-전통-soc-vs-plura-xdr-기반-soc"
+        },
+        {
+          "stage": "apply",
+          "page": "column/why_siem_always_fails",
+          "reason": "웹 서버와 운영체제에서 수집이 빠진 로그가 무엇인지 확인합니다. 분석에 필요한 기록을 SIEM이 받고 있는지 점검해 보세요.",
+          "anchor": "로그-수집-한계-비교"
+        },
+        {
+          "stage": "check",
+          "page": "threats/case-nightspire-hospital-ransomware",
+          "reason": "병원 원격 유지보수 사례에서 여러 기록을 시간순으로 대조합니다. 어느 시점에 경보를 올릴지 관제 담당자의 판단을 따라가 보세요.",
+          "anchor": "5-2-plura-xdr-상관분석으로-경보를-언제-올릴까"
+        },
+        {
+          "stage": "ops",
+          "page": "column/soc-burnout",
+          "reason": "중복 경보와 야간 호출을 줄이기 위해 첫 30일에 할 일과 90일까지 점검할 항목을 나눠 봅니다.",
+          "anchor": "306090일-실행-로드맵-"
+        }
+      ],
+      "alternateTag": "보안관제"
     }
   ],
   "en": [
@@ -106,6 +139,30 @@
           "stage": "check",
           "page": "threats/case-gs_credential_stuffing",
           "reason": "See how the GS Retail and GS Home Shopping incidents affected customer accounts."
+        }
+      ]
+    },
+    {
+      "key": "soc",
+      "tag": "soc",
+      "title": "Running a SOC",
+      "intro": "Follow the work of a security operations center (SOC) from log collection to incident response.",
+      "steps": [
+        {
+          "stage": "start",
+          "page": "column/traditional_soc_vs_plura_xdr",
+          "reason": "Compare two ways to organize a security operations center and see who acts on an alert."
+        },
+        {
+          "stage": "check",
+          "page": "column/why_siem_always_fails",
+          "reason": "Check which events your SIEM might miss when web servers and operating systems leave gaps in their logs."
+        },
+        {
+          "stage": "apply",
+          "page": "column/why_soar_always_fails",
+          "reason": "Use the examples to decide which detection rules need work before you automate a response.",
+          "anchor": "1-address-auto-detection-before-auto-response"
         }
       ]
     }
@@ -152,6 +209,30 @@
           "stage": "apply",
           "page": "respond/xwaf_cloud_native",
           "reason": "クラウド環境の運用例として、サービス型 WAF の構成を確認します。"
+        }
+      ]
+    },
+    {
+      "key": "soc",
+      "tag": "soc",
+      "title": "SOC・セキュリティ監視",
+      "intro": "SOCの役割を把握し、ログ収集の抜けを点検して、アナリストの負担を減らす方法を学びます。",
+      "steps": [
+        {
+          "stage": "start",
+          "page": "column/traditional_soc_vs_plura_xdr",
+          "reason": "二つの監視体制を比較し、検知から対応までの役割分担を確認します。"
+        },
+        {
+          "stage": "check",
+          "page": "column/why_siem_always_fails",
+          "reason": "WebサーバーやOSのログを例に、SIEMで分析に必要な情報が欠ける原因を確認します。"
+        },
+        {
+          "stage": "ops",
+          "page": "column/soc-burnout",
+          "reason": "重複するアラートや夜間の呼び出しを減らすために、最初の90日間で取り組むことを整理します。",
+          "anchor": "306090日実行ロードマップ"
         }
       ]
     }

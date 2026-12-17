@@ -5,7 +5,7 @@ draft: false
 description: "In the LLM era, it is difficult to build sustainable competitiveness with only wrappers and platforms. As an ‘information (security data) company,’ PLURA presents a new standard for AI-driven cybersecurity built on proprietary data, workflow, and UX."
 featured_image: "cdn/column/plura-xdr-ai-infosec-moat-en.png"
 tags: ["PLURA", "PLURA-XDR", "AI Security", "LLM", "Cybersecurity", "Security Data", "XDR", "SOC", "Threat Hunting"]
-topic_keys: ["ai"]
+topic_keys: ["ai", "soc"]
 ---
 
 ### 🧭 Conclusion of This Article (3-Line Summary)

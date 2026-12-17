@@ -4,7 +4,8 @@ date: 2026-01-13
 draft: false
 description: "로그 수집과 상관분석을 약속했던 SIEM이 왜 현장에서 실질적인 보안 효과를 내지 못함에도 여전히 유지되는지, 제도·운영·심리 구조 관점에서 분석합니다."
 featured_image: "/cdn/qna/q12.png"
-tags: ["SIEM", "로그분석", "SOC현실", "ISMS", "GartnerHypeCycle", "보안운영", "PLURA-XDR"]
+tags: ["SIEM", "로그분석", "SOC현실", "ISMS", "GartnerHypeCycle", "보안운영", "PLURA-XDR", "SOC", "보안관제"]
+topic_keys: ["soc"]
 ---
 
 **A. 기술 때문이 아니라, ‘정의되지 않은 역할·컴플라이언스·관성’ 때문입니다.**

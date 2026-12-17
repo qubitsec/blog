@@ -4,7 +4,8 @@ date: 2026-05-02
 draft: false
 description: "정부는 클로드 미토스 등 AI 기반 사이버공격 확산을 언급하면서도, 기업에는 CISO 핫라인, 정보보호위원회, 제로트러스트, 기본 보안수칙, 신속한 회복 같은 기존 보안 행정 문구를 반복했다. AI 공격 시대에 필요한 것은 거버넌스 구호가 아니라 실시간 원본 로그, AI 분석, 상관분석, 자동 차단, 포렌식 검증, 그리고 즉시 활용 가능한 클라우드 SaaS 보안 서비스와 보안 관제 체계다."
 featured_image: "/cdn/column/policy-proposal-ai-cyberattack-response.png"
-tags: ["정책제안", "AI보안", "미토스", "사이버보안", "제로트러스트", "SaaS보안", "ISP", "IDC", "PLURA-XDR"]
+tags: ["정책제안", "AI보안", "미토스", "사이버보안", "제로트러스트", "SaaS보안", "ISP", "IDC", "PLURA-XDR", "SOC", "보안관제"]
+topic_keys: ["soc"]
 ---
 
 > **요약 한 줄**  

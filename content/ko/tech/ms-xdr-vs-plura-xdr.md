@@ -4,7 +4,8 @@ date: 2026-07-03
 draft: false
 description: "Microsoft Defender XDR와 PLURA-XDR를 비교합니다. MS XDR은 Microsoft 보안 제품군의 신호를 통합해 엔드포인트·ID·이메일·클라우드 앱 중심의 탐지와 대응을 제공하는 XDR이고, PLURA-XDR은 WAF·EDR·SIEM·SOAR·Forensic을 수직 통합해 웹 요청/응답 본문과 호스트 로그를 하나의 공격 흐름으로 연결하는 XDR입니다."
 featured_image: "/cdn/tech/ms-xdr-vs-plura-xdr.png"
-tags: ["Microsoft Defender XDR", "MS XDR", "PLURA-XDR", "XDR", "Microsoft Sentinel", "Security Copilot", "WAF", "EDR", "SIEM", "SOAR", "MITRE ATT&CK", "웹 공격", "크리덴셜 스터핑", "AI 해킹"]
+tags: ["Microsoft Defender XDR", "MS XDR", "PLURA-XDR", "XDR", "Microsoft Sentinel", "Security Copilot", "WAF", "EDR", "SIEM", "SOAR", "MITRE ATT&CK", "웹 공격", "크리덴셜 스터핑", "AI 해킹", "SOC", "보안관제"]
+topic_keys: ["soc"]
 ---
 
 📉 최근 보안 시장에서는 XDR, SIEM, SOAR, AI 보안, 자동 대응이라는 표현이 함께 쓰입니다.  

@@ -4,7 +4,8 @@ date: 2025-08-14
 draft: false
 description: "Gartnerのハイプ・サイクルによると、SOARは幻滅の谷に、SIEMは生産性の高原に位置していますが、どちらの技術も現在のセキュリティ課題を解決するには構造的な限界があります。"
 featured_image: "cdn/column/hypecycle_siem_soar.png"
-tags: ["SIEM", "SOAR", "ハイプサイクル", "セキュリティ運用", "Gartner", "Hypecycle", "Security", "PLURA-XDR"]
+tags: ["SIEM", "SOAR", "ハイプサイクル", "セキュリティ運用", "Gartner", "Hypecycle", "Security", "PLURA-XDR", "SOC"]
+topic_keys: ["soc"]
 ---
 
 📊 **Gartnerのハイプ・サイクル**によると、**SOAR**は「幻滅の谷」、**SIEM**は「生産性の高原」に位置しています。  

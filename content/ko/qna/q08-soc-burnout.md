@@ -4,7 +4,8 @@ date: 2026-01-13
 draft: false
 description: "해킹이 일상화된 시대, 정보보안 담당자의 번아웃이 왜 구조적으로 발생하는지와 이를 완화할 수 있는 현실적인 해법을 제시합니다."
 featured_image: "/cdn/qna/q8.png"
-tags: ["보안번아웃", "SOC", "Burnout", "정보보안담당자", "ISMS", "AI보안", "PLURA"]
+tags: ["보안번아웃", "SOC", "Burnout", "정보보안담당자", "ISMS", "AI보안", "PLURA", "보안관제"]
+topic_keys: ["soc"]
 ---
 
 **A. 개인의 문제가 아니라, 구조적인 문제입니다.**

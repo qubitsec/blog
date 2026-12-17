@@ -4,7 +4,8 @@ date: 2025-05-16T00:00:01
 draft: false
 description: "If you’ve invested in SIEM but can’t gather logs or lack the capability to analyze them, it’s merely an expensive visualization tool. Let’s explore the real-world limitations."
 featured_image: "cdn/column/why_siem_always_fails.png"
-tags: ["SIEM", "Security Operations", "Overengineering", "Log Analysis", "Security", "PLURA-XDR"]
+tags: ["SIEM", "Security Operations", "Overengineering", "Log Analysis", "Security", "PLURA-XDR", "SOC"]
+topic_keys: ["soc"]
 ---
 
 📉 Many companies consider deploying **Unified Log Management** or a **SIEM**.

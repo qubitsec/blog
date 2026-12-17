@@ -5,6 +5,7 @@ draft: false
 description: "従来のSOC環境とPLURA-XDRプラットフォームの違いを見て、なぜPLURA-XDRが新しいセキュリティ運用の標準になるのかを学びます。"
 featured_image: "cdn/column/traditional_soc_vs_plura_xdr.png"
 tags: ["セキュリティ", "SOC", "PLURA-XDR", "XDR", "統合セキュリティ"]
+topic_keys: ["soc"]
 ---
 
 ⛑️従来の SOC（Security Operation Center）と PLURA-XDR は、どちらも企業のセキュリティ監視体制という点で共通していますが、**導入コスト、運用効率、そして本質的な役割**の観点で大きな違いがあります。  
