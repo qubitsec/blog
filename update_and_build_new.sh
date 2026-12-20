@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # PLURA Blog | 서버 전용 게시 (root)
 # /root/update_and_build_new.sh 로 설치합니다. blog 안의 Git 파일은 그대로 둡니다.
-# 검증된 1cc4051c까지의 화면 변경과 그 이후의 글·이미지를 게시합니다.
+# 검증된 f6b912a0까지의 화면 변경과 그 이후의 글·이미지를 게시합니다.
 # 게시 전 서버에 백업 B를 새로 만들고 별도 경로 복원, 해시와 HTTP를 검증합니다.
 # PC 연결이나 Desktop 사본이 필요하지 않습니다.
 # bash /root/update_and_build_new.sh
@@ -78,7 +78,7 @@ os.umask(0o077)
 sys.path.insert(0, str(Path.cwd() / 'scripts'))
 import publication as pub
 
-REVIEWED = '1cc4051cd3dcd2571181c0e7e300c3009c6cf6be'
+REVIEWED = 'f6b912a076e50009dc3756a6e217ab0294792715'
 
 
 def select_target():
