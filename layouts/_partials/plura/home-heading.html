@@ -1,0 +1,20 @@
+{{- /* Only format the visible homepage heading. Keep the original description for metadata. */ -}}
+{{- $text := .Description | default .Title -}}
+{{- $author := "" -}}
+{{- /* Accept either a comma or an em dash after the closing quotation mark. */ -}}
+{{- with findRESubmatch `^(.+[」』”"])\s*(?:[,，、]\s*—?|—)\s*(\S.*)$` $text 1 -}}
+  {{- $text = index . 0 1 -}}
+  {{- $author = index . 0 2 -}}
+{{- end -}}
+<div class="ux-hero-heading">
+  <h1>
+    {{- /* Prefer a comma as a wrap point. Keep the original spacing and skip number separators. */ -}}
+    {{- with findRESubmatch `^(.+?[,，、])(\s*)([^0-9\s].*)$` $text 1 -}}
+      {{- $parts := index . 0 -}}
+      <span>{{ index $parts 1 }}</span>{{ index $parts 2 }}<wbr><span>{{ index $parts 3 }}</span>
+    {{- else -}}
+      {{- $text -}}
+    {{- end -}}
+  </h1>
+  {{ with $author }}<p class="ux-hero-author">—&nbsp;{{ . }}</p>{{ end }}
+</div>

@@ -2,7 +2,7 @@
 {{ define "main" }}
   <section class="ux-hero" style="background-image:linear-gradient(95deg, #071c35f5, #0d3153cc 54%, #0d31534d),url('{{ .Params.featured_image | relURL }}')">
     <div class="ux-shell">
-      <h1>{{ .Description | default .Title }}</h1>
+      {{ partial "plura/home-heading.html" . }}
       {{ partial "plura/query.html" . }}
       <details class="ux-quote">
         <summary>{{ .Title }}</summary>{{ .Content }}

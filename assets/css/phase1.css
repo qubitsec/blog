@@ -2,7 +2,8 @@
 :root{--ink:#122640;--sub:#455d74;--sea:#006965;--line:#d9e3eb;--wash:#f1f6f9;--accent:#67e7d7}
 body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Yu Gothic",sans-serif}
 .ux-shell,.ux-bar{line-height:1.65;overflow-wrap:anywhere}
-.ux-shell{width:min(1112px,92%);margin:auto;padding-block:2.2rem 4rem}
+.is-home{--ux-shell-width:1380px}
+.ux-shell{width:min(var(--ux-shell-width,1112px),92%);margin:auto;padding-block:2.2rem 4rem}
 .ux-shell :is(h1,h2,h3,h4){color:var(--ink);line-height:1.38;letter-spacing:-.033em;text-wrap:pretty;margin:0 0 .65em}
 .ux-shell h1{font-size:clamp(1.75rem,3vw,2.45rem)}
 .ux-shell h2{font-size:clamp(1.25rem,2.2vw,1.6rem)}
@@ -15,7 +16,7 @@ body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-
 .ux-shell [hidden]{display:none!important}
 .ux-bar{background:#0b203a;color:white;position:relative;z-index:3}
 .ux-bar .ananke-nav{padding:0}
-.ux-bar .ananke-nav>div{width:min(1112px,92%);margin:auto;padding:14px 0}
+.ux-bar .ananke-nav>div{width:min(var(--ux-shell-width,1112px),92%);margin:auto;padding:14px 0}
 .ananke-nav .ananke-nav-lead{display:flex;align-items:center;gap:1rem}
 .ux-bar .ananke-nav-brand{font-size:1.39rem;font-weight:770;letter-spacing:-.04em;white-space:nowrap}
 .ux-bar .ananke-nav-brand::before{content:"";display:inline-block;width:.45em;height:.74em;transform:skew(-16deg);border-inline:3px solid var(--accent);margin-right:.45em}
@@ -28,7 +29,12 @@ body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-
 .ux-find:hover,.ux-bar .ananke-nav-link:hover{color:var(--accent)}
 .ux-hero{background:#0a2949 center 42%/cover;color:#fff}
 .ux-hero .ux-shell{padding-block:2.5rem 1.8rem}
-.ux-hero h1{max-width:42rem;margin:0 0 1.25rem;color:#fff;line-height:1.34;font-size:clamp(1.65rem,3vw,2.35rem);text-wrap:balance;word-break:keep-all}
+.ux-hero-heading{max-width:52rem;margin-bottom:1.25rem}
+.ux-hero h1{margin:0;color:#fff;line-height:1.34;font-size:clamp(1.65rem,3vw,2.5rem);text-wrap:balance;word-break:keep-all}
+.ux-hero h1 span{display:inline-block;max-width:100%}
+.ux-hero h1:lang(ja){word-break:normal;line-break:strict}
+.ux-hero-author{margin:.5rem 0 0;color:#d9ecf8;font-size:clamp(1rem,1.25vw,1.1875rem);line-height:1.5;font-weight:500;word-break:keep-all;text-wrap:balance}
+.ux-hero .ux-query{max-width:48rem}
 .ux-quote{margin-top:1rem;font-size:.85rem;max-width:48rem;color:#e9f1fd}
 .ux-quote h3{color:inherit;font-size:1rem}
 .ux-query{display:flex;border:1px solid #a0b4c6;align-items:stretch;border-radius:.7rem;background:#fff;padding:5px;max-width:42rem;box-shadow:0 5px 14px #0c244514}
@@ -61,7 +67,7 @@ body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-
 .ux-guides .ux-topic h3{display:flex;align-items:center;gap:.625rem;font-size:1.3125rem;line-height:1.4;letter-spacing:-.02em;color:inherit;margin:0}
 .ux-guides .ux-topic svg{width:24px;margin:0}
 .ux-guides .ux-topic p{word-break:normal;margin:0;line-height:1.8;font-size:.9375rem;color:#526a79}
-.ux-guides .ux-topic p:lang(ko){word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.ux-guides .ux-topic p:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
 /* Align the title, description, count, steps and link within each row of guides. */
 @supports(grid-template-rows:subgrid){
   @media(min-width:641px){
@@ -72,7 +78,7 @@ body.bg-near-white,body{background:#fff;color:var(--ink);font-family:system-ui,-
 .ux-topic-source{white-space:nowrap;font-weight:600;color:var(--sea)}
 .ux-topic-count{align-self:flex-start;background:#ffffffbd;padding:3px 7px;border-radius:5px;font-size:.75rem;font-weight:700;line-height:1.5}
 .ux-topic-steps{display:flex;flex-wrap:wrap;gap:.3rem 0;margin:0;padding:0;list-style:none;color:#496273;font-size:.8125rem;line-height:1.7}
-.ux-topic-steps li+li::before{content:"›";padding-inline:7px;color:#738795}
+.ux-topic-steps li+li::before{content:"›";padding-inline:5px;color:#738795}
 .ux-topic-cta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-top:1px solid #183b451a;margin-top:auto;padding-top:.875rem;font-size:.875rem;line-height:1.5;font-weight:700}
 .ux-topic:is(:hover,:focus-visible) .ux-topic-cta{text-decoration:underline}
 /* Keep the regular grid until the controls are ready. Allow room for both arrows. */
