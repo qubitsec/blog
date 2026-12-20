@@ -1,3 +1,4 @@
+{{ define "title" }}{{ partial "plura/page-title.html" . }}{{ end }}
 {{ define "header" }}{{ partial "plura/masthead.html" . }}{{ end }}
 {{ define "main" }}
   <section class="ux-hero" style="background-image:linear-gradient(95deg, #071c35f5, #0d3153cc 54%, #0d31534d),url('{{ .Params.featured_image | relURL }}')">
