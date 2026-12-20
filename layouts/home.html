@@ -16,8 +16,9 @@
       <h2>{{ T "recentUx" }}</h2>
       {{ range first (.Site.Params.recent_posts_number | default 3) .Site.RegularPages.ByDate.Reverse }}
         <article>
-          {{ with partial "func/GetFeaturedImage.html" . }}
-            <img src="{{ . }}" alt="" loading="lazy" decoding="async" width="208" height="128">
+          {{ with partial "plura/thumbnail.html" (dict "page" . "compact" true) }}
+            <img src="{{ .src }}" {{ with .srcset }}srcset="{{ . }}" sizes="(max-width: 640px) 22vw, (max-width: 959px) 135px, 208px" {{ end -}}
+                 alt="" loading="lazy" decoding="async" width="208" height="128">
           {{ end }}
           <div>
             <div class="ux-byline">{{ T (printf "kind-%s" (.Params.content_kind | default .Section)) }}

@@ -1,4 +1,4 @@
-{{ $featured_image := partial "func/GetFeaturedImage.html" . }}
+{{ $featured_image := partial "plura/thumbnail.html" (dict "page" .) }}
 <article class="bb b--black-10">
   <div class="db pv4 ph3 ph0-l no-underline dark-gray">
     <div class="flex flex-column flex-row-ns">
@@ -6,7 +6,9 @@
       {{ if $featured_image }}
         <div class="{{ cond (eq $.Site.Language.Direction "rtl") "pl3-ns" "pr3-ns" }} mb4 mb0-ns w-100 w-40-ns">
           <a href="{{ .RelPermalink }}" class="db grow">
-            <img src="{{ $featured_image }}" class="img" alt="image from {{ .Title }}">
+            <img src="{{ $featured_image.src }}" class="img" alt="image from {{ .Title }}"
+                 {{ with $featured_image.srcset }}srcset="{{ . }}" sizes="auto, (max-width: 480px) 100vw, 40vw"{{ end }}
+                 loading="lazy" decoding="async">
           </a>
         </div>
       {{ end }}
