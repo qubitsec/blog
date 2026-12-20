@@ -1,0 +1,2 @@
+{{- /* Keep the site-only title on automatic sections without an _index.md. */ -}}
+{{- with and .File .Title }}{{ . }} | {{ end }}{{ .Site.Title -}}
