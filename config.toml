@@ -11,6 +11,16 @@ enableRobotsTXT = true
 [module]
   [[module.imports]]
     path = "github.com/gohugo-ananke/ananke/v2"
+  # Keep static URLs intact and expose local covers to Hugo's image pipeline.
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static/cdn"
+    target = "assets/thumbs/cdn"
+  [[module.mounts]]
+    source = "static/images"
+    target = "assets/thumbs/images"
 
 [services.googleAnalytics]
   id = "G-CV7F2BTZ1R"

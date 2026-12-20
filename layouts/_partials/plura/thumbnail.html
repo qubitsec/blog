@@ -1,0 +1,44 @@
+{{- /* Return preview URLs only. Ananke still resolves the original on article pages. */ -}}
+{{- $page := .page -}}
+{{- $url := partial "func/GetFeaturedImage.html" $page -}}
+{{- $result := false -}}
+{{- if $url -}}
+  {{- $image := partial "func/GetFeaturedImageResource.html" $page -}}
+  {{- $uri := urls.Parse $url -}}
+  {{- $local := or (not $uri.Host) (eq $uri.Host (urls.Parse $page.Site.BaseURL).Host) -}}
+  {{- $path := strings.TrimPrefix "/" $uri.Path -}}
+  {{- $mounted := and $local (or (hasPrefix $path "cdn/") (hasPrefix $path "images/")) -}}
+  {{- if and $mounted (not $image) -}}
+    {{- $image = resources.Get (printf "thumbs/%s" $path) -}}
+    {{- /* Some translated posts still reference the former column directory. */ -}}
+    {{- if not $image -}}
+      {{- with index hugo.Data.plura.cover_moves $path -}}
+        {{- $image = resources.Get (printf "thumbs/%s" .) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if and $image (reflect.IsImageResourceProcessable $image) (in (slice "image/png" "image/jpeg" "image/webp") $image.MediaType.Type) -}}
+    {{- $widths := cond (default false .compact) (slice 240 480) (slice 480 864) -}}
+    {{- $candidates := slice -}}
+    {{- $src := "" -}}
+    {{- range $widths -}}
+      {{- $width := math.Min . ($image.Width | default .) | int -}}
+      {{- $options := printf "%dx webp q76" $width -}}
+      {{- $preview := try ($image.Resize $options) -}}
+      {{- /* Legacy WebP files named .png need a matching in-memory extension. */ -}}
+      {{- if and $preview.Err (hasPrefix $image.Content "RIFF") -}}
+        {{- $image = resources.FromString (printf "%s.webp" $image.Name) $image.Content -}}
+        {{- $preview = try ($image.Resize $options) -}}
+      {{- end -}}
+      {{- if $preview.Err }}{{ errorf "Thumbnail for %s: %s" $path $preview.Err }}{{ break }}{{ end -}}
+      {{- $src = or $src $preview.Value.RelPermalink -}}
+      {{- $candidates = $candidates | append (printf "%s %dw" $preview.Value.RelPermalink $preview.Value.Width) -}}
+      {{- if lt $width . }}{{ break }}{{ end -}}
+    {{- end -}}
+    {{- $result = dict "src" $src "srcset" (delimit ($candidates | uniq) ", ") -}}
+  {{- else if or $image (not $mounted) -}}
+    {{- /* Keep remote and non-raster covers. Never fetch third-party URLs during builds. */ -}}
+    {{- $result = dict "src" $url -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}

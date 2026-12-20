@@ -11,10 +11,12 @@
       {{ range .Paginator.Pages }}
         <div class="bg-white br3 shadow-1">
           <!-- Featured Image -->
-          {{ $featured_image := partial "func/GetFeaturedImage.html" . }}
+          {{ $featured_image := partial "plura/thumbnail.html" (dict "page" .) }}
           {{ if $featured_image }}
           <a href="{{ .RelPermalink }}" class="db">
-            <img src="{{ $featured_image }}" alt="{{ .Title }}"
+            <img src="{{ $featured_image.src }}" alt="{{ .Title }}"
+                 {{ with $featured_image.srcset }}srcset="{{ . }}" sizes="auto, (min-width: 1320px) min(428px, 25vw), (min-width: 769px) min(472px, 50vw), min(520px, 100vw)"{{ end }}
+                 loading="lazy" decoding="async"
                  class="w-100 db br--top" style="height: 180px; object-fit: cover;">
           </a>
           {{ end }}
