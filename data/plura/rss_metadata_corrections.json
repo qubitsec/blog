@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "issue": "UAT2-RSS-001",
+  "baseline_commit": "dcc1b16b12c7338a1a72ec04203fc1c3eaec9694",
+  "scope": "Only the six reviewed items; every other title, GUID, link, publication timestamp and relative order is preserved.",
+  "rss_limit": "No configured limit; all regular pages are emitted before these explicit exclusions.",
+  "entries": [
+    {
+      "source": "content/ko/column/19089.md",
+      "classification": "public-article",
+      "action": "correct-metadata",
+      "content_title": "Reverse Shell 탐지 with MITRE ATT&CK",
+      "source_blob": "4f4aebb38934d2a9e6dbedf166e3626d20a42dad",
+      "reason": "Original article footer states 13 April 2023; the Git import date is not the publication date.",
+      "date_evidence": "By Creator|4월 13th, 2023|Categories: Column",
+      "date_precision": "day; time and original timezone not evidenced",
+      "date": "2023-04-13",
+      "url": "https://blog.plura.io/ko/column/19089/",
+      "before": {
+        "title": "",
+        "pubDate": "Mon, 01 Jan 0001 00:00:00 +0000",
+        "guid": "https://blog.plura.io/ko/column/19089/",
+        "link": "https://blog.plura.io/ko/column/19089/"
+      },
+      "after": {
+        "title": "Reverse Shell 탐지 with MITRE ATT&CK",
+        "pubDate": "Thu, 13 Apr 2023 00:00:00 +0000",
+        "guid": "https://blog.plura.io/ko/column/19089/",
+        "link": "https://blog.plura.io/ko/column/19089/"
+      }
+    },
+    {
+      "source": "content/ko/column/about-hss.md",
+      "classification": "public-article",
+      "action": "exclude-rss",
+      "content_title": "HSS를 중심으로 한 통신사 보안 아키텍처와 위협 모델링",
+      "source_blob": "8bab1ba495f1c45a522a6e8a07661d8df0b1cd84",
+      "reason": "publication-date-unverified",
+      "date_evidence": "Neither the original body nor either Git revision supplies a publication date. Temporary RSS exclusion; HTML and search remain public.",
+      "url": "https://blog.plura.io/ko/column/about-hss/",
+      "before": {
+        "title": "",
+        "pubDate": "Mon, 01 Jan 0001 00:00:00 +0000",
+        "guid": "https://blog.plura.io/ko/column/about-hss/",
+        "link": "https://blog.plura.io/ko/column/about-hss/"
+      },
+      "after": null
+    },
+    {
+      "source": "content/ko/column/howto-artex-llm/04_waf_screen_correlation.md",
+      "classification": "auxiliary-material",
+      "action": "exclude-rss",
+      "content_title": "WAF 화면 전사와 대조",
+      "source_blob": "a66c5500669177fc46dfb81109f840ee7852bf11",
+      "reason": "auxiliary-verification-material",
+      "date_evidence": "Public derived transcription supplied alongside the main ARTEX article; not a separate new post.",
+      "url": "https://blog.plura.io/ko/column/howto-artex-llm/04_waf_screen_correlation/",
+      "before": {
+        "title": "",
+        "pubDate": "Mon, 01 Jan 0001 00:00:00 +0000",
+        "guid": "https://blog.plura.io/ko/column/howto-artex-llm/04_waf_screen_correlation/",
+        "link": "https://blog.plura.io/ko/column/howto-artex-llm/04_waf_screen_correlation/"
+      },
+      "after": null
+    },
+    {
+      "source": "content/ko/column/howto-artex-llm/05_detection_candidates.md",
+      "classification": "auxiliary-material",
+      "action": "exclude-rss",
+      "content_title": "탐지 후보와 검증 범위",
+      "source_blob": "96f74ffa8e2ee4ceb37a832595f50c0f4eeaa876",
+      "reason": "auxiliary-verification-material",
+      "date_evidence": "Review candidates and verification scope supplied alongside the main ARTEX article; not a separate new post.",
+      "url": "https://blog.plura.io/ko/column/howto-artex-llm/05_detection_candidates/",
+      "before": {
+        "title": "",
+        "pubDate": "Mon, 01 Jan 0001 00:00:00 +0000",
+        "guid": "https://blog.plura.io/ko/column/howto-artex-llm/05_detection_candidates/",
+        "link": "https://blog.plura.io/ko/column/howto-artex-llm/05_detection_candidates/"
+      },
+      "after": null
+    },
+    {
+      "source": "content/ko/column/maebul-show.md",
+      "classification": "auxiliary-material",
+      "action": "exclude-rss",
+      "content_title": "매불쇼 영상 검토 및 팩트체크",
+      "source_blob": "ff4223f079a05fce5a0f8a8ef894ae6b89d600ff",
+      "reason": "auxiliary-video-review",
+      "date_evidence": "Body and pre-rename history identify a video review/fact-check document. 2025-09-23 is video/review metadata, not a verified blog publication date.",
+      "url": "https://blog.plura.io/ko/column/maebul-show/",
+      "before": {
+        "title": "",
+        "pubDate": "Mon, 01 Jan 0001 00:00:00 +0000",
+        "guid": "https://blog.plura.io/ko/column/maebul-show/",
+        "link": "https://blog.plura.io/ko/column/maebul-show/"
+      },
+      "after": null
+    },
+    {
+      "source": "content/ja/merry_chrismas.md",
+      "classification": "public-article",
+      "action": "exclude-rss",
+      "content_title": "メリークリスマス！🎄🎅🤶🦌❄️🌟",
+      "source_blob": "a003d822245f1777ca4cb9165b99acb29efb6ce3",
+      "reason": "publication-date-unverified",
+      "date_evidence": "All inspected revisions lack publication metadata. Temporary RSS exclusion; the Japanese untyped page, HTML and search remain public.",
+      "url": "https://blog.plura.io/ja/merry_chrismas/",
+      "before": {
+        "title": "",
+        "pubDate": "Mon, 01 Jan 0001 00:00:00 +0000",
+        "guid": "https://blog.plura.io/ja/merry_chrismas/",
+        "link": "https://blog.plura.io/ja/merry_chrismas/"
+      },
+      "after": null
+    }
+  ]
+}

@@ -2,12 +2,12 @@
 import json
 import re
 import sys
-from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 
-from phase2_policy import feed_signature, tool_paths
+from phase2_policy import (feed_preservation_errors, feed_rows, feed_validation_errors,
+                           rss_corrections, tool_paths)
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = Path(sys.argv[1])
@@ -67,7 +67,21 @@ for row in lists:
         check('id="'+unquote(urlsplit(link).fragment)+'"' in read(file(link)), link)
 
 manifest = None
+indexed_by_lang = {}
+article_paths_by_lang = {}
 events = [e for e in load('content_updates') if e['public'] is True]
+rss_urls = set()
+rss_count = 0
+for path in sorted(DEST.rglob('index.xml')):
+    tree = ET.parse(str(path))
+    if tree.getroot().tag != 'rss':
+        continue
+    errors = feed_validation_errors(tree)
+    check(not errors, str(path.relative_to(DEST)) + ': ' + repr(errors))
+    if path.relative_to(DEST).as_posix() not in {lang+'/updates/index.xml' for lang in LANGS}:
+        rss_urls.update(row['link'] for row in feed_rows(tree))
+    rss_count += 1
+print('RSS title / publication date / unique GUID', rss_count)
 for lang in LANGS:
     base = lang+'/'
     paths = tool_paths(lang)
@@ -91,12 +105,14 @@ for lang in LANGS:
     manifest = data
     articles = json.loads(read(file(data)))
     article_paths = {file(post['path']) for post in articles if post['lang'] == lang}
+    article_paths_by_lang[lang] = article_paths
     check(len(article_paths) == sum(p['lang'] == lang for p in articles), 'Duplicate articles')
     expected = article_paths | {p+'index.html' for p in paths if '/glossary/' in p or p.count('/') == 3}
     index = json.loads(read(base+'_search/meta.json'))
     search = read(base+'search/index.html')
     ui = json.loads(re.search(r'id="ux-data"[^>]*>(.*?)</script>', search, re.S).group(1))['posts']
     indexed = {file(row[0]) for row in index['pages']}
+    indexed_by_lang[lang] = indexed
     check(expected == indexed == {file(url) for url in ui}, 'Search mismatch '+lang+repr(expected ^ indexed)[:180])
     check(len(expected) == len(ui) == len(index['pages']), 'Search duplicates')
     links = re.findall(r'href="([^"]+)" class="p2-address"', read(base+'subscribe/index.html'))
@@ -115,11 +131,31 @@ for lang in LANGS:
         check(len(rows) == len({r[0] for r in rows}), 'GUID '+link)
         for guid, url, date in rows:
             check(guid and url.startswith(ORIGIN+'/') and (DEST / file(url)).is_file(), url)
-            check(parsedate_to_datetime(date), url)
         if feed == base+'updates/index.xml':
             check({r[0] for r in rows} == {e['event_id'] for e in events}, link)
             check(all(g.get('isPermaLink') == 'false' for g in channel.findall('item/guid')), link)
     print(lang, 'articles', len(article_paths), 'search', len(indexed), 'feeds', len(links))
+
+for rule in rss_corrections():
+    url = rule['url']
+    rel = file(url)
+    lang = rel.split('/')[0]
+    check((DEST / rel).is_file() and rel in indexed_by_lang[lang] and
+          rel in article_paths_by_lang[lang], 'Correction lost public/search/list access: ' + url)
+    source = (ROOT / rule['source']).read_text(encoding='utf8')
+    header = source.split('---', 2)[1] if source.startswith('---\n') else ''
+    title = 'title: ' + json.dumps(rule['content_title'], ensure_ascii=False)
+    check(title in header.splitlines(), 'Correction title: ' + rule['source'])
+    home = ET.parse(str(DEST / lang / 'index.xml'))
+    matches = [row for row in feed_rows(home) if row['guid'] == url or row['link'] == url]
+    if rule['action'] == 'exclude-rss':
+        check(not matches and url not in rss_urls, 'RSS exclusion not applied: ' + url)
+        check('rssExclude: true' in header.splitlines() and
+              'rssExcludeReason: ' + json.dumps(rule['reason']) in header.splitlines(),
+              'Missing explicit RSS-only exclusion: ' + rule['source'])
+    else:
+        check(matches == [rule['after']], 'Reviewed RSS metadata differs: ' + url)
+    print('RSS correction', rule['action'], url)
 
 if BEFORE:
     count = 0
@@ -127,8 +163,8 @@ if BEFORE:
         rel = path.relative_to(BEFORE)
         if 'updates' in rel.parts:
             continue
-        check(feed_signature(ET.parse(str(path))) == feed_signature(ET.parse(str(DEST / rel))),
-              'RSS identity '+str(rel))
+        errors = feed_preservation_errors(ET.parse(str(path)), ET.parse(str(DEST / rel)))
+        check(not errors, 'RSS identity '+str(rel)+': '+repr(errors))
         count += 1
     print('RSS GUID / link / date', count)
     for rel in ['ko/column/pqc-letsencrypt-haproxy-two-stage', 'ko/tech/checklist-xdr',

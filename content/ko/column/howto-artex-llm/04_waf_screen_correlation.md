@@ -1,3 +1,9 @@
+---
+title: "WAF 화면 전사와 대조"
+rssExclude: true
+rssExcludeReason: "auxiliary-verification-material"
+---
+
 # WAF 화면 전사와 대조
 
 이 자료는 담당자가 제공한 WAF 화면을 사람이 읽어 전사한 공개용 파생 자료다. 원문 로그·API 내보내기·독립 WAF 재조회 결과가 아니다. 원본 화면은 브라우저 탭, 계정명, 관리 주소와 내부 IP가 포함돼 공개 ZIP에 넣지 않았다.

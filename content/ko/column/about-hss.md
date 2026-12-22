@@ -1,3 +1,9 @@
+---
+title: "HSS를 중심으로 한 통신사 보안 아키텍처와 위협 모델링"
+rssExclude: true
+rssExcludeReason: "publication-date-unverified"
+---
+
 아래는 **HSS**(Home Subscriber Server)를 중심으로 한 **통신사 보안 아키텍처**와 **MITRE ATT\&CK for Telco 기반 위협 모델링**에 대한 **블로그 게시용 전문 콘텐츠**입니다.
 모든 설명은 **실무자 및 기술 담당자를 대상으로** 하되, **명확하고 이해하기 쉬운 표현**을 사용하였습니다.
 

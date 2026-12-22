@@ -462,3 +462,6 @@ other = "Checklist"
 
 [uxCurated]
 other = "Curated topic"
+
+[copyCodeFailedUx]
+other = "Could not copy. Select the code to copy it manually, or try again."
